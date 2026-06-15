@@ -1,0 +1,3663 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.io/11-performance-evaluation/">
+      
+      
+        <link rel="prev" href="../10-security-analysis/">
+      
+      
+        <link rel="next" href="../12-roadmap-and-future-work/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Performance Evaluation - The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#11-performance-evaluation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-header__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Performance Evaluation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-nav__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-design-rationale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Rationale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-comparison-with-existing-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with Existing Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-system-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-cryptographic-foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cryptographic Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-execution-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-economic-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economic Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-privacy-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-compliance-and-selective-disclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance and Selective Disclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-security-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#111-experimental-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Experimental Methodology
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.1 Experimental Methodology">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1111-test-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.1 Test Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1112-implementation-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.2 Implementation Versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1113-evaluation-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.3 Evaluation Scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1114-data-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.4 Data Collection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preverification-gas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preverification Gas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-gas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification Gas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1115-asset-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.5 Asset Classes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.1.5 Asset Classes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#native-eth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native ETH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-20
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-721" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-721
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1116-transaction-sample-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.6 Transaction Sample Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1117-reproducibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.7 Reproducibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#112-gas-cost-breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Gas Cost Breakdown
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.2 Gas Cost Breakdown">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#figure-1121-total-gas-breakdown-per-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.2.1 — Total Gas Breakdown Per Transaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1122-average-gas-decomposition-by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.2.2 — Average Gas Decomposition by Asset Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-1121-average-gas-decomposition-by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 11.2.1 — Average Gas Decomposition by Asset Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1123-relative-gas-composition-by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.2.3 — Relative Gas Composition by Asset Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-1122-relative-gas-composition-by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 11.2.2 — Relative Gas Composition by Asset Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#113-scaling-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Scaling Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.3 Scaling Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transfer-commands-as-the-unit-of-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transfer Commands as the Unit of Work
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1131-total-gas-vs-transfer-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.3.1 — Total gas vs Transfer count.
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.3.1 — Total gas vs Transfer count.">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1132-total-gas-vs-input-shard-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.3.2 — Total gas vs Input Shard count.
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.3.2 — Total gas vs Input Shard count.">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1132-total-gas-vs-output-shard-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.3.2 — Total gas vs Output Shard count.
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.3.2 — Total gas vs Output Shard count.">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scaling-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scaling Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discussion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#114-verification-cost-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 Verification Cost Scaling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.4 Verification Cost Scaling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#figure-1141-pre-verification-gas-vs-input-shards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.4.1 — Pre-verification Gas vs Input Shards.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-1141-pre-verification-gas-vs-input-shards-observed-ranges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 11.4.1 — Pre-verification Gas vs Input Shards Observed Ranges.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1142-verification-gas-vs-transfer-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.4.2 — Verification Gas vs Transfer Commands.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-1142-verification-gas-vs-transfer-commands-observed-ranges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 11.4.2 — Verification Gas vs Transfer Commands Observed Ranges.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1143-verification-gas-as-a-percentage-of-total-gas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.4.3 — Verification Gas as a Percentage of Total Gas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.4.3 — Verification Gas as a Percentage of Total Gas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#representative-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representative Measurements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-scaling-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification Scaling Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Verification Scaling Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-finding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Finding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#115-execution-cost-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5 Execution Cost Scaling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.5 Execution Cost Scaling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#figure-1151-exxecution-gas-vs-transfer-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.5.1 — Exxecution Gas vs Transfer Count
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.5.1 — Exxecution Gas vs Transfer Count">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpretation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1152-execution-gas-vs-output-shards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.5.2 — Execution Gas vs Output Shards
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.5.2 — Execution Gas vs Output Shards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpretation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1153-average-execution-gas-composition-by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.5.3 — Average Execution Gas Composition by Asset Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-1151-average-execution-gas-grouped-by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 11.5.1 — Average Execution Gas grouped by Asset Type.
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Table 11.5.1 — Average Execution Gas grouped by Asset Type.">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1154-execution-share-of-total-gas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.5.4 — Execution Share of Total Gas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.5.4 — Execution Share of Total Gas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-1152-average-execution-share-of-total-gas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 11.5.2 — Average Execution Share of Total Gas.
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Table 11.5.2 — Average Execution Share of Total Gas.">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interpretation_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-scaling-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution Scaling Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#116-amortization-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.6 Amortization Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.6 Amortization Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#figure-1161-total-gas-per-transfer-vs-transfer-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.6.1 — Total Gas per Transfer vs Transfer Count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observation_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1162-execution-gas-per-transfer-vs-transfer-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.6.2 — Execution Gas per Transfer vs Transfer Count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observation_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1163-amortization-efficiency-by-gas-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.6.3 — Amortization Efficiency by Gas Component
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#amortization-efficiency-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amortization Efficiency Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discussion_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#117-discovery-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.7 Discovery Performance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.7 Discovery Performance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dataset-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dataset Size
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asset-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asset Coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discovery-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discovery Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compression-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compression Behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#throughput-and-concurrency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throughput and Concurrency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#threats-to-validity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threats to Validity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-roadmap-and-future-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#111-experimental-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Experimental Methodology
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.1 Experimental Methodology">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1111-test-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.1 Test Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1112-implementation-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.2 Implementation Versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1113-evaluation-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.3 Evaluation Scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1114-data-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.4 Data Collection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preverification-gas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preverification Gas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-gas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification Gas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1115-asset-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.5 Asset Classes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.1.5 Asset Classes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#native-eth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native ETH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-20
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-721" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-721
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1116-transaction-sample-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.6 Transaction Sample Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1117-reproducibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1.7 Reproducibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#112-gas-cost-breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Gas Cost Breakdown
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.2 Gas Cost Breakdown">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#figure-1121-total-gas-breakdown-per-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.2.1 — Total Gas Breakdown Per Transaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1122-average-gas-decomposition-by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.2.2 — Average Gas Decomposition by Asset Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-1121-average-gas-decomposition-by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 11.2.1 — Average Gas Decomposition by Asset Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1123-relative-gas-composition-by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.2.3 — Relative Gas Composition by Asset Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-1122-relative-gas-composition-by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 11.2.2 — Relative Gas Composition by Asset Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#113-scaling-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Scaling Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.3 Scaling Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transfer-commands-as-the-unit-of-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transfer Commands as the Unit of Work
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1131-total-gas-vs-transfer-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.3.1 — Total gas vs Transfer count.
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.3.1 — Total gas vs Transfer count.">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1132-total-gas-vs-input-shard-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.3.2 — Total gas vs Input Shard count.
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.3.2 — Total gas vs Input Shard count.">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1132-total-gas-vs-output-shard-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.3.2 — Total gas vs Output Shard count.
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.3.2 — Total gas vs Output Shard count.">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scaling-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scaling Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discussion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#114-verification-cost-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 Verification Cost Scaling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.4 Verification Cost Scaling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#figure-1141-pre-verification-gas-vs-input-shards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.4.1 — Pre-verification Gas vs Input Shards.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-1141-pre-verification-gas-vs-input-shards-observed-ranges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 11.4.1 — Pre-verification Gas vs Input Shards Observed Ranges.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1142-verification-gas-vs-transfer-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.4.2 — Verification Gas vs Transfer Commands.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-1142-verification-gas-vs-transfer-commands-observed-ranges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 11.4.2 — Verification Gas vs Transfer Commands Observed Ranges.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1143-verification-gas-as-a-percentage-of-total-gas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.4.3 — Verification Gas as a Percentage of Total Gas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.4.3 — Verification Gas as a Percentage of Total Gas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#representative-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representative Measurements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification-scaling-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification Scaling Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Verification Scaling Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-finding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Finding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#115-execution-cost-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5 Execution Cost Scaling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.5 Execution Cost Scaling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#figure-1151-exxecution-gas-vs-transfer-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.5.1 — Exxecution Gas vs Transfer Count
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.5.1 — Exxecution Gas vs Transfer Count">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpretation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1152-execution-gas-vs-output-shards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.5.2 — Execution Gas vs Output Shards
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.5.2 — Execution Gas vs Output Shards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpretation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1153-average-execution-gas-composition-by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.5.3 — Average Execution Gas Composition by Asset Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-1151-average-execution-gas-grouped-by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 11.5.1 — Average Execution Gas grouped by Asset Type.
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Table 11.5.1 — Average Execution Gas grouped by Asset Type.">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1154-execution-share-of-total-gas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.5.4 — Execution Share of Total Gas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Figure 11.5.4 — Execution Share of Total Gas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#observation_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-1152-average-execution-share-of-total-gas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 11.5.2 — Average Execution Share of Total Gas.
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Table 11.5.2 — Average Execution Share of Total Gas.">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interpretation_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-scaling-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution Scaling Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#116-amortization-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.6 Amortization Analysis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.6 Amortization Analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#figure-1161-total-gas-per-transfer-vs-transfer-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.6.1 — Total Gas per Transfer vs Transfer Count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observation_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1162-execution-gas-per-transfer-vs-transfer-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.6.2 — Execution Gas per Transfer vs Transfer Count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observation_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#figure-1163-amortization-efficiency-by-gas-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Figure 11.6.3 — Amortization Efficiency by Gas Component
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#amortization-efficiency-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Amortization Efficiency Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discussion_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#117-discovery-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.7 Discovery Performance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.7 Discovery Performance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dataset-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dataset Size
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asset-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asset Coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discovery-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discovery Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compression-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compression Behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#throughput-and-concurrency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throughput and Concurrency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation Version
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#threats-to-validity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threats to Validity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="11-performance-evaluation">11. Performance Evaluation</h1>
+<blockquote>
+<p><strong>Question:</strong> What are the measurable operational costs and scaling properties of the protocol?</p>
+</blockquote>
+<p>This chapter evaluates GhostShard v0 on a test Network. The evaluation is structured around three themes:</p>
+<ol>
+<li><strong>Gas decomposition</strong> — where is gas spent?</li>
+<li><strong>Scaling behavior</strong> — how do costs grow with transaction complexity?</li>
+<li><strong>Amortization</strong> — how does effective cost per transfer change as more work is bundled?</li>
+</ol>
+<p>The number of transfer commands <span class="arithmatex">\(N_t\)</span>, input shards <span class="arithmatex">\(N_i\)</span>, and output shards <span class="arithmatex">\(N_o\)</span> are <strong>observed variables</strong> determined by the coin-selection and compression algorithms. Gas costs are analyzed as they emerge from real protocol behavior. All transaction hashes are provided for independent verification.</p>
+<h2 id="111-experimental-methodology">11.1 Experimental Methodology</h2>
+<p>This chapter evaluates the performance characteristics of the GhostShard v0 reference implementation. The objective of the evaluation is not to establish optimal gas costs, but rather to analyze protocol behavior, cost decomposition, scalability characteristics, and transaction amortization under realistic operating conditions.</p>
+<p>All measurements were collected from real protocol executions on a public Ethereum-compatible network.</p>
+<hr />
+<h3 id="1111-test-network">11.1.1 Test Network</h3>
+<p>All experiments were conducted on <strong>Arbitrum Sepolia</strong> (Chain ID 421614).</p>
+<p>Arbitrum Sepolia was selected because it supports EIP-7702, provides deterministic transaction receipts, and enables reproducible testing under realistic execution conditions.</p>
+<p>All reported measurements were obtained from successful on-chain transactions and can be independently verified using the corresponding transaction hashes included in the evaluation dataset.</p>
+<hr />
+<h3 id="1112-implementation-versions">11.1.2 Implementation Versions</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Compiler Version</th>
+<th>Contract Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GhostRouter</td>
+<td>Solidity 0.8.24^</td>
+<td><code>0x6f67E047D1Fe5de0b62b187c28dB1cf1F4f560fb</code></td>
+</tr>
+<tr>
+<td>GhostShard</td>
+<td>Solidity 0.8.24^</td>
+<td><code>0x295549A545E41af6cbCe09AbF012de172AC321AE</code></td>
+</tr>
+<tr>
+<td>ERC-5564 Announcer</td>
+<td>Solidity 0.8.23</td>
+<td><code>0x55649E01B5Df198D18D95b5cc5051630cfD45564</code></td>
+</tr>
+</tbody>
+</table>
+<p>All contracts were compiled with the Solidity optimizer enabled:</p>
+<div class="arithmatex">\[
+[
+\texttt{runs}=200
+]
+\]</div>
+<p>External dependencies include OpenZeppelin implementations of:</p>
+<ul>
+<li>ERC-20</li>
+<li>ERC-721</li>
+<li>ECDSA</li>
+<li>SafeERC20</li>
+<li>ReentrancyGuard</li>
+</ul>
+<hr />
+<h3 id="1113-evaluation-scope">11.1.3 Evaluation Scope</h3>
+<p>The evaluation focuses on three primary questions:</p>
+<ol>
+<li>How does transaction cost scale with protocol complexity?</li>
+<li>Where is gas consumed during execution?</li>
+<li>Does batching multiple transfers within a mesh transaction provide amortization benefits?</li>
+</ol>
+<p>The analysis therefore concentrates on:</p>
+<ul>
+<li>Input shard count</li>
+<li>Output count</li>
+<li>Transfer count</li>
+<li>Authorization overhead</li>
+<li>Execution overhead</li>
+<li>Asset-type differences</li>
+</ul>
+<p>rather than absolute gas minimization.</p>
+<p>It is important to note that <strong>GhostShard v0 is a correctness-oriented reference implementation and has not undergone gas optimization</strong>. Consequently, the reported measurements should be interpreted as observations of architectural behavior rather than lower bounds on protocol cost.</p>
+<hr />
+<h3 id="1114-data-collection">11.1.4 Data Collection</h3>
+<p>Gas measurements were obtained directly from transaction receipts and protocol telemetry emitted by the <code>MeshExecuted</code> event during execution.</p>
+<p>Conceptually, the event records:</p>
+<div class="arithmatex">\[
+[
+\texttt{MeshExecuted}
+(
+\texttt{totalGasUsed},
+\texttt{innerCallGasUsed},
+\ldots
+)
+]
+\]</div>
+<p>For each transaction, the following metrics were recorded:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\((G_{total})\)</span></td>
+<td>Total transaction gas consumed</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((G_{contract})\)</span></td>
+<td>Gas consumed by contract logic</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((G_{execution})\)</span></td>
+<td>Gas consumed inside <code>innerExecuteMesh()</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((N_i)\)</span></td>
+<td>Number of input shards</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((N_o)\)</span></td>
+<td>Number of output announcements</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\((N_t)\)</span></td>
+<td>Number of transfers executed</td>
+</tr>
+<tr>
+<td>Asset Type</td>
+<td>Native ETH, ERC-20, or ERC-721</td>
+</tr>
+</tbody>
+</table>
+<p>From these measurements, two additional quantities are derived:</p>
+<h3 id="preverification-gas">Preverification Gas</h3>
+<p>Preverification gas captures costs imposed by transaction-level authorization processing, EIP-7702 authorization handling, calldata validation, and node-level execution overhead.</p>
+<div class="arithmatex">\[
+[
+G_{preverification}=G_{total}-G_{contract}
+]
+\]</div>
+<p>where:</p>
+<div class="arithmatex">\[
+[
+G_{contract}
+]
+\]</div>
+<p>represents total gas consumed after execution enters the router contract.</p>
+<h3 id="verification-gas">Verification Gas</h3>
+<p>Verification gas captures protocol-level validation costs performed by the router prior to asset movement.</p>
+<p>Examples include:</p>
+<ul>
+<li>Signature verification</li>
+<li>Delegation validation</li>
+<li>Authorization checks</li>
+<li>Replay protection checks</li>
+<li>State validation</li>
+</ul>
+<p>Verification gas is computed as:</p>
+<div class="arithmatex">\[
+[
+G_{verification}=G_{contract}-G_{execution}
+]
+\]</div>
+<p>where:</p>
+<div class="arithmatex">\[
+[
+G_{execution}
+]
+\]</div>
+<p>represents gas consumed by actual mesh execution and asset-transfer logic.</p>
+<hr />
+<h3 id="1115-asset-classes">11.1.5 Asset Classes</h3>
+<p>Measurements were collected across all asset types currently supported by GhostShard v0.</p>
+<h4 id="native-eth">Native ETH</h4>
+<p>Native asset transfers are executed through:</p>
+<div class="arithmatex">\[
+[
+\texttt{transferNative()}
+]
+\]</div>
+<h4 id="erc-20">ERC-20</h4>
+<p>Token transfers are executed through:</p>
+<div class="arithmatex">\[
+[
+\texttt{transferERC20()}
+]
+\]</div>
+<h4 id="erc-721">ERC-721</h4>
+<p>NFT transfers are executed through:</p>
+<div class="arithmatex">\[
+[
+\texttt{transferERC721()}
+]
+\]</div>
+<p>Evaluating multiple asset classes allows the analysis to distinguish protocol overhead from asset-specific execution costs.</p>
+<hr />
+<h3 id="1116-transaction-sample-construction">11.1.6 Transaction Sample Construction</h3>
+<p>The evaluation dataset was generated using the GhostShard SDK operating under realistic wallet conditions.</p>
+<p>Transaction structure was not manually engineered for benchmarking purposes.</p>
+<p>Instead:</p>
+<ul>
+<li>Coin selection determined input shard counts.</li>
+<li>Compression logic determined transfer structure.</li>
+<li>Recipient generation determined output counts.</li>
+<li>Wallet state influenced mesh composition.</li>
+</ul>
+<p>Consequently, the values of</p>
+<div class="arithmatex">\[
+[
+N_i,
+\quad
+N_o,
+\quad
+N_t
+]
+\]</div>
+<p>vary naturally across the dataset.</p>
+<p>This methodology ensures that measurements reflect actual protocol behavior rather than artificially constructed benchmark scenarios.</p>
+<p>The resulting dataset therefore captures realistic execution patterns likely to be encountered by future GhostShard versions.</p>
+<hr />
+<h3 id="1117-reproducibility">11.1.7 Reproducibility</h3>
+<p>All measurements originate from publicly verifiable on-chain transactions executed on Arbitrum Sepolia.</p>
+<p>The complete evaluation dataset includes:</p>
+<ul>
+<li>Transaction hashes</li>
+<li>Gas measurements</li>
+<li>Input counts</li>
+<li>Output counts</li>
+<li>Transfer counts</li>
+<li>Asset classifications</li>
+</ul>
+<p>This enables independent verification and reproduction of all reported results.</p>
+<h2 id="112-gas-cost-breakdown">11.2 Gas Cost Breakdown</h2>
+<p>This section analyzes where gas is consumed during GhostShard execution.</p>
+<p>For every mesh transaction, total gas consumption can be decomposed into three independent components:</p>
+<div class="arithmatex">\[
+G_{\text{total}}=G_{\text{preverification}}
++
+G_{\text{verification}}
++
+G_{\text{execution}}
+\]</div>
+<p>where:</p>
+<div class="arithmatex">\[
+G_{\text{preverification}}=G_{\text{total}}-G_{\text{contract}}
+\]</div>
+<div class="arithmatex">\[
+G_{\text{verification}}=G_{\text{contract}}-G_{\text{execution}}
+\]</div>
+<p>and</p>
+<div class="arithmatex">\[
+G_{\text{execution}}=G_{\text{innerExecuteMesh}}
+\]</div>
+<p>corresponds to the gas consumed inside the isolated mesh execution sandbox recorded through the <code>MeshExecuted</code> event.</p>
+<p>Conceptually,</p>
+<div class="arithmatex">\[
+\text{Total Gas}=\underbrace{\text{Transaction Validation}}*{\text{Preverification}}
++
+\underbrace{\text{Protocol Logic}}*{\text{Verification}}
++
+\underbrace{\text{Asset Movement}}_{\text{Execution}}
+\]</div>
+<p>The separation is useful because each component scales differently.</p>
+<ul>
+<li>Preverification gas is primarily driven by EIP-7702 authorization processing and transaction-level validation.</li>
+<li>Verification gas captures GhostRouter ownership checks, replay protection, delegation validation, and paymaster verification.</li>
+<li>Execution gas captures actual protocol work, including asset transfers, announcement publication, and mesh execution.</li>
+</ul>
+<hr />
+<h3 id="figure-1121-total-gas-breakdown-per-transaction">Figure 11.2.1 — Total Gas Breakdown Per Transaction</h3>
+<p><img alt="Figure 11.2.1 — Total Gas Breakdown Per Transaction" src="../figures/gas_breakdown_tx.png" /></p>
+<p><em>Figure 11.2.1. Execution gas dominates total consumption across all transaction categories, while preverification and verification overhead scale with transaction complexity.</em></p>
+<hr />
+<h3 id="figure-1122-average-gas-decomposition-by-asset-type">Figure 11.2.2 — Average Gas Decomposition by Asset Type</h3>
+<p><img alt="Figure 11.2.2 — Average Gas Decomposition by Asset Type" src="../figures/Average-gas-decomposition-by-asset-type.png" /></p>
+<p><em>Figure 11.2.2. Average gas decomposition across measured asset classes. Execution gas is the dominant contributor for all asset types.</em></p>
+<h3 id="table-1121-average-gas-decomposition-by-asset-type">Table 11.2.1 — Average Gas Decomposition by Asset Type</h3>
+<table>
+<thead>
+<tr>
+<th>Asset Type</th>
+<th style="text-align: right;">Average Preverification Gas</th>
+<th style="text-align: right;">Average Verification Gas</th>
+<th style="text-align: right;">Average Execution Gas</th>
+<th style="text-align: right;">Average Total Gas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERC-20</td>
+<td style="text-align: right;">292,935</td>
+<td style="text-align: right;">214,660</td>
+<td style="text-align: right;">776,367</td>
+<td style="text-align: right;">1,283,962</td>
+</tr>
+<tr>
+<td>Native</td>
+<td style="text-align: right;">224,553</td>
+<td style="text-align: right;">193,749</td>
+<td style="text-align: right;">738,516</td>
+<td style="text-align: right;">1,156,818</td>
+</tr>
+<tr>
+<td>ERC-721</td>
+<td style="text-align: right;">80,320</td>
+<td style="text-align: right;">52,681</td>
+<td style="text-align: right;">98,909</td>
+<td style="text-align: right;">231,910</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="figure-1123-relative-gas-composition-by-asset-type">Figure 11.2.3 — Relative Gas Composition by Asset Type</h3>
+<p><img alt="Figure 11.2.3 — Relative Gas Composition by Asset Type" src="../figures/Relative-contribution-of-each-gas-component-by-asset-type.png" /></p>
+<p><em>Figure 11.2.3. Relative contribution of each gas component. For both Native and ERC-20 transfers, approximately 60–64% of total gas is spent performing protocol execution rather than administrative validation.</em></p>
+<h3 id="table-1122-relative-gas-composition-by-asset-type">Table 11.2.2 — Relative Gas Composition by Asset Type</h3>
+<table>
+<thead>
+<tr>
+<th>Asset Type</th>
+<th style="text-align: right;">Preverification (%)</th>
+<th style="text-align: right;">Verification (%)</th>
+<th style="text-align: right;">Execution (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERC-20</td>
+<td style="text-align: right;">22.81</td>
+<td style="text-align: right;">16.72</td>
+<td style="text-align: right;">60.47</td>
+</tr>
+<tr>
+<td>Native</td>
+<td style="text-align: right;">19.41</td>
+<td style="text-align: right;">16.75</td>
+<td style="text-align: right;">63.84</td>
+</tr>
+<tr>
+<td>ERC-721</td>
+<td style="text-align: right;">34.63</td>
+<td style="text-align: right;">22.72</td>
+<td style="text-align: right;">42.65</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="observations">Observations</h3>
+<p>Several observations emerge from the decomposition.</p>
+<ul>
+<li>Execution gas is the dominant contributor across all measured transactions.</li>
+<li>Verification gas forms the second-largest component and scales with participating shard count.</li>
+<li>Preverification gas remains the smallest component but increases with transaction complexity because each additional shard introduces EIP-7702 authorization overhead.</li>
+<li>ERC-20 and Native transfers exhibit similar cost structures despite different transfer mechanisms.</li>
+<li>ERC-721 transactions appear significantly cheaper due to the limited complexity of the measured sample.</li>
+<li>The relatively small difference between Native and ERC-20 execution costs suggests that GhostShard amortizes much of its fixed protocol overhead across multiple transfers.</li>
+</ul>
+<p>Overall, the decomposition demonstrates that GhostShard spends the majority of gas performing useful protocol work rather than administrative validation.</p>
+<h2 id="113-scaling-analysis">11.3 Scaling Analysis</h2>
+<p>This section evaluates how GhostShard scales as transaction complexity increases.</p>
+<p>Three observable variables are considered:</p>
+<ul>
+<li>Input shards (<span class="arithmatex">\(N_i\)</span>)</li>
+<li>Output shards (<span class="arithmatex">\(N_o\)</span>)</li>
+<li>Transfer commands (<span class="arithmatex">\(N_t\)</span>)</li>
+</ul>
+<p>All three quantities emerge naturally from the coin-selection and mesh-construction algorithms described in Chapter 7.</p>
+<h3 id="transfer-commands-as-the-unit-of-work">Transfer Commands as the Unit of Work</h3>
+<p>An important observation from the dataset is that transfer count and input count are not equivalent.</p>
+<p>For example:</p>
+<ul>
+<li>TX-01 uses 4 input shards but produces 11 transfer commands.</li>
+<li>TX-07 uses 9 input shards but produces 19 transfer commands.</li>
+</ul>
+<p>This demonstrates that a single shard may generate multiple transfer commands when value is partitioned across multiple outputs.</p>
+<p>Consequently, transfer count is a more accurate representation of protocol workload than shard count alone.</p>
+<hr />
+<h3 id="figure-1131-total-gas-vs-transfer-count">Figure 11.3.1 — Total gas vs Transfer count.</h3>
+<p><img alt="Figure 11.3.1 — otal gas vs Transfer count" src="../figures/transfer-vs-total-gas.png" /></p>
+<hr />
+<h4 id="observation">Observation</h4>
+<p>Transfer count is the strongest predictor of gas consumption observed in the evaluation.</p>
+<p>Approximately:</p>
+<div class="arithmatex">\[
+98.4%
+\]</div>
+<p>of the variation in total gas usage is explained solely by transfer count.</p>
+<p>No evidence of super-linear growth was observed across the measured range of:</p>
+<div class="arithmatex">\[
+1 \leq N_t \leq 29
+\]</div>
+<p>transfer commands.</p>
+<p>This result indicates that GhostShard scales approximately linearly with protocol work.</p>
+<hr />
+<h3 id="figure-1132-total-gas-vs-input-shard-count">Figure 11.3.2 — Total gas vs Input Shard count.</h3>
+<p><img alt="Figure 11.3.2 — Total gas vs Input Shard count." src="../figures/input-vs-total.png" /></p>
+<hr />
+<h4 id="observation_1">Observation</h4>
+<p>Input count remains strongly correlated with gas consumption but performs significantly worse than transfer count.</p>
+<p>This occurs because input count does not fully capture protocol workload.</p>
+<p>Two transactions may consume the same number of shards while producing different numbers of transfer commands.</p>
+<p>As a result, shard count serves only as an approximate proxy for transaction complexity.</p>
+<hr />
+<h3 id="figure-1132-total-gas-vs-output-shard-count">Figure 11.3.2 — Total gas vs Output Shard count.</h3>
+<p><img alt="Figure 11.3.2 — Total gas vs Input Shard count." src="../figures/output-vs-total.png" /></p>
+<hr />
+<h4 id="observation_2">Observation</h4>
+<p>Output count exhibits the weakest relationship with gas consumption.</p>
+<p>While output creation contributes to execution cost, recipient count alone does not accurately describe protocol workload.</p>
+<p>Transactions containing identical output counts may perform substantially different numbers of transfers.</p>
+<p>Consequently, output count should not be considered a primary scaling metric.</p>
+<hr />
+<h3 id="scaling-summary">Scaling Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Regression Model</th>
+<th style="text-align: right;"><span class="arithmatex">\(R^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Gas vs Transfer Commands</td>
+<td><span class="arithmatex">\(194,728 + 67,722N_t\)</span></td>
+<td style="text-align: right;"><strong>0.984</strong></td>
+</tr>
+<tr>
+<td>Total Gas vs Input Shards</td>
+<td><span class="arithmatex">\(72,493 + 204,182N_i\)</span></td>
+<td style="text-align: right;">0.824</td>
+</tr>
+<tr>
+<td>Total Gas vs Output Shards</td>
+<td><span class="arithmatex">\(103,991 + 221,410N_o\)</span></td>
+<td style="text-align: right;">0.649</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="discussion">Discussion</h3>
+<p>The evaluation demonstrates that transfer commands constitute the primary unit of protocol work within GhostShard.</p>
+<p>Transfer count substantially outperforms both input count and output count as a predictor of gas consumption.</p>
+<p>The near-linear relationship observed in Figure 3 suggests that GhostShard scales predictably as transaction complexity increases.</p>
+<p>Within the evaluated range, each additional transfer command contributes approximately:</p>
+<div class="arithmatex">\[
+68,000
+\text{ gas}
+\]</div>
+<p>on average.</p>
+<p>This behavior is consistent across Native and ERC-20 transactions and provides evidence that GhostShard's execution model scales linearly rather than super-linearly.</p>
+<p>Among all results presented in Chapter 11, Figure 3 represents the strongest empirical validation of the protocol's scalability properties.</p>
+<h2 id="114-verification-cost-scaling">11.4 Verification Cost Scaling</h2>
+<p>This section isolates the <strong>authorization and validation layer</strong> of GhostShard — the gas consumed proving that a transaction is valid before any asset movement occurs.</p>
+<p>Because GhostShard separates validation from execution through its pre-scan matrix architecture, verification costs can be measured independently from asset-transfer costs.</p>
+<p>Verification gas is defined as:</p>
+<div class="arithmatex">\[
+G_{\text{verification}}=G_{\text{contract}}-G_{\text{execution}}
+\]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\(G_{\text{contract}}\)</span> is the gas consumed inside GhostRouter execution.</li>
+<li><span class="arithmatex">\(G_{\text{execution}}\)</span> is the gas reported by the isolated mesh execution sandbox (<code>innerExecuteMesh</code>).</li>
+</ul>
+<p>Similarly, pre-verification gas is defined as:</p>
+<div class="arithmatex">\[
+G_{\text{preverification}}=G_{\text{total}}-G_{\text{contract}}
+\]</div>
+<p>This decomposition allows validation overhead to be analyzed separately from asset-transfer costs.</p>
+<hr />
+<h3 id="figure-1141-pre-verification-gas-vs-input-shards">Figure 11.4.1 —  Pre-verification Gas vs Input Shards.</h3>
+<p><img alt="Figure 11.3.1 — Pre-verification Gas vs Input Shards" src="../figures/input-vs-preverification.png" /></p>
+<hr />
+<h3 id="table-1141-pre-verification-gas-vs-input-shards-observed-ranges">Table 11.4.1 —  Pre-verification Gas vs Input Shards Observed Ranges.</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum</td>
+<td style="text-align: right;">79,520 gas</td>
+</tr>
+<tr>
+<td>Maximum</td>
+<td style="text-align: right;">455,238 gas</td>
+</tr>
+<tr>
+<td>Mean</td>
+<td style="text-align: right;">245,674 gas</td>
+</tr>
+</tbody>
+</table>
+<p>Pre-verification gas exhibits substantial variation, ranging from approximately 80k gas for single-input ERC-721 transactions to over 450k gas for the largest measured mesh transaction.</p>
+<p>Unlike execution gas, pre-verification gas does not appear to scale solely as a function of input count.</p>
+<p>This behavior is expected because pre-verification includes:</p>
+<ul>
+<li>Transaction calldata processing.</li>
+<li>EIP-7702 authorization validation.</li>
+<li>Signature payload decoding.</li>
+<li>Command-array decoding.</li>
+<li>Announcement-array decoding.</li>
+<li>L1 data fees if applicable</li>
+</ul>
+<p>Consequently, transactions with similar numbers of input shards may exhibit noticeably different pre-verification costs if their calldata payloads differ significantly.</p>
+<p>The scatter plot therefore demonstrates that pre-verification gas is influenced by overall transaction complexity rather than shard count alone.</p>
+<hr />
+<h3 id="figure-1142-verification-gas-vs-transfer-commands">Figure 11.4.2 — Verification Gas vs Transfer Commands.</h3>
+<p><img alt="Figure 11.4.2 — Verification Gas vs Transfer Commands" src="../figures/transfer-vs-verification.png" /></p>
+<hr />
+<h3 id="table-1142-verification-gas-vs-transfer-commands-observed-ranges">Table 11.4.2 — Verification Gas vs Transfer Commands Observed Ranges.</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum</td>
+<td style="text-align: right;">52,681 gas</td>
+</tr>
+<tr>
+<td>Maximum</td>
+<td style="text-align: right;">344,502 gas</td>
+</tr>
+<tr>
+<td>Mean</td>
+<td style="text-align: right;">190,084 gas</td>
+</tr>
+</tbody>
+</table>
+<p>Verification gas displays a strong linear relationship with transfer-command count.</p>
+<p>The smallest transactions (single ERC-721 transfers) require approximately:</p>
+<div class="arithmatex">\[
+52,681
+\text{ gas}
+\]</div>
+<p>of verification overhead.</p>
+<p>The largest measured transaction:</p>
+<div class="arithmatex">\[
+N_t = 29
+\]</div>
+<p>requires:</p>
+<div class="arithmatex">\[
+344,502
+\text{ gas}
+\]</div>
+<p>of verification overhead.</p>
+<p>The resulting trend demonstrates that validation costs scale proportionally with protocol work.</p>
+<p>A linear regression should be reported in the final figure:</p>
+<div class="arithmatex">\[
+G_{\text{verification}}=a
++
+bN_t
+\]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\(a\)</span> represents fixed protocol overhead.</li>
+<li><span class="arithmatex">\(b\)</span> represents marginal verification cost per transfer command.</li>
+</ul>
+<div class="arithmatex">\[
+R^2 \approx 0.997
+\]</div>
+<p>The strong visual linearity suggests that verification overhead scales predictably and does not exhibit super-linear growth.</p>
+<hr />
+<h3 id="figure-1143-verification-gas-as-a-percentage-of-total-gas">Figure 11.4.3 — Verification Gas as a Percentage of Total Gas</h3>
+<p><img alt="Figure 11.4.2 — Verification Gas vs Transfer Commands" src="../figures/verification-share.png" /></p>
+<hr />
+<h4 id="representative-measurements">Representative Measurements</h4>
+<table>
+<thead>
+<tr>
+<th>Transaction Type</th>
+<th style="text-align: right;">Verification Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERC-721 (single transfer)</td>
+<td style="text-align: right;">22.8%</td>
+</tr>
+<tr>
+<td>Medium mesh transaction</td>
+<td style="text-align: right;">~17%</td>
+</tr>
+<tr>
+<td>Large mesh transaction</td>
+<td style="text-align: right;">~16%</td>
+</tr>
+</tbody>
+</table>
+<p>Verification overhead remains bounded across all measured workloads.</p>
+<p>The measured verification fraction ranges approximately from:</p>
+<div class="arithmatex">\[
+16%
+;\text{to};
+23%
+\]</div>
+<p>of total transaction gas.</p>
+<p>The highest percentage occurs in very small transactions because fixed protocol overhead dominates total cost.</p>
+<p>As transaction size increases, the verification fraction decreases slightly because fixed validation costs become amortized across a larger number of transfer commands.</p>
+<p>This behavior indicates that GhostShard becomes relatively more efficient as transaction complexity increases.</p>
+<hr />
+<h3 id="verification-scaling-summary">Verification Scaling Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Strength</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input Shards vs Pre-verification Gas</td>
+<td>Moderate</td>
+<td>Influenced by calldata size and transaction structure</td>
+</tr>
+<tr>
+<td>Transfer Commands vs Verification Gas</td>
+<td>Strong</td>
+<td>Verification cost scales proportionally with work performed</td>
+</tr>
+<tr>
+<td>Verification Share of Total Gas</td>
+<td>Stable</td>
+<td>Remains bounded at approximately 16–23%</td>
+</tr>
+</tbody>
+</table>
+<h4 id="key-finding">Key Finding</h4>
+<p>The results demonstrate that GhostShard's validation layer scales predictably.</p>
+<p>Verification overhead grows approximately linearly with transfer-command count while remaining a minority component of overall gas consumption.</p>
+<p>Even for the largest measured transaction, verification remains substantially smaller than execution cost, confirming that the dominant gas consumer is productive protocol work (asset movement and announcement publication) rather than authorization overhead.</p>
+<h2 id="115-execution-cost-scaling">11.5 Execution Cost Scaling</h2>
+<p>This section isolates the <strong>asset movement layer</strong> of GhostShard — the gas consumed by actual asset transfers, announcement publication, and mesh settlement logic.</p>
+<p>Execution gas is measured directly from the <code>inner_execution_gas</code> value emitted by the <code>MeshExecuted</code> event:</p>
+<div class="arithmatex">\[
+G_{\text{execution}}
+\]</div>
+<p>Unlike preverification and verification costs, execution gas reflects productive protocol work rather than authorization overhead. As a result, execution gas constitutes the largest component of total gas consumption across all measured transactions.</p>
+<hr />
+<h3 id="figure-1151-exxecution-gas-vs-transfer-count">Figure 11.5.1 — Exxecution Gas vs Transfer Count</h3>
+<p><img alt="Figure 11.4.2 — Verification Gas vs Transfer Commands" src="../figures/transfer-vs-png.png" /></p>
+<hr />
+<h4 id="observation_3">Observation</h4>
+<p>Execution gas exhibits a strong positive linear relationship with transfer count.</p>
+<p>Across the measured dataset:</p>
+<ul>
+<li>Minimum execution gas: <strong>98,909 gas</strong></li>
+<li>Maximum execution gas: <strong>1,301,237 gas</strong></li>
+<li>Transfer count range: <strong>1–29 transfers</strong></li>
+</ul>
+<p>The relationship appears highly linear throughout the observed operating range, with no visible evidence of super-linear growth.</p>
+<p>Approximate regression:</p>
+<div class="arithmatex">\[
+G_{\text{execution}}
+\approx
+83,001
++
+44,476 \cdot N_t
+\]</div>
+<p>with:</p>
+<div class="arithmatex">\[
+R^2 \approx 0.96
+\]</div>
+<p>This indicates that transfer count explains nearly all observed execution-gas variance.</p>
+<h4 id="interpretation">Interpretation</h4>
+<p>Execution cost scales primarily with the number of transfer commands executed inside the mesh.</p>
+<p>The fixed intercept represents:</p>
+<ul>
+<li>Mesh execution setup.</li>
+<li>Internal routing overhead.</li>
+<li>Initial state preparation.</li>
+</ul>
+<p>The linear term represents per-transfer work, including:</p>
+<ul>
+<li>Asset transfer execution.</li>
+<li>Announcement generation.</li>
+<li>Output creation.</li>
+<li>Settlement bookkeeping.</li>
+</ul>
+<p>The absence of visible curvature in the regression suggests that GhostShard's execution layer scales linearly over the measured range.</p>
+<hr />
+<h3 id="figure-1152-execution-gas-vs-output-shards">Figure 11.5.2 — Execution Gas vs Output Shards</h3>
+<p><img alt="Figure 11.4.2 — Verification Gas vs Transfer Commands" src="../figures/output-vs-execution.png" /></p>
+<hr />
+<h4 id="observation_4">Observation</h4>
+<p>Execution gas also increases with output count.</p>
+<p>Approximate regression:</p>
+<div class="arithmatex">\[
+G_{\text{execution}}
+\approx
+155,426 \cdot N_o
+-
+23,038
+\]</div>
+<p>with:</p>
+<div class="arithmatex">\[
+R^2 \approx 0.72
+\]</div>
+<p>The relationship is positive but noticeably weaker than the transfer-count relationship.</p>
+<h4 id="interpretation_1">Interpretation</h4>
+<p>Output count influences execution gas because every output typically requires:</p>
+<ul>
+<li>Output construction.</li>
+<li>Ownership assignment.</li>
+<li>ERC-5564 announcement publication.</li>
+<li>Settlement bookkeeping.</li>
+</ul>
+<p>However, output count is not an independent driver of protocol work.</p>
+<p>Many transactions with identical output counts exhibit significantly different execution costs because transfer counts vary substantially.</p>
+<p>As a result:</p>
+<p>$$
+R^2_{N_t}</p>
+<blockquote></blockquote>
+<p>R^2_{N_o}
+$$</p>
+<p>demonstrating that transfer count remains the dominant execution-cost predictor.</p>
+<hr />
+<h3 id="figure-1153-average-execution-gas-composition-by-asset-type">Figure 11.5.3 — Average Execution Gas Composition by Asset Type</h3>
+<p><img alt="Figure 11.4.2 — Verification Gas vs Transfer Commands" src="../figures/avg-exec-gas-by-asset.png" /></p>
+<hr />
+<h3 id="table-1151-average-execution-gas-grouped-by-asset-type">Table 11.5.1 — Average Execution Gas grouped by Asset Type.</h3>
+<table>
+<thead>
+<tr>
+<th>Asset Type</th>
+<th style="text-align: right;">Average Execution Gas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERC-721</td>
+<td style="text-align: right;">98,909</td>
+</tr>
+<tr>
+<td>Native</td>
+<td style="text-align: right;">738,512</td>
+</tr>
+<tr>
+<td>ERC-20</td>
+<td style="text-align: right;">776,367</td>
+</tr>
+</tbody>
+</table>
+<h4 id="observation_5">Observation</h4>
+<p>Execution gas differs across asset classes.</p>
+<p>Several observations emerge:</p>
+<ul>
+<li>ERC-20 transactions exhibit the highest average execution gas.</li>
+<li>Native transfers are slightly cheaper than ERC-20 transfers.</li>
+<li>ERC-721 transfers are substantially cheaper in absolute terms due to the measured sample consisting only of single-input, single-output transfers.</li>
+</ul>
+<p>The relatively small gap between Native and ERC-20 execution costs suggests that GhostShard amortizes much of its protocol overhead across both asset classes.</p>
+<hr />
+<h3 id="figure-1154-execution-share-of-total-gas">Figure 11.5.4 — Execution Share of Total Gas</h3>
+<p><img alt="Figure 11.4.2 — Verification Gas vs Transfer Commands" src="../figures/execution-share.png" /></p>
+<hr />
+<h4 id="observation_6">Observation</h4>
+<p>Execution gas is the dominant contributor to total gas consumption across all asset classes.</p>
+<h3 id="table-1152-average-execution-share-of-total-gas">Table 11.5.2 — Average Execution Share of Total Gas.</h3>
+<table>
+<thead>
+<tr>
+<th>Asset Type</th>
+<th style="text-align: right;">Execution Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERC-721</td>
+<td style="text-align: right;">42.7%</td>
+</tr>
+<tr>
+<td>Native</td>
+<td style="text-align: right;">63.9%</td>
+</tr>
+<tr>
+<td>ERC-20</td>
+<td style="text-align: right;">60.5%</td>
+</tr>
+</tbody>
+</table>
+<h4 id="interpretation_2">Interpretation</h4>
+<p>Several conclusions follow:</p>
+<ul>
+<li>Execution consistently represents the largest gas component.</li>
+<li>Verification and preverification overheads remain bounded.</li>
+<li>As transaction complexity increases, productive protocol work dominates total cost.</li>
+<li>GhostShard spends the majority of gas on asset movement rather than authorization logic.</li>
+</ul>
+<p>This behavior is desirable because it indicates that gas consumption scales primarily with useful work rather than administrative overhead.</p>
+<hr />
+<h3 id="execution-scaling-summary">Execution Scaling Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th style="text-align: right;">Approximate <span class="arithmatex">\(R^2\)</span></th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(G_{\text{execution}}\)</span> vs <span class="arithmatex">\(N_t\)</span></td>
+<td style="text-align: right;">0.96</td>
+<td>Strongest predictor</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(G_{\text{execution}}\)</span> vs <span class="arithmatex">\(N_o\)</span></td>
+<td style="text-align: right;">0.72</td>
+<td>Secondary predictor</td>
+</tr>
+</tbody>
+</table>
+<p>The results demonstrate that execution gas scales linearly with protocol activity.</p>
+<p>Transfer command count remains the fundamental unit of work inside GhostShard's execution layer and explains nearly all observed execution-gas variance.</p>
+<p>Consequently, transaction complexity is best characterized by:</p>
+<div class="arithmatex">\[
+N_t
+\]</div>
+<p>rather than input count or output count, reinforcing the conclusion reached in Section 11.3.</p>
+<h2 id="116-amortization-analysis">11.6 Amortization Analysis</h2>
+<p>This section evaluates how effectively GhostShard amortizes fixed protocol costs as more transfers are bundled into a single mesh transaction.</p>
+<p>A core design goal of the protocol is to distribute transaction overhead across multiple transfers. Components such as paymaster validation, calldata processing, authorization verification, and execution setup introduce fixed costs that become less significant as transaction complexity increases.</p>
+<hr />
+<h3 id="figure-1161-total-gas-per-transfer-vs-transfer-count">Figure 11.6.1 — Total Gas per Transfer vs Transfer Count</h3>
+<p><img alt="Figure 11.4.2 — Verification Gas vs Transfer Commands" src="../figures/transfer-vs-gas-per-transfer.png" /></p>
+<hr />
+<h3 id="observation_7">Observation</h3>
+<p>The dataset shows a strong amortization effect.</p>
+<p>Single-transfer transactions exhibit the highest effective cost:</p>
+<div class="arithmatex">\[
+\approx 232,000
+\text{ gas per transfer}
+\]</div>
+<p>As bundle size increases, effective cost decreases substantially.</p>
+<p>The largest measured transaction:</p>
+<div class="arithmatex">\[
+N_t = 29
+\]</div>
+<p>achieves:</p>
+<div class="arithmatex">\[
+72,447
+\text{ gas per transfer}
+\]</div>
+<p>representing approximately:</p>
+<div class="arithmatex">\[
+3.2\times
+\]</div>
+<p>greater efficiency than a single-transfer transaction.</p>
+<p>The reduction is not perfectly monotonic because transaction composition varies between samples, but the overall downward trend is clear across the dataset.</p>
+<p>Several observations emerge:</p>
+<ul>
+<li>Most amortization benefits are realized between 1 and approximately 12 transfers.</li>
+<li>Beyond approximately 15 transfers, gas-per-transfer begins to stabilize.</li>
+<li>Large bundles consistently remain within the 72k–82k gas-per-transfer range.</li>
+<li>No evidence of efficiency degradation appears at higher transfer counts.</li>
+</ul>
+<p>These results indicate that GhostShard successfully distributes fixed transaction costs across multiple transfers.</p>
+<hr />
+<h3 id="figure-1162-execution-gas-per-transfer-vs-transfer-count">Figure 11.6.2 — Execution Gas per Transfer vs Transfer Count</h3>
+<p><img alt="Figure 11.4.2 — Verification Gas vs Transfer Commands" src="../figures/transfer-vs-exec-gas.png" /></p>
+<hr />
+<h3 id="observation_8">Observation</h3>
+<p>Execution gas exhibits a similar but weaker amortization trend.</p>
+<p>Single-transfer transactions require:</p>
+<div class="arithmatex">\[
+98,909
+\text{ gas}
+\]</div>
+<p>of execution work.</p>
+<p>The largest measured transaction reduces this to:</p>
+<div class="arithmatex">\[
+44,870
+\text{ gas per transfer}
+\]</div>
+<p>representing approximately:</p>
+<div class="arithmatex">\[
+2.2\times
+\]</div>
+<p>improvement.</p>
+<p>Unlike total gas, execution gas is dominated by actual protocol work:</p>
+<ul>
+<li>Asset transfers</li>
+<li>Ownership updates</li>
+<li>Announcement publication</li>
+<li>Mesh settlement operations</li>
+</ul>
+<p>Because these operations scale directly with the number of transfers, execution gas contains a larger variable component and therefore amortizes less aggressively.</p>
+<p>The data shows execution gas per transfer stabilizing around:</p>
+<p>$$
+45,000</p>
+<hr />
+<p>55,000
+\text{ gas}
+$$</p>
+<p>for large bundles.</p>
+<p>This suggests that the protocol's marginal execution cost approaches a relatively stable per-transfer value.</p>
+<hr />
+<h3 id="figure-1163-amortization-efficiency-by-gas-component">Figure 11.6.3 — Amortization Efficiency by Gas Component</h3>
+<p><img alt="Figure 11.4.2 — Verification Gas vs Transfer Commands" src="../figures/armotization-efficiency.png" /></p>
+<hr />
+<h3 id="amortization-efficiency-summary">Amortization Efficiency Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Single Transfer</th>
+<th style="text-align: right;">Largest Bundle (29 Transfers)</th>
+<th style="text-align: right;">Improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Gas / Transfer</td>
+<td style="text-align: right;">~232k</td>
+<td style="text-align: right;">72.4k</td>
+<td style="text-align: right;">~3.2×</td>
+</tr>
+<tr>
+<td>Execution Gas / Transfer</td>
+<td style="text-align: right;">98.9k</td>
+<td style="text-align: right;">44.9k</td>
+<td style="text-align: right;">~2.2×</td>
+</tr>
+<tr>
+<td>Verification Gas / Transfer</td>
+<td style="text-align: right;">52.7k</td>
+<td style="text-align: right;">11.9k</td>
+<td style="text-align: right;">~4.4×</td>
+</tr>
+<tr>
+<td>Preverification Gas / Transfer</td>
+<td style="text-align: right;">79.5k</td>
+<td style="text-align: right;">15.7k</td>
+<td style="text-align: right;">~5.1×</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="discussion_1">Discussion</h3>
+<p>The strongest amortization occurs in the authorization layer.</p>
+<p>Verification and preverification costs contain substantial fixed overhead originating from:</p>
+<ul>
+<li>Paymaster validation</li>
+<li>Authorization processing</li>
+<li>Signature verification</li>
+<li>Calldata decoding</li>
+<li>Transaction setup</li>
+</ul>
+<p>These costs are incurred once per transaction and therefore shrink rapidly on a per-transfer basis as bundle size grows.</p>
+<p>Execution costs amortize more slowly because they are tied directly to asset movement and announcement publication.</p>
+<p>Consequently:</p>
+<ul>
+<li>Preverification achieves the largest efficiency gain (~5×).</li>
+<li>Verification achieves similar savings (~4×).</li>
+<li>Execution improves more modestly (~2×).</li>
+<li>Overall transaction efficiency improves by more than 3×.</li>
+</ul>
+<p>The results demonstrate that GhostShard strongly rewards batching behavior. As transaction complexity increases, fixed protocol overhead becomes increasingly negligible relative to productive work, allowing large mesh transactions to operate at substantially lower effective cost per transfer.</p>
+<h2 id="117-discovery-performance">11.7 Discovery Performance</h2>
+<p>GhostShard inherits the ERC-5564 announcement discovery model.</p>
+<p>Under ERC-5564, every announcement contains a one-byte view tag that allows wallets to reject approximately 255 out of every 256 announcements before performing an expensive ECDH computation.</p>
+<p>Consequently, for a network containing N announcements:</p>
+<div class="arithmatex">\[
+\text{ECDH}_{\text{without}} = N
+\]</div>
+<div class="arithmatex">\[
+\text{ECDH}_{\text{with}} = \frac{N}{256}
+\]</div>
+<p>This produces an expected cryptographic workload reduction of approximately:</p>
+<div class="arithmatex">\[
+256\times
+\]</div>
+<p>The discovery complexity therefore becomes:</p>
+<div class="arithmatex">\[
+O(N)
+\text{ byte comparisons}
++
+O\left(\frac{N}{256}\right)
+\text{ ECDH computations}
+\]</div>
+<p>A detailed analysis of ERC-5564 discovery performance and view-tag filtering can be found in the ERC-5564 specification and associated reference implementations.</p>
+<p>Because GhostShard does not modify the ERC-5564 discovery algorithm, its discovery performance inherits these properties directly.## 11.8 Limitations</p>
+<p>The results presented in this evaluation provide evidence that GhostShard scales linearly across the tested transaction range and that protocol costs can be decomposed into predictable pre-verification, verification, and execution components. However, several limitations should be considered when interpreting these results.</p>
+<h3 id="dataset-size">Dataset Size</h3>
+<p>The evaluation is based on 22 measured mesh transactions executed on Arbitrum Sepolia.</p>
+<p>These transactions span:</p>
+<ul>
+<li>1–29 transfer commands</li>
+<li>1–9 input shards</li>
+<li>1–8 output announcements</li>
+<li>Native ETH, ERC-20, and ERC-721 assets</li>
+</ul>
+<p>While the observed relationships exhibit strong linearity, the dataset remains relatively small compared to the space of possible transaction configurations.</p>
+<p>Future evaluations should include larger transaction corpora covering hundreds or thousands of mesh executions to further validate the reported regression models.</p>
+<hr />
+<h3 id="asset-coverage">Asset Coverage</h3>
+<p>Native ETH and ERC-20 transfers constitute the majority of measured transactions.</p>
+<p>ERC-721 measurements are limited to two single-transfer transactions.</p>
+<p>Consequently:</p>
+<ul>
+<li>ERC-721 baseline costs are measured.</li>
+<li>ERC-721 scaling behavior is not empirically validated.</li>
+<li>Multi-transfer ERC-721 mesh executions remain future work.</li>
+</ul>
+<p>The conclusions regarding linear execution scaling therefore apply most strongly to Native ETH and ERC-20 transfers.</p>
+<hr />
+<h3 id="network-environment">Network Environment</h3>
+<p>All measurements were collected on Arbitrum Sepolia.</p>
+<p>Gas accounting is expected to remain structurally similar across EVM-compatible networks; however:</p>
+<ul>
+<li>calldata pricing differs across chains,</li>
+<li>base transaction costs vary,</li>
+<li>execution environments evolve over time,</li>
+<li>future protocol upgrades may affect gas accounting.</li>
+</ul>
+<p>Absolute gas values should therefore be interpreted as implementation-specific measurements rather than universal constants.</p>
+<p>The scaling relationships are expected to be more portable than the absolute gas numbers.</p>
+<hr />
+<h3 id="discovery-performance">Discovery Performance</h3>
+<p>Announcement discovery results are derived from protocol structure and ERC-5564 view-tag mechanics rather than direct large-scale network measurements.</p>
+<p>The evaluation demonstrates the theoretical reduction in cryptographic workload:</p>
+<div class="arithmatex">\[
+256\times
+\]</div>
+<p>through view-tag filtering.</p>
+<p>However:</p>
+<ul>
+<li>million-announcement datasets were not generated,</li>
+<li>large-scale wallet synchronization was not benchmarked,</li>
+<li>RPC latency effects were not directly measured.</li>
+</ul>
+<p>The discovery analysis should therefore be interpreted as an analytical scalability evaluation rather than a production-scale benchmark.</p>
+<hr />
+<h3 id="compression-behavior">Compression Behavior</h3>
+<p>The compression examples demonstrate the reduction in shard count achievable through mesh execution.</p>
+<p>However, long-term compression equilibrium was not evaluated.</p>
+<p>Specifically:</p>
+<ul>
+<li>user deposit patterns were not simulated,</li>
+<li>user withdrawal patterns were not simulated,</li>
+<li>adversarial fragmentation behavior was not simulated,</li>
+<li>multi-month shard evolution was not modeled.</li>
+</ul>
+<p>As a result, the observed compression efficiency should be viewed as representative examples rather than equilibrium measurements.</p>
+<hr />
+<h3 id="throughput-and-concurrency">Throughput and Concurrency</h3>
+<p>This evaluation focuses on per-transaction cost rather than network throughput.</p>
+<p>The following metrics were not measured:</p>
+<ul>
+<li>paymaster throughput,</li>
+<li>relayer throughput,</li>
+<li>bundler throughput,</li>
+<li>concurrent user activity,</li>
+<li>announcement propagation rates,</li>
+<li>sustained network load.</li>
+</ul>
+<p>Consequently, the results establish transaction-level scalability but do not characterize maximum network capacity.</p>
+<hr />
+<h3 id="implementation-version">Implementation Version</h3>
+<p>All measurements reflect the current GhostShard implementation.</p>
+<p>Future protocol improvements may materially alter observed costs, including:</p>
+<ul>
+<li>authorization compression,</li>
+<li>announcement aggregation,</li>
+<li>calldata optimization,</li>
+<li>verification-path improvements,</li>
+<li>compression heuristics.</li>
+</ul>
+<p>Therefore, the reported values should be interpreted as measurements of the evaluated implementation rather than permanent protocol limits.</p>
+<hr />
+<h3 id="threats-to-validity">Threats to Validity</h3>
+<p>Several factors may influence the generality of the reported results:</p>
+<ul>
+<li>Limited ERC-721 sampling.</li>
+<li>Testnet execution environment.</li>
+<li>Absence of large-scale user simulations.</li>
+<li>Absence of production-scale discovery benchmarks.</li>
+<li>Absence of long-term compression modeling.</li>
+</ul>
+<p>Despite these limitations, the strongest findings of the evaluation remain consistent across the entire dataset:</p>
+<ul>
+<li>Total gas scales approximately linearly with transfer count.</li>
+<li>Verification gas scales approximately linearly with transfer count.</li>
+<li>Execution gas scales approximately linearly with transfer count.</li>
+<li>Gas-per-transfer decreases as bundle size increases.</li>
+<li>View-tag filtering reduces discovery workload by approximately 256×.</li>
+</ul>
+<p>These observations support the central claim that GhostShard achieves scalable privacy-preserving asset transfer through transfer-count-driven execution rather than shard-count-driven execution.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

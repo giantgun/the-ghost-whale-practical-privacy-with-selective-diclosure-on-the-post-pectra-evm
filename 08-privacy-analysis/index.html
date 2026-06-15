@@ -1,0 +1,3212 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.io/08-privacy-analysis/">
+      
+      
+        <link rel="prev" href="../07-economic-model/">
+      
+      
+        <link rel="next" href="../09-compliance-and-selective-disclosure/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Privacy Analysis - The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#8-privacy-analysis" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-header__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Privacy Analysis
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-nav__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-design-rationale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Rationale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-comparison-with-existing-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with Existing Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-system-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-cryptographic-foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cryptographic Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-execution-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-economic-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economic Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Analysis
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81-ownership-unlinkability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Ownership Unlinkability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.1 Ownership Unlinkability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#811-stealth-address-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.1 Stealth Address Derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#812-disposable-ownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.2 Disposable Ownership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#813-shard-retirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.3 Shard Retirement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#814-absence-of-persistent-ownership-containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.4 Absence of Persistent Ownership Containers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#815-observer-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.5 Observer Knowledge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82-sender-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Sender Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2 Sender Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#821-separation-of-authorization-and-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.1 Separation of Authorization and Submission
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#822-observer-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.2 Observer Knowledge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#823-architectural-note-future-execution-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.3 Architectural Note: Future Execution Models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#824-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.4 Limitations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2.4 Limitations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#infrastructure-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure Visibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ownership-correlation-within-a-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ownership Correlation Within a Transaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infrastructure-collusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure Collusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83-recipient-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Recipient Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.3 Recipient Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#831-announcement-and-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.1 Announcement and Discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#832-recipient-attribution-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.2 Recipient Attribution Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#833-encrypted-announcement-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.3 Encrypted Announcement Metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#834-absence-of-public-recipient-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.4 Absence of Public Recipient Resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#835-observer-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.5 Observer Knowledge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84-recipientchange-ambiguity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Recipient–Change Ambiguity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.4 Recipient–Change Ambiguity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#841-output-partition-ambiguity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.1 Output Partition Ambiguity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#842-multi-recipient-ambiguity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.2 Multi-Recipient Ambiguity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#843-amount-ambiguity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.3 Amount Ambiguity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#843-structural-indistinguishability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.3 Structural Indistinguishability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.4.3 Structural Indistinguishability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uniform-announcement-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uniform Announcement Format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uniform-cryptographic-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uniform Cryptographic Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encrypted-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encrypted Metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-randomization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Randomization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85-wallet-reconstruction-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Wallet Reconstruction Resistance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.5 Wallet Reconstruction Resistance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#851-temporal-fragmentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.1 Temporal Fragmentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#852-non-accumulating-ownership-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.2 Non-Accumulating Ownership Information
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#853-observer-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.3 Observer Knowledge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#86-nft-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 NFT Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.6 NFT Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#861-nft-ownership-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6.1 NFT Ownership Privacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#862-nft-transfer-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6.2 NFT Transfer Privacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#863-portfolio-reconstruction-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6.3 Portfolio Reconstruction Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#864-asset-type-confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6.4 Asset-Type Confidentiality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#865-observer-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6.5 Observer Knowledge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#871-announcement-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7.1 Announcement Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#872-public-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7.2 Public Information
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#873-encrypted-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7.3 Encrypted Information
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#874-metadata-length-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7.4 Metadata Length Considerations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#875-privacy-implications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7.5 Privacy Implications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#881-privacy-by-architectural-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8.1 Privacy by Architectural Default
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#882-ownership-population-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8.2 Ownership Population Growth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#883-shard-population-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8.3 Shard Population Growth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#884-transaction-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8.4 Transaction Growth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#885-growth-dynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8.5 Growth Dynamics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#89-trust-assumptions-and-privacy-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9 Trust Assumptions and Privacy Boundaries
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.9 Trust Assumptions and Privacy Boundaries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#891-paymaster-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.1 Paymaster Visibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#892-network-level-metadata-leakage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.2 Network-Level Metadata Leakage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#893-value-correlation-attacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.3 Value Correlation Attacks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#894-temporal-correlation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.4 Temporal Correlation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#895-shard-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.5 Shard Visibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#896-counterparty-knowledge-accumulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.6 Counterparty Knowledge Accumulation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#897-infrastructure-collusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.7 Infrastructure Collusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#898-cryptographic-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.8 Cryptographic Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#810-privacy-summary-ownership-unlinkability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.10 Privacy Summary: Ownership Unlinkability
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-compliance-and-selective-disclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance and Selective Disclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-security-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-performance-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-roadmap-and-future-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81-ownership-unlinkability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Ownership Unlinkability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.1 Ownership Unlinkability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#811-stealth-address-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.1 Stealth Address Derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#812-disposable-ownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.2 Disposable Ownership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#813-shard-retirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.3 Shard Retirement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#814-absence-of-persistent-ownership-containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.4 Absence of Persistent Ownership Containers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#815-observer-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.5 Observer Knowledge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82-sender-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Sender Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2 Sender Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#821-separation-of-authorization-and-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.1 Separation of Authorization and Submission
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#822-observer-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.2 Observer Knowledge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#823-architectural-note-future-execution-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.3 Architectural Note: Future Execution Models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#824-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.4 Limitations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2.4 Limitations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#infrastructure-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure Visibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ownership-correlation-within-a-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ownership Correlation Within a Transaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infrastructure-collusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure Collusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83-recipient-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Recipient Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.3 Recipient Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#831-announcement-and-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.1 Announcement and Discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#832-recipient-attribution-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.2 Recipient Attribution Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#833-encrypted-announcement-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.3 Encrypted Announcement Metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#834-absence-of-public-recipient-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.4 Absence of Public Recipient Resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#835-observer-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3.5 Observer Knowledge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84-recipientchange-ambiguity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Recipient–Change Ambiguity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.4 Recipient–Change Ambiguity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#841-output-partition-ambiguity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.1 Output Partition Ambiguity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#842-multi-recipient-ambiguity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.2 Multi-Recipient Ambiguity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#843-amount-ambiguity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.3 Amount Ambiguity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#843-structural-indistinguishability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4.3 Structural Indistinguishability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.4.3 Structural Indistinguishability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uniform-announcement-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uniform Announcement Format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uniform-cryptographic-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uniform Cryptographic Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encrypted-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encrypted Metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-randomization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output Randomization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85-wallet-reconstruction-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Wallet Reconstruction Resistance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.5 Wallet Reconstruction Resistance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#851-temporal-fragmentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.1 Temporal Fragmentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#852-non-accumulating-ownership-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.2 Non-Accumulating Ownership Information
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#853-observer-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5.3 Observer Knowledge
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#86-nft-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 NFT Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.6 NFT Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#861-nft-ownership-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6.1 NFT Ownership Privacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#862-nft-transfer-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6.2 NFT Transfer Privacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#863-portfolio-reconstruction-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6.3 Portfolio Reconstruction Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#864-asset-type-confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6.4 Asset-Type Confidentiality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#865-observer-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6.5 Observer Knowledge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#871-announcement-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7.1 Announcement Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#872-public-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7.2 Public Information
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#873-encrypted-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7.3 Encrypted Information
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#874-metadata-length-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7.4 Metadata Length Considerations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#875-privacy-implications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7.5 Privacy Implications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#881-privacy-by-architectural-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8.1 Privacy by Architectural Default
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#882-ownership-population-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8.2 Ownership Population Growth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#883-shard-population-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8.3 Shard Population Growth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#884-transaction-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8.4 Transaction Growth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#885-growth-dynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8.5 Growth Dynamics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#89-trust-assumptions-and-privacy-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9 Trust Assumptions and Privacy Boundaries
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.9 Trust Assumptions and Privacy Boundaries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#891-paymaster-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.1 Paymaster Visibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#892-network-level-metadata-leakage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.2 Network-Level Metadata Leakage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#893-value-correlation-attacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.3 Value Correlation Attacks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#894-temporal-correlation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.4 Temporal Correlation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#895-shard-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.5 Shard Visibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#896-counterparty-knowledge-accumulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.6 Counterparty Knowledge Accumulation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#897-infrastructure-collusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.7 Infrastructure Collusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#898-cryptographic-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9.8 Cryptographic Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#810-privacy-summary-ownership-unlinkability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.10 Privacy Summary: Ownership Unlinkability
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="8-privacy-analysis">8. Privacy Analysis</h1>
+<blockquote>
+<p><strong>Question:</strong> What information is hidden, from whom, and under what assumptions?</p>
+</blockquote>
+<p>This chapter analyzes the privacy properties of GhostShard v0 and the information available to different classes of observers.</p>
+<p>GhostShard does not attempt to achieve perfect anonymity or conceal the existence of transactions. Instead, it seeks to make ownership relationships, payment relationships, and wallet reconstruction computationally difficult by restructuring how ownership is represented and transferred on-chain.</p>
+<p>The analysis is organized around the privacy properties that emerge from GhostShard's central design thesis:</p>
+<blockquote>
+<p><strong>Privacy is a property of ownership topology rather than transaction concealment.</strong></p>
+</blockquote>
+<p>Accordingly, this chapter focuses on what observers can infer from publicly visible protocol activity, what information remains hidden, and the assumptions under which those privacy guarantees hold.</p>
+<h2 id="81-ownership-unlinkability">8.1 Ownership Unlinkability</h2>
+<blockquote>
+<p><strong>Question:</strong> Can an observer reliably determine who owns a shard?</p>
+</blockquote>
+<p>Ownership unlinkability is the foundational privacy property of GhostShard.</p>
+<p>If ownership can be reliably mapped to identities, then transaction graphs, transfer histories, and wallet reconstruction become possible regardless of any other privacy mechanisms. Consequently, the primary objective of the ownership model is to prevent observers from establishing durable links between on-chain ownership objects and real-world identities.</p>
+<p>GhostShard achieves this through the combination of stealth address derivation, disposable ownership, shard retirement, and the elimination of persistent ownership containers.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Meta Address]
+
+    --&gt; B[Viewing Key]
+    --&gt; C[Spending Key]
+
+    D[Ephemeral Key]
+
+    B --&gt; E[ECDH Shared Secret]
+    D --&gt; E
+
+    C --&gt; F[Shard Derivation]
+    E --&gt; F
+
+    F --&gt; G[One-Time Shard]</code></pre>
+<hr />
+<h3 id="811-stealth-address-derivation">8.1.1 Stealth Address Derivation</h3>
+<p>Every shard is represented by a stealth address derived from:</p>
+<ol>
+<li>The recipient's viewing public key.</li>
+<li>The recipient's spending public key.</li>
+<li>A fresh ephemeral key pair generated by the sender.</li>
+</ol>
+<p>The derivation procedure is described formally in Chapter 5.</p>
+<p>The resulting shard address is uniquely derived for a specific recipient and transaction while remaining cryptographically unlinkable to the recipient's public meta-address.</p>
+<p>An observer can see:</p>
+<ul>
+<li>The shard address.</li>
+<li>The sender's ephemeral public key.</li>
+<li>The associated transaction data.</li>
+</ul>
+<p>However, without access to the recipient's private viewing key, the observer cannot determine which recipient produced the corresponding shared secret used during shard derivation.</p>
+<p>Consequently, ownership cannot be inferred directly from on-chain address data.</p>
+<p>This property establishes the first layer of ownership privacy: observers can identify that a shard exists, but cannot reliably determine who owns it.</p>
+<hr />
+<h3 id="812-disposable-ownership">8.1.2 Disposable Ownership</h3>
+<p>Every shard is intended for exactly one spend.</p>
+<p>Once a shard participates in a valid transfer, its corresponding entry in the <code>isShardSpent</code> mapping is permanently set to <code>true</code>.</p>
+<p>A spent shard can never be reused.</p>
+<p>This eliminates ownership accumulation, a common weakness in traditional account-based systems.</p>
+<p>In conventional wallet architectures, a single address may receive funds repeatedly over long periods of time. If an observer successfully links that address to an identity, all historical and future activity associated with the address becomes attributable to the same owner.</p>
+<p>GhostShard prevents this form of longitudinal analysis.</p>
+<p>Each shard appears exactly once as an ownership object and disappears after use, preventing observers from building persistent ownership histories around individual addresses.</p>
+<hr />
+<h3 id="813-shard-retirement">8.1.3 Shard Retirement</h3>
+<p>After a shard is spent, it becomes economically inactive.</p>
+<p>Although EIP-7702 delegation remains attached to the address unless explicitly cleared, the shard itself is permanently retired from the ownership graph.</p>
+<p>A retired shard:</p>
+<ul>
+<li>Cannot be spent again.</li>
+<li>Cannot re-enter circulation.</li>
+<li>Cannot participate in future ownership transitions.</li>
+</ul>
+<p>Consequently, even if ownership attribution were somehow achieved after a shard has been consumed, the information provides little value because the associated assets have already moved into newly derived shards.</p>
+<p>Ownership knowledge does not propagate forward through the system.</p>
+<hr />
+<h3 id="814-absence-of-persistent-ownership-containers">8.1.4 Absence of Persistent Ownership Containers</h3>
+<p>GhostShard intentionally avoids persistent ownership containers.</p>
+<p>The protocol does not maintain:</p>
+<ul>
+<li>Wallet accounts.</li>
+<li>Ownership registries.</li>
+<li>User balances.</li>
+<li>Address-based asset inventories.</li>
+</ul>
+<p>The user's meta-address functions only as an off-chain discovery primitive and does not participate directly in transaction execution.</p>
+<p>Ownership exists solely as a collection of independently derived shards.</p>
+<p>The only persistent secret is the user's root seed, which never appears on-chain.</p>
+<p>Because ownership is fragmented across disposable stealth addresses rather than aggregated into persistent containers, observers lack a stable object around which ownership attribution can accumulate.</p>
+<p>This property forms the architectural foundation of GhostShard's privacy model.</p>
+<blockquote>
+<p>Privacy is achieved not by concealing ownership containers, but by eliminating them entirely.</p>
+</blockquote>
+<hr />
+<h3 id="815-observer-knowledge">8.1.5 Observer Knowledge</h3>
+<p>Given an arbitrary shard address observed on-chain, an external observer cannot reliably determine:</p>
+<ul>
+<li>Which meta-address owns the shard.</li>
+<li>Which real-world identity controls the shard.</li>
+<li>Whether two shards belong to the same owner.</li>
+<li>The complete set of shards controlled by a particular user.</li>
+<li>The historical ownership chain leading to the shard.</li>
+</ul>
+<p>The observer can determine only that the shard exists and participated in protocol activity.</p>
+<p>Ownership attribution requires information that never appears on-chain, namely the recipient's private viewing key and the secrets derived from it.</p>
+<p>Under the assumption that secp256k1 and ECDH remain secure, ownership remains cryptographically unlinkable to external observers.</p>
+<h2 id="82-sender-privacy">8.2 Sender Privacy</h2>
+<blockquote>
+<p><strong>Question:</strong> Can an observer determine who initiated a private transfer?</p>
+</blockquote>
+<p>Sender privacy concerns whether protocol activity can be attributed to a specific user.</p>
+<p>In conventional account-based systems, the account that authorizes a transfer is also the account that appears on-chain as the transaction sender. This creates a direct and persistent link between ownership and transaction activity.</p>
+<p>GhostShard separates these roles.</p>
+<p>Users authorize mesh transactions through shard signatures and delegated execution rights, while transaction inclusion is performed by a relayer. Consequently, the entity that appears on-chain as the transaction sender is not the entity that authorized the transfer.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[User Authorization]
+
+    --&gt; B[Signed Mesh Bundle]
+
+    --&gt; C[Relayer Submission]
+
+    --&gt; D[GhostRouter Execution]</code></pre>
+<p>As a result, transaction execution and transaction authorization become distinct observable events.</p>
+<hr />
+<h3 id="821-separation-of-authorization-and-submission">8.2.1 Separation of Authorization and Submission</h3>
+<p>In the v0 architecture, users never submit mesh transactions directly to the blockchain.</p>
+<p>Instead, users construct and authorize a mesh bundle locally. The completed bundle is then forwarded to a relayer, which broadcasts the transaction and invokes the router.</p>
+<p>As a consequence:</p>
+<ul>
+<li>The relayer appears on-chain as the transaction sender.</li>
+<li>The user's meta-address never appears as <code>msg.sender</code>.</li>
+<li>The user's identity is not exposed through transaction submission.</li>
+</ul>
+<p>An observer can identify the relayer that submitted the transaction but cannot directly identify the user that authorized it.</p>
+<hr />
+<h3 id="822-observer-knowledge">8.2.2 Observer Knowledge</h3>
+<p>For a given mesh transaction, an external observer can determine:</p>
+<ul>
+<li>That a transaction occurred.</li>
+<li>Which relayer submitted it.</li>
+<li>Which shards participated in execution.</li>
+<li>Which output shards were created.</li>
+</ul>
+<p>However, the observer cannot reliably determine:</p>
+<ul>
+<li>Which user authorized the transaction.</li>
+<li>Which real-world identity controlled the participating shards.</li>
+<li>Which meta-address originated the transfer.</li>
+</ul>
+<p>The execution record therefore reveals protocol activity without revealing the identity responsible for authorizing that activity.</p>
+<hr />
+<h3 id="823-architectural-note-future-execution-models">8.2.3 Architectural Note: Future Execution Models</h3>
+<p>The sender privacy properties described in this section are specific to the v0 execution architecture.</p>
+<p>In v0, transaction submission is performed by a relayer because shard addresses do not maintain native-token balances and therefore cannot independently fund execution. As a result, the relayer appears on-chain as the transaction sender.</p>
+<p>Future versions of GhostShard may explore execution models in which a shard itself acts as the transaction-originating account.</p>
+<p>Such architectures could become possible if:</p>
+<ul>
+<li>Shards are capable of holding native assets sufficient to fund execution.</li>
+<li>Future account-abstraction systems support sponsored execution without requiring relayer-originated transactions.</li>
+<li>New execution frameworks allow ownership objects to initiate transactions directly while preserving privacy and sponsorship guarantees.</li>
+</ul>
+<p>Under these models, a shard could potentially appear as the transaction sender while remaining unlinkable to a persistent user identity.</p>
+<p>These approaches remain future work and are not part of the current protocol design.</p>
+<p>Importantly, this would change the execution architecture rather than the ownership model. Ownership privacy in GhostShard derives from disposable stealth-address ownership and the properties described in Section 8.1, not from the identity of the transaction submitter.</p>
+<hr />
+<h3 id="824-limitations">8.2.4 Limitations</h3>
+<p>Sender privacy is not absolute.</p>
+<h4 id="infrastructure-visibility">Infrastructure Visibility</h4>
+<p>Paymasters and relayers may possess information unavailable to external observers.</p>
+<p>A sponsoring paymaster may associate a user identity with a transaction request, while a relayer may observe network-level metadata associated with submission.</p>
+<p>These observations arise from infrastructure participation rather than from information revealed on-chain.</p>
+<h4 id="ownership-correlation-within-a-transaction">Ownership Correlation Within a Transaction</h4>
+<p>All input shards participating in a mesh transaction are authorized together.</p>
+<p>Consequently, observers can infer that the consumed shards belonged to the same authorization domain at execution time, even though they cannot determine the identity controlling that domain.</p>
+<h4 id="infrastructure-collusion">Infrastructure Collusion</h4>
+<p>A colluding paymaster and relayer may combine identity information and network metadata to perform stronger attribution analysis than either party could independently.</p>
+<p>Mitigating this risk requires organizational separation, independent operators, or future trust-minimized infrastructure designs.</p>
+<h2 id="83-recipient-privacy">8.3 Recipient Privacy</h2>
+<blockquote>
+<p><strong>Question:</strong> Can observers determine the recipient of a payment?</p>
+</blockquote>
+<p>Recipient privacy concerns whether an observer can identify the intended receiver of a transfer.</p>
+<p>In conventional account-based systems, recipient addresses appear directly within transactions and often accumulate long-lived histories that can be linked to real-world identities.</p>
+<p>GhostShard replaces persistent recipient addresses with disposable stealth addresses derived uniquely for each output. Consequently, recipients do not appear directly on-chain during transaction execution.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Recipient Meta Address]
+
+    --&gt; B[Viewing Key]
+    --&gt; C[Spending Key]
+
+    D[Ephemeral Public Key]
+
+    B --&gt; E[Shared Secret]
+
+    D --&gt; E
+
+    C --&gt; F[Stealth Address]
+    E --&gt; F
+
+    F --&gt; G[ERC-5564 Announcement]</code></pre>
+<hr />
+<h3 id="831-announcement-and-discovery">8.3.1 Announcement and Discovery</h3>
+<p>Every output shard created during mesh execution is accompanied by an ERC-5564 announcement.</p>
+<p>The announcement contains:</p>
+<ul>
+<li>The newly derived stealth address.</li>
+<li>The sender's ephemeral public key.</li>
+<li>Encrypted metadata required for recipient discovery.</li>
+</ul>
+<p>Announcements are publicly visible and are emitted as part of normal protocol operation.</p>
+<p>However, visibility of an announcement does not imply visibility of its recipient.</p>
+<p>An observer can determine that a shard was created, but cannot determine who owns that shard. Recipient discovery requires information available only to the intended recipient.</p>
+<p>As a result, announcements reveal ownership creation without revealing ownership attribution.</p>
+<hr />
+<h3 id="832-recipient-attribution-resistance">8.3.2 Recipient Attribution Resistance</h3>
+<p>Recipient privacy derives from the stealth-address construction described in Chapter 5.</p>
+<p>Each output is associated with a uniquely derived stealth address that can be recognized only by parties possessing the appropriate viewing key.</p>
+<p>Because fresh randomness is used for every output:</p>
+<ul>
+<li>Payments sent to the same recipient produce unrelated on-chain addresses.</li>
+<li>Multiple outputs cannot be reliably linked to the same recipient.</li>
+<li>Recipient identities cannot be inferred from observed stealth addresses.</li>
+</ul>
+<p>An observer therefore lacks a reliable method for mapping observed outputs to recipient identities.</p>
+<hr />
+<h3 id="833-encrypted-announcement-metadata">8.3.3 Encrypted Announcement Metadata</h3>
+<p>The metadata associated with each announcement is encrypted before publication.</p>
+<p>As described in Chapter 5, only parties capable of reconstructing the corresponding shared secret can decrypt the announcement contents.</p>
+<p>To external observers, announcement metadata appears as authenticated ciphertext.</p>
+<p>Consequently, observers cannot determine:</p>
+<ul>
+<li>Asset-specific transfer information.</li>
+<li>Recipient-specific transfer information.</li>
+<li>The contents of the announcement payload.</li>
+</ul>
+<p>The announcement reveals that ownership was created, but not the context associated with that ownership.</p>
+<hr />
+<h3 id="834-absence-of-public-recipient-resolution">8.3.4 Absence of Public Recipient Resolution</h3>
+<p>GhostShard does not maintain a public ownership registry.</p>
+<p>Meta-addresses do not participate directly in transaction execution and are not required to be publicly associated with identities.</p>
+<p>As a result, observers lack any authoritative mechanism for resolving stealth addresses back to recipient identities.</p>
+<p>Even if a stealth address is observed, there is no public mapping that allows an observer to determine who controls it.</p>
+<hr />
+<h3 id="835-observer-knowledge">8.3.5 Observer Knowledge</h3>
+<p>Given an arbitrary ERC-5564 announcement, an external observer can determine:</p>
+<ul>
+<li>That a new shard was created.</li>
+<li>The stealth address associated with that shard.</li>
+<li>The ephemeral public key used during derivation.</li>
+<li>That encrypted metadata exists.</li>
+</ul>
+<p>However, the observer cannot reliably determine:</p>
+<ul>
+<li>Which recipient owns the shard.</li>
+<li>Which meta-address the shard belongs to.</li>
+<li>Whether multiple announcements belong to the same recipient.</li>
+<li>The contents of the encrypted metadata.</li>
+</ul>
+<p>Recipient attribution therefore remains computationally infeasible under the assumptions described in Chapter 5.</p>
+<h2 id="84-recipientchange-ambiguity">8.4 Recipient–Change Ambiguity</h2>
+<blockquote>
+<p><strong>Question:</strong> Given a mesh transaction's outputs, can an observer determine which outputs represent payments and which represent change?</p>
+</blockquote>
+<p>Recipient–change ambiguity is one of GhostShard's primary privacy properties.</p>
+<p>Even when all outputs of a mesh transaction are publicly visible, an observer cannot reliably determine which outputs belong to transaction recipients and which outputs return value to the sender. Because recipient outputs and change outputs are created using the same cryptographic construction and announced through the same protocol mechanisms, they appear indistinguishable on-chain.</p>
+<hr />
+<h3 id="841-output-partition-ambiguity">8.4.1 Output Partition Ambiguity</h3>
+<p>Consider a mesh transaction that creates (M) output shards.</p>
+<p>From an observer's perspective, the outputs must be divided into two categories:</p>
+<ol>
+<li>Recipient outputs.</li>
+<li>Sender change outputs.</li>
+</ol>
+<p>Without additional information, every non-empty partition of the output set is a plausible interpretation.</p>
+<p>The number of valid partitions is:</p>
+<div class="arithmatex">\[
+N_{\text{partitions}}=2^M - 2
+\]</div>
+<p>where the subtraction of two excludes the trivial cases in which all outputs are interpreted as recipient outputs or all outputs are interpreted as change outputs.</p>
+<p>The ambiguity grows exponentially with the number of outputs.</p>
+<table>
+<thead>
+<tr>
+<th>Outputs ((M))</th>
+<th>Valid Partitions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>14</td>
+</tr>
+<tr>
+<td>6</td>
+<td>62</td>
+</tr>
+<tr>
+<td>8</td>
+<td>254</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1022</td>
+</tr>
+</tbody>
+</table>
+<p>Even modest output counts therefore generate a large number of plausible ownership interpretations.</p>
+<hr />
+<h3 id="842-multi-recipient-ambiguity">8.4.2 Multi-Recipient Ambiguity</h3>
+<p>Future versions of GhostShard may support batching payments to multiple recipient meta-addresses within a single mesh transaction.</p>
+<p>In that setting, ambiguity extends beyond identifying recipient outputs versus change outputs.</p>
+<p>Suppose an observer somehow knew which outputs belonged collectively to recipients. The observer would still be unable to determine how those outputs should be grouped into recipient ownership domains.</p>
+<p>Given <span class="arithmatex">\((R)\)</span> recipient-owned outputs, the number of possible ownership partitions is given by the Bell number:</p>
+<div class="arithmatex">\[
+B_R
+\]</div>
+<p>The first few Bell numbers are:</p>
+<table>
+<thead>
+<tr>
+<th>Recipient Outputs (<span class="arithmatex">\((R)\)</span>)</th>
+<th style="text-align: right;">Bell Number (<span class="arithmatex">\((B_R)\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr>
+<td>6</td>
+<td style="text-align: right;">203</td>
+</tr>
+<tr>
+<td>7</td>
+<td style="text-align: right;">877</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align: right;">4,140</td>
+</tr>
+</tbody>
+</table>
+<p>For example, three recipient-owned outputs <span class="arithmatex">\(({A,B,C})\)</span> can correspond to:</p>
+<div class="arithmatex">\[
+({A,B,C})
+\]</div>
+<div class="arithmatex">\[
+({A}),({B,C})
+\]</div>
+<div class="arithmatex">\[
+({B}),({A,C})
+\]</div>
+<div class="arithmatex">\[
+({C}),({A,B})
+\]</div>
+<div class="arithmatex">\[
+({A}),({B}),({C})
+\]</div>
+<p>Thus:</p>
+<div class="arithmatex">\[
+B_3 = 5
+\]</div>
+<p>Even if recipient-owned outputs could somehow be isolated, the ownership structure of those outputs remains ambiguous.</p>
+<hr />
+<h3 id="843-amount-ambiguity">8.4.3 Amount Ambiguity</h3>
+<p>Even if an observer could correctly identify which outputs belong collectively to recipients and which belong collectively to change, a further inference problem remains:</p>
+<blockquote>
+<p>Which outputs collectively represent the logical payment amount?</p>
+</blockquote>
+<p>GhostShard does not represent payments as single outputs.</p>
+<p>Instead, value may be fragmented across multiple recipient-owned shards and multiple change shards. Consequently, observers cannot assume that any individual output corresponds directly to the transferred amount.</p>
+<p>For a transaction producing a recipient-owned output set:</p>
+<div class="arithmatex">\[
+R = \{r_1,r_2,\dots,r_n\}
+\]</div>
+<p>the observer must determine which subset of outputs represents the actual payment amount and which subsets represent ownership fragmentation.</p>
+<p>This introduces an additional combinatorial search problem.</p>
+<p>Given <span class="arithmatex">\((n)\)</span> recipient-owned outputs, the number of possible non-empty output combinations is:</p>
+<div class="arithmatex">\[
+N_{\text{amount}}=
+2^n - 1
+\]</div>
+<p>Each combination represents a plausible interpretation of the logical payment value.</p>
+<p>For example, consider four recipient-owned outputs:</p>
+<div class="arithmatex">\[
+\{A,B,C,D\}
+\]</div>
+<p>An observer must consider:</p>
+<div class="arithmatex">\[
+\{A\}
+\]</div>
+<div class="arithmatex">\[
+\{B\}
+\]</div>
+<div class="arithmatex">\[
+\{A,B\}
+\]</div>
+<div class="arithmatex">\[
+\{A,C,D\}
+\]</div>
+<p>and every other non-empty subset as a potential payment composition.</p>
+<p>Consequently, identifying recipient-owned outputs does not automatically reveal the transferred amount.</p>
+<p>Amount reconstruction therefore becomes a separate inference problem layered on top of recipient–change ambiguity and ownership ambiguity.</p>
+<p>This ambiguity is particularly important because many blockchain-analysis techniques rely on value matching and arithmetic conservation to trace ownership relationships across transactions.</p>
+<p>GhostShard intentionally weakens such analysis by allowing ownership value to be fragmented across multiple independent shards.</p>
+<p>As a result, observers must determine:</p>
+<ol>
+<li>Which outputs belong to recipients.</li>
+<li>Which recipient outputs belong to the same owner.</li>
+<li>Which subsets of those outputs collectively represent a logical payment amount.</li>
+</ol>
+<p>Each stage compounds the uncertainty of the previous stage.</p>
+<hr />
+<h3 id="843-structural-indistinguishability">8.4.3 Structural Indistinguishability</h3>
+<p>The combinatorial ambiguity described above is meaningful only because recipient outputs and change outputs are structurally indistinguishable.</p>
+<p>GhostShard achieves this through several mechanisms.</p>
+<h4 id="uniform-announcement-format">Uniform Announcement Format</h4>
+<p>Every output is announced through the same ERC-5564 announcement structure.</p>
+<p>No field identifies whether an output represents a payment or change.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Recipient Output]
+    --&gt; C[ERC-5564 Announcement]
+
+    B[Change Output]
+    --&gt; C</code></pre>
+<h4 id="uniform-cryptographic-construction">Uniform Cryptographic Construction</h4>
+<p>Recipient outputs and change outputs are derived using the same stealth-address construction described in Chapter 5 and Section 8.1.</p>
+<p>Both use:</p>
+<ul>
+<li>ECDH-derived shared secrets.</li>
+<li>Identical address derivation procedures.</li>
+<li>Identical announcement formats.</li>
+</ul>
+<p>Consequently, output addresses reveal no ownership role.</p>
+<h4 id="encrypted-metadata">Encrypted Metadata</h4>
+<p>Announcement metadata is encrypted before publication.</p>
+<p>Observers cannot inspect ownership information, recipient information, or transfer details contained within announcements.</p>
+<h4 id="output-randomization">Output Randomization</h4>
+<p>Output ordering carries no semantic meaning.</p>
+<p>Observers cannot infer ownership roles from transaction layout or output position.</p>
+<h2 id="85-wallet-reconstruction-resistance">8.5 Wallet Reconstruction Resistance</h2>
+<blockquote>
+<p><strong>Question:</strong> Can an observer reconstruct a user's ownership graph over time?</p>
+</blockquote>
+<p>Wallet reconstruction resistance is not an independent privacy mechanism. It emerges from the interaction of ownership unlinkability, sender privacy, recipient privacy, and recipient–change ambiguity.</p>
+<p>However, GhostShard introduces an additional property:</p>
+<blockquote>
+<p>Ownership attribution does not accumulate over time.</p>
+</blockquote>
+<p>In conventional account-based systems, ownership information compounds. Every new transaction adds information to an existing ownership graph. Addresses persist, balances accumulate, and historical observations remain useful indefinitely.</p>
+<p>GhostShard behaves differently.</p>
+<p>Each shard is a disposable ownership object that is consumed exactly once. When a shard is spent, the previous ownership state is destroyed and replaced by newly derived shards.</p>
+<p>As a result, ownership observations do not naturally carry forward through time.</p>
+<hr />
+<h3 id="851-temporal-fragmentation">8.5.1 Temporal Fragmentation</h3>
+<p>Consider an observer attempting to track a user across multiple transactions.</p>
+<p>At time <span class="arithmatex">\((t_0)\)</span> the observer may identify a set of candidate shards.</p>
+<p>At time <span class="arithmatex">\((t_1)\)</span> those shards are consumed and replaced by new output shards.</p>
+<p>To continue tracking ownership, the observer must determine:</p>
+<ul>
+<li>Which outputs belong to recipients.</li>
+<li>Which outputs belong to change.</li>
+<li>Which ownership transitions occurred.</li>
+<li>Which newly created shards remain under the original owner's control.</li>
+</ul>
+<p>Because these questions cannot be answered deterministically, ownership attribution becomes increasingly uncertain after each transaction.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Ownership State t0]
+
+    --&gt; B[Mesh Transaction]
+
+    --&gt; C[Ownership State t1]
+
+    --&gt; D[Mesh Transaction]
+
+    --&gt; E[Ownership State t2]
+
+    A -. Attribution Hypothesis .-&gt; C
+    C -. Attribution Hypothesis .-&gt; E</code></pre>
+<p>Each transition introduces additional uncertainty.</p>
+<hr />
+<h3 id="852-non-accumulating-ownership-information">8.5.2 Non-Accumulating Ownership Information</h3>
+<p>Traditional blockchain analytics relies on the assumption that ownership information compounds over time.</p>
+<p>GhostShard breaks this assumption.</p>
+<p>Even if an observer develops a plausible ownership hypothesis for one transaction, subsequent transactions continuously fragment that hypothesis through:</p>
+<ul>
+<li>Disposable ownership.</li>
+<li>Stealth-address derivation.</li>
+<li>Recipient–change ambiguity.</li>
+<li>Independent output construction.</li>
+</ul>
+<p>Ownership attribution therefore does not become progressively easier as transaction history grows.</p>
+<p>Instead, uncertainty compounds alongside protocol activity.</p>
+<hr />
+<h3 id="853-observer-knowledge">8.5.3 Observer Knowledge</h3>
+<p>An observer may construct ownership hypotheses.</p>
+<p>However, the observer cannot reliably determine:</p>
+<ul>
+<li>The complete set of shards controlled by a user.</li>
+<li>The historical ownership path connecting multiple shards.</li>
+<li>The future ownership state resulting from a transaction.</li>
+<li>The total balance controlled by a specific ownership domain.</li>
+</ul>
+<p>Consequently, wallet reconstruction remains an inference problem rather than a graph-analysis problem.</p>
+<p>Under the assumptions described in Chapter 5, ownership relationships become increasingly difficult to reconstruct as ownership transitions accumulate over time.</p>
+<h2 id="86-nft-privacy">8.6 NFT Privacy</h2>
+<blockquote>
+<p><strong>Question:</strong> Can an observer determine which NFTs a user owns or track NFT ownership over time?</p>
+</blockquote>
+<p>NFT privacy presents unique challenges because NFTs are indivisible, uniquely identifiable assets with publicly visible ownership records on transparent blockchains.</p>
+<p>In conventional ERC-721 systems, ownership is permanently exposed through the <code>ownerOf(tokenId)</code> mapping. Anyone can query the current owner of a token and reconstruct ownership history through transfer events.</p>
+<p>GhostShard changes the ownership layer rather than the NFT itself.</p>
+<p>NFTs remain standard ERC-721 assets, but ownership is held by disposable stealth-address shards rather than publicly identifiable accounts.</p>
+<hr />
+<h3 id="861-nft-ownership-privacy">8.6.1 NFT Ownership Privacy</h3>
+<p>When an NFT is deposited into GhostShard, ownership is transferred to a shard address.</p>
+<p>From the perspective of the ERC-721 contract:</p>
+<ul>
+<li>The NFT is owned by the shard.</li>
+<li>The shard appears as an ordinary address.</li>
+<li>No relationship exists between the shard and the owner's meta-address.</li>
+</ul>
+<p>Because shard addresses are derived through the stealth-address construction described in Chapter 5 and Section 8.1, observers cannot determine which user controls the NFT.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[User]
+
+    --&gt; B[Meta Address]
+
+    --&gt; C[Stealth Shard]
+
+    --&gt; D[ERC-721 Ownership]
+
+    D --&gt; E[NFT]</code></pre>
+<p>An observer can identify the address currently holding the NFT but cannot determine the identity behind that address.</p>
+<hr />
+<h3 id="862-nft-transfer-privacy">8.6.2 NFT Transfer Privacy</h3>
+<p>NFT transfers inside GhostShard occur through mesh execution.</p>
+<p>When an NFT moves between ownership domains:</p>
+<ol>
+<li>The input shard is consumed.</li>
+<li>A new output shard is created.</li>
+<li>Ownership is transferred to the new shard.</li>
+<li>The new shard is announced through ERC-5564.</li>
+</ol>
+<p>Observers can see that ownership moved from one shard address to another.</p>
+<p>However, they cannot determine:</p>
+<ul>
+<li>Who owned the original shard.</li>
+<li>Who owns the new shard.</li>
+<li>Whether the transfer was a payment, a self-transfer, or a change operation.</li>
+<li>Whether the transfer occurred between different users.</li>
+</ul>
+<p>Ownership transitions remain visible, but ownership attribution remains hidden.</p>
+<hr />
+<h3 id="863-portfolio-reconstruction-resistance">8.6.3 Portfolio Reconstruction Resistance</h3>
+<p>NFT portfolio analysis normally relies on ownership clustering.</p>
+<p>If multiple NFTs belong to addresses that can be linked to the same owner, observers can reconstruct a user's complete collection.</p>
+<p>GhostShard disrupts this process.</p>
+<p>Each NFT may reside in an independent shard:</p>
+<ul>
+<li>Different NFTs may be held by different stealth addresses.</li>
+<li>Shards possess no observable ownership relationship.</li>
+<li>Ownership does not accumulate into a persistent account.</li>
+</ul>
+<p>Consequently, observers cannot reliably determine:</p>
+<ul>
+<li>How many NFTs a user owns.</li>
+<li>Which NFTs belong to the same owner.</li>
+<li>The complete NFT holdings associated with a particular user.</li>
+</ul>
+<p>Portfolio reconstruction therefore reduces to the broader wallet-reconstruction problem discussed in Section 8.5.</p>
+<hr />
+<h3 id="864-asset-type-confidentiality">8.6.4 Asset-Type Confidentiality</h3>
+<p>GhostShard encrypts announcement metadata before publication.</p>
+<p>As discussed in Chapter 5 and Section 8.3, asset-specific information is contained within encrypted announcement metadata that can only be decrypted by the intended recipient.</p>
+<p>As a result, observers cannot determine:</p>
+<ul>
+<li>The asset type associated with an output.</li>
+<li>The token contract involved.</li>
+<li>NFT-specific metadata.</li>
+<li>Token identifiers associated with newly created shards.</li>
+</ul>
+<p>To an external observer, output announcements appear as uniformly structured encrypted objects.</p>
+<p>This means that NFT outputs are indistinguishable from other asset outputs at the announcement layer.</p>
+<hr />
+<h3 id="865-observer-knowledge">8.6.5 Observer Knowledge</h3>
+<p>An observer can determine:</p>
+<ul>
+<li>That an NFT exists.</li>
+<li>The shard address currently holding the NFT.</li>
+<li>That ownership moved between shard addresses.</li>
+<li>The public transfer history recorded by the underlying ERC-721 contract.</li>
+</ul>
+<p>However, the observer cannot reliably determine:</p>
+<ul>
+<li>Which user owns the NFT.</li>
+<li>Which meta-address controls the holding shard.</li>
+<li>Whether multiple NFTs belong to the same owner.</li>
+<li>The complete NFT portfolio of a user.</li>
+<li>The ownership relationships between NFT-holding shards.</li>
+</ul>
+<p>Under the assumptions described in Chapter 5, NFT ownership remains hidden behind the same stealth-address and ownership-fragmentation mechanisms that protect fungible assets.## 8.7 Metadata Confidentiality</p>
+<blockquote>
+<p><strong>Question:</strong> What information is revealed through announcements, and what remains confidential?</p>
+</blockquote>
+<p>GhostShard uses ERC-5564 announcements as the recipient-discovery mechanism. Because announcements are publicly visible, privacy depends on carefully controlling which information must remain observable and which information can be concealed.</p>
+<p>The objective is not to hide the existence of a transfer, but to minimize the amount of information that can be learned from the announcement itself.</p>
+<hr />
+<h3 id="871-announcement-structure">8.7.1 Announcement Structure</h3>
+<p>Every output shard is accompanied by an ERC-5564 announcement containing:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Visibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schemeId</code></td>
+<td>Public</td>
+</tr>
+<tr>
+<td><code>stealthAddress</code></td>
+<td>Public</td>
+</tr>
+<tr>
+<td><code>ephemeralPubKey</code></td>
+<td>Public</td>
+</tr>
+<tr>
+<td><code>metadata</code></td>
+<td>Partially encrypted</td>
+</tr>
+</tbody>
+</table>
+<p>The public fields are required for recipient discovery and protocol interoperability.</p>
+<p>The <code>metadata</code> field contains both publicly visible and encrypted components.</p>
+<hr />
+<h3 id="872-public-information">8.7.2 Public Information</h3>
+<p>An observer can determine:</p>
+<ul>
+<li>That an announcement was emitted.</li>
+<li>The stealth address associated with the new shard.</li>
+<li>The ephemeral public key used during stealth-address derivation.</li>
+<li>The transaction in which the announcement was created.</li>
+<li>The timing of the announcement.</li>
+</ul>
+<p>These values are necessary for recipients to discover newly created shards and therefore cannot be fully concealed.</p>
+<p>Importantly, visibility of these fields does not reveal ownership.</p>
+<p>As discussed in Sections 8.1 and 8.3, a stealth address remains unlinkable to a recipient identity without the corresponding viewing key.</p>
+<hr />
+<h3 id="873-encrypted-information">8.7.3 Encrypted Information</h3>
+<p>Certain announcement data is encrypted using keys derived from the shared secret established during stealth-address derivation.</p>
+<p>Only parties capable of reconstructing that shared secret can decrypt the protected contents.</p>
+<p>Examples include:</p>
+<ul>
+<li>Optional sender-identifying information.</li>
+<li>Recipient-specific transfer metadata.</li>
+<li>Future protocol extensions requiring selective disclosure.</li>
+</ul>
+<p>To external observers, this information appears as authenticated ciphertext.</p>
+<p>Consequently, the existence of metadata is visible, but its contents remain confidential.</p>
+<hr />
+<h3 id="874-metadata-length-considerations">8.7.4 Metadata Length Considerations</h3>
+<p>Metadata length can itself become a side channel.</p>
+<p>If different announcement types produce ciphertexts of different sizes, observers may infer information about the underlying transfer even without decrypting the contents.</p>
+<p>Future versions of GhostShard may standardize encrypted metadata lengths through padding mechanisms.</p>
+<p>Such an approach would prevent observers from distinguishing announcements based on payload size and would reduce metadata-based fingerprinting opportunities.</p>
+<p>This remains future work and is not required for the core privacy guarantees described in this paper.</p>
+<hr />
+<h3 id="875-privacy-implications">8.7.5 Privacy Implications</h3>
+<p>Metadata confidentiality complements the privacy properties discussed throughout this chapter.</p>
+<p>Announcements reveal that ownership objects were created, but do not reveal:</p>
+<ul>
+<li>Who owns them.</li>
+<li>Who created them.</li>
+<li>How outputs should be interpreted.</li>
+<li>The ownership relationships between announcements.</li>
+</ul>
+<p>As a result, announcements function primarily as discovery signals rather than ownership disclosures.</p>
+<p>The blockchain records that new shards exist, while the information required to interpret those shards remains accessible only to the intended recipients.## 8.8 Privacy Set Growth</p>
+<blockquote>
+<p><strong>Question:</strong> How do GhostShard's privacy guarantees evolve as protocol adoption increases?</p>
+</blockquote>
+<p>Unlike privacy systems that rely on optional privacy pools or specialized transaction types, GhostShard embeds privacy directly into its ownership model.</p>
+<p>As protocol participation grows, the set of plausible ownership interpretations available to an observer grows as well. Additional users, shards, and transactions increase uncertainty rather than reducing it.</p>
+<hr />
+<h3 id="881-privacy-by-architectural-default">8.8.1 Privacy by Architectural Default</h3>
+<p>GhostShard does not distinguish between "private users" and "normal users."</p>
+<p>Every deposit creates shards.</p>
+<p>Every transfer creates stealth-address outputs.</p>
+<p>Every recipient discovers ownership through the same announcement mechanism.</p>
+<p>As a result, all users participate in the same privacy system automatically.</p>
+<p>There is no separate privacy pool, shielded mode, or alternate transaction format.</p>
+<p>The protocol therefore avoids the anonymity fragmentation that often occurs when privacy features are optional.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[User A]
+    --&gt; D[GhostShard Ownership Model]
+
+    B[User B]
+    --&gt; D
+
+    C[User C]
+    --&gt; D
+
+    D --&gt; E[Shared Privacy Set]</code></pre>
+<hr />
+<h3 id="882-ownership-population-growth">8.8.2 Ownership Population Growth</h3>
+<p>Ownership unlinkability depends on the number of plausible owners that could control a shard.</p>
+<p>Let</p>
+<div class="arithmatex">\[
+U
+\]</div>
+<p>denote the number of protocol participants.</p>
+<p>For an observed shard, an external observer must consider all users as potential owners.</p>
+<p>Consequently, the ownership anonymity set grows approximately with protocol adoption:</p>
+<div class="arithmatex">\[
+A_{\text{owner}}
+\propto
+U
+\]</div>
+<p>As additional users join the system, ownership attribution becomes increasingly uncertain.</p>
+<hr />
+<h3 id="883-shard-population-growth">8.8.3 Shard Population Growth</h3>
+<p>Each new deposit creates additional ownership objects.</p>
+<p>Let</p>
+<div class="arithmatex">\[
+N
+\]</div>
+<p>denote the number of active shards visible within the system.</p>
+<p>Every additional shard introduces new ownership possibilities and increases the difficulty of ownership clustering.</p>
+<p>Because shards are independently derived and disposable, increases in shard count do not create stronger ownership signals.</p>
+<p>Instead, they expand the space of possible ownership assignments.</p>
+<hr />
+<h3 id="884-transaction-growth">8.8.4 Transaction Growth</h3>
+<p>Every mesh transaction introduces additional ownership transitions and output interpretations.</p>
+<p>As transaction volume increases:</p>
+<ul>
+<li>More stealth addresses are created.</li>
+<li>More announcements are emitted.</li>
+<li>More ownership paths become possible.</li>
+<li>More recipient-versus-change interpretations emerge.</li>
+</ul>
+<p>Consequently, the number of plausible transaction interpretations grows significantly faster than transaction count itself.</p>
+<p>Observers are therefore required to evaluate an increasingly large set of candidate ownership histories.</p>
+<hr />
+<h3 id="885-growth-dynamics">8.8.5 Growth Dynamics</h3>
+<table>
+<thead>
+<tr>
+<th>Growth Factor</th>
+<th>Privacy Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>More users</td>
+<td>Larger ownership anonymity set</td>
+</tr>
+<tr>
+<td>More shards</td>
+<td>Greater ownership ambiguity</td>
+</tr>
+<tr>
+<td>More transactions</td>
+<td>More ownership interpretations</td>
+</tr>
+<tr>
+<td>More announcements</td>
+<td>More candidate recipients</td>
+</tr>
+<tr>
+<td>Uniform participation</td>
+<td>No identifiable privacy subgroup</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p>GhostShard's privacy model strengthens as adoption increases.</p>
+<p>Additional protocol activity expands the space of plausible ownership interpretations available to an observer, making attribution, clustering, and ownership reconstruction progressively more difficult over time.</p>
+<h2 id="89-trust-assumptions-and-privacy-boundaries">8.9 Trust Assumptions and Privacy Boundaries</h2>
+<p>As of the time of this paper, no privacy system provides absolute protection against every possible adversary.</p>
+<p>The privacy properties described throughout this chapter are subject to explicit trust assumptions, infrastructure assumptions, and cryptographic assumptions. This section defines the primary privacy boundaries of GhostShard v0 and identifies the information that may still be available to certain participants.</p>
+<hr />
+<h3 id="891-paymaster-visibility">8.9.1 Paymaster Visibility</h3>
+<p>In the current architecture, a sponsoring paymaster performs user verification before issuing sponsorship approval.</p>
+<p>As part of this process, the paymaster may learn:</p>
+<ul>
+<li>The user's identity according to its verification model.</li>
+<li>The sponsored transaction bundle.</li>
+<li>Transaction timing.</li>
+<li>Asset transfer details.</li>
+</ul>
+<p>Consequently, a malicious or compromised paymaster may associate user identities with protocol activity.</p>
+<p>This visibility is a consequence of the sponsorship model rather than a weakness in the privacy architecture itself.</p>
+<blockquote>
+<p>GhostShard hides users from public observers, not necessarily from infrastructure providers that participate directly in transaction authorization.</p>
+</blockquote>
+<p><strong>Potential Mitigations</strong></p>
+<ul>
+<li>Self-funded execution.</li>
+<li>Multiple competing paymasters.</li>
+<li>Future threshold-signing architectures.</li>
+<li>Future privacy-preserving sponsorship mechanisms.</li>
+</ul>
+<hr />
+<h3 id="892-network-level-metadata-leakage">8.9.2 Network-Level Metadata Leakage</h3>
+<p>Transaction bundles are submitted to relayers before appearing on-chain.</p>
+<p>A relayer may therefore observe:</p>
+<ul>
+<li>Submission timing.</li>
+<li>Network metadata.</li>
+<li>IP-address information.</li>
+<li>Request patterns.</li>
+</ul>
+<p>Even when transaction contents remain private, network-level observations may provide additional attribution signals.</p>
+<p>This class of attack exists independently of GhostShard and affects most blockchain systems that rely on network communication.</p>
+<p><strong>Potential Mitigations</strong></p>
+<ul>
+<li>VPNs.</li>
+<li>Tor.</li>
+<li>Private relay infrastructure.</li>
+<li>Future peer-to-peer submission networks.</li>
+</ul>
+<hr />
+<h3 id="893-value-correlation-attacks">8.9.3 Value Correlation Attacks</h3>
+<p>An observer possessing external knowledge about expected transfer values may attempt to reduce ambiguity by analyzing observable asset movements.</p>
+<p>For example, if an observer knows:</p>
+<ul>
+<li>The approximate value being transferred.</li>
+<li>The assets entering a transaction.</li>
+<li>The assets leaving a transaction.</li>
+</ul>
+<p>then some recipient–change interpretations may become less plausible than others.</p>
+<p>GhostShard does not eliminate this possibility entirely.</p>
+<p>However, ownership fragmentation, output partition ambiguity, and randomized output construction significantly reduce the effectiveness of simple value-tracing techniques.</p>
+<p><strong>Potential Mitigations</strong></p>
+<ul>
+<li>Larger ownership fragmentation.</li>
+<li>Multi-shard spending.</li>
+<li>Larger output sets.</li>
+<li>Shared infrastructure usage.</li>
+</ul>
+<hr />
+<h3 id="894-temporal-correlation">8.9.4 Temporal Correlation</h3>
+<p>Timing information remains publicly observable.</p>
+<p>An observer may attempt to correlate:</p>
+<ul>
+<li>Receipt of an output shard.</li>
+<li>Subsequent spending activity.</li>
+<li>Related external events.</li>
+</ul>
+<p>For example, rapidly spending a newly received shard may provide additional information to a determined observer.</p>
+<p>Temporal observations do not directly reveal ownership, but they may reduce uncertainty when combined with external knowledge.</p>
+<p><strong>Potential Mitigations</strong></p>
+<ul>
+<li>Delayed spending.</li>
+<li>Ownership fragmentation.</li>
+<li>Independent transaction timing.</li>
+<li>Increased network usage and participant diversity.</li>
+</ul>
+<hr />
+<h3 id="895-shard-visibility">8.9.5 Shard Visibility</h3>
+<p>Input shards participating in execution are visible on-chain.</p>
+<p>Observers can determine:</p>
+<ul>
+<li>Which shards were consumed.</li>
+<li>Which shards were created.</li>
+<li>Which shards participated in a transaction.</li>
+</ul>
+<p>If an external party independently links a shard to an identity through off-chain information, that shard's participation in a transaction becomes observable.</p>
+<p>This limitation is inherent to ownership-transition systems that publish transaction activity on a public ledger.</p>
+<p>GhostShard mitigates the impact through disposable ownership:</p>
+<ul>
+<li>Shards are spent once.</li>
+<li>Shards are permanently retired after use.</li>
+<li>Ownership information does not naturally propagate forward.</li>
+</ul>
+<p>Consequently, even successful attribution of a historical shard provides limited visibility into future ownership.</p>
+<hr />
+<hr />
+<h3 id="896-counterparty-knowledge-accumulation">8.9.6 Counterparty Knowledge Accumulation</h3>
+<p>Repeated counterparties may possess information unavailable to ordinary blockchain observers.</p>
+<p>Over time, a recurring recipient can accumulate knowledge about:</p>
+<ul>
+<li>Historical payments they received.</li>
+<li>Expected payment schedules.</li>
+<li>Typical transfer amounts.</li>
+<li>Business relationships.</li>
+<li>External contextual information.</li>
+</ul>
+<p>This information may allow a counterparty to make stronger ownership inferences than a passive observer relying solely on public blockchain data.</p>
+<p>For example, a supplier receiving regular payments from the same organization may gradually develop a more accurate model of that organization's transaction behavior than an external analyst.</p>
+<p>Such observations may improve:</p>
+<ul>
+<li>Temporal correlation.</li>
+<li>Amount correlation.</li>
+<li>Ownership inference.</li>
+</ul>
+<p>However, these observations arise from direct participation in economic activity rather than from weaknesses in GhostShard's privacy architecture.</p>
+<p>Importantly, counterparties still do not automatically obtain:</p>
+<ul>
+<li>Viewing-key access.</li>
+<li>Ownership discovery capabilities.</li>
+<li>Wallet reconstruction capabilities.</li>
+<li>Visibility into unrelated counterparties.</li>
+<li>Visibility into unrelated transactions.</li>
+</ul>
+<p>Their knowledge remains limited to information acquired through repeated interaction.</p>
+<p>This behavior closely resembles privacy in physical cash systems.</p>
+<blockquote>
+<p>Individuals who repeatedly transact with one another naturally accumulate contextual knowledge that external observers do not possess.</p>
+</blockquote>
+<p>GhostShard preserves this property while preventing those observations from expanding into protocol-wide ownership visibility.</p>
+<hr />
+<h3 id="897-infrastructure-collusion">8.9.7 Infrastructure Collusion</h3>
+<p>A paymaster and relayer operating together may possess substantially more information than either party individually.</p>
+<p>Such an entity could potentially combine:</p>
+<ul>
+<li>User identity information.</li>
+<li>Transaction details.</li>
+<li>Network metadata.</li>
+<li>Timing information.</li>
+</ul>
+<p>GhostShard does not currently prevent this form of infrastructure-level correlation.</p>
+<p>Mitigating collusion requires either:</p>
+<ul>
+<li>Independent infrastructure operators.</li>
+<li>Competitive infrastructure markets.</li>
+<li>Future cryptographic protocols that minimize infrastructure trust.</li>
+</ul>
+<hr />
+<h3 id="898-cryptographic-assumptions">8.9.8 Cryptographic Assumptions</h3>
+<p>The privacy guarantees of GhostShard ultimately depend on the security of the cryptographic primitives described in Chapter 5.</p>
+<p>In particular:</p>
+<ul>
+<li>Stealth-address privacy relies on the hardness of elliptic-curve discrete logarithms over secp256k1.</li>
+<li>Shared-secret derivation relies on the security of ECDH.</li>
+<li>Metadata confidentiality relies on HKDF-SHA256 and AES-256-GCM.</li>
+</ul>
+<p>If these assumptions fail, ownership privacy may be compromised.</p>
+<p>The encrypted metadata component is expected to remain secure against known practical attacks for the foreseeable future.</p>
+<p>However, large-scale fault-tolerant quantum computers would threaten secp256k1-based constructions and could potentially weaken ownership unlinkability.</p>
+<p>Post-quantum migration remains future work.</p>
+<h2 id="810-privacy-summary-ownership-unlinkability">8.10 Privacy Summary: Ownership Unlinkability</h2>
+<p>The primary privacy objective of GhostShard is <strong>ownership unlinkability</strong>: preventing observers from reliably determining which on-chain assets, outputs, and transactions belong to the same ownership domain.</p>
+<p>Unlike privacy systems that attempt to conceal transaction existence, GhostShard operates under the assumption that observers possess complete visibility of blockchain state. Transactions, announcements, execution traces, and ownership transitions remain publicly observable.</p>
+<p>The protocol instead focuses on preventing reliable reconstruction of ownership relationships from that information.</p>
+<p>Ownership unlinkability emerges from the composition of several independent ambiguity layers, each obstructing a different stage of the ownership-reconstruction process.</p>
+<p>An observer attempting to reconstruct ownership relationships must simultaneously answer the following questions:</p>
+<table>
+<thead>
+<tr>
+<th>Ambiguity Layer</th>
+<th>Observer's Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partition Ambiguity</td>
+<td>Which outputs are recipient payments and which are sender change?</td>
+</tr>
+<tr>
+<td>Ownership Ambiguity</td>
+<td>Which recipient-owned shards belong to the same recipient?</td>
+</tr>
+<tr>
+<td>Amount Ambiguity</td>
+<td>Which shards collectively represent a logical payment amount?</td>
+</tr>
+<tr>
+<td>Temporal Ambiguity</td>
+<td>Which transactions and future spends belong to the same participant?</td>
+</tr>
+</tbody>
+</table>
+<p>Partition ambiguity prevents reliable classification of outputs into recipient and change domains.</p>
+<p>Ownership ambiguity prevents recipient clustering by obscuring how recipient-owned shards should be grouped into ownership sets.</p>
+<p>Amount ambiguity prevents observers from using value-based heuristics to reconstruct ownership relationships between shards.</p>
+<p>Temporal ambiguity prevents reliable linkage of ownership activity across time, weakening transaction graph analysis and longitudinal tracking.</p>
+<p>Importantly, these ambiguity layers are not independent. They reinforce one another.</p>
+<p>Solving any single inference problem does not reveal ownership relationships unless the remaining inference problems are also solved.</p>
+<p>For example:</p>
+<ul>
+<li>Identifying a recipient-owned shard set does not reveal how many recipients participated.</li>
+<li>Reconstructing a logical payment amount does not reveal which recipient owns that amount.</li>
+<li>Linking transactions across time does not reveal how outputs should be partitioned into ownership domains.</li>
+</ul>
+<p>Consequently, ownership reconstruction becomes a multi-dimensional inference problem rather than a direct observation problem.</p>
+<p>GhostShard therefore derives privacy not from hiding transactions themselves, but from preventing reliable reconstruction of ownership relationships between transaction outputs, recipients, and future ownership transitions.</p>
+<p>The resulting privacy guarantee is ownership unlinkability: the inability of an observer to confidently determine which assets, outputs, or transactions belong to the same participant despite complete access to on-chain information.</p>
+<p>Under the cryptographic assumptions described in Chapter 5, ownership attribution remains an inference problem with multiple unresolved dimensions rather than a deterministic consequence of blockchain transparency.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

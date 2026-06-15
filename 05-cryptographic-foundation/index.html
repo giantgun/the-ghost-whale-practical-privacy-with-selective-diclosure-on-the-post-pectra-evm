@@ -1,0 +1,4100 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.io/05-cryptographic-foundation/">
+      
+      
+        <link rel="prev" href="../04-system-overview/">
+      
+      
+        <link rel="next" href="../06-execution-model/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Cryptographic Foundation - The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-cryptographic-foundation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-header__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cryptographic Foundation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-nav__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-design-rationale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Rationale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-comparison-with-existing-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with Existing Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-system-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cryptographic Foundation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cryptographic Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-identity-and-key-hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Identity and Key Hierarchy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 Identity and Key Hierarchy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#521-key-hierarchy-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.1 Key Hierarchy Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#522-root-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.2 Root Identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#523-root-seed-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.3 Root Seed Derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#524-deterministic-key-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.4 Deterministic Key Derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spending-key-material" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spending Key Material
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#viewing-key-material" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewing Key Material
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-encryption-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Encryption Key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#525-spending-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.5 Spending Keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#526-viewing-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.6 Viewing Keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#527-database-encryption-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.7 Database Encryption Keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#528-security-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.8 Security Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deterministic-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deterministic Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minimal-trust-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal Trust Surface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wallet Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#529-future-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.9 Future Extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-meta-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Meta-Addresses
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 Meta-Addresses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#531-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.1 Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#532-erc-5564-meta-address-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.2 ERC-5564 Meta-Address Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#533-public-key-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.3 Public Key Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#534-publishing-meta-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.4 Publishing Meta-Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#off-chain-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Off-Chain Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-6538-registration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-6538 Registration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#535-receiving-identity-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.5 Receiving Identity Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#536-dual-key-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.6 Dual-Key Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#537-privacy-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.7 Privacy Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reusable-receiving-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reusable Receiving Identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recipient-unlinkability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recipient Unlinkability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-ownership-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No Ownership Exposure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional-public-discoverability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional Public Discoverability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#538-future-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.8 Future Extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#539-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.9 Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-stealth-address-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Stealth Address Generation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 Stealth Address Generation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#541-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.1 Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#542-ephemeral-key-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.2 Ephemeral Key Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#543-shared-secret-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.3 Shared Secret Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#544-stealth-public-key-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.4 Stealth Public Key Derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#545-shard-address-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.5 Shard Address Creation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#546-recipient-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.6 Recipient Reconstruction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#547-shard-private-key-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.7 Shard Private Key Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#548-relationship-to-disposable-ownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.8 Relationship to Disposable Ownership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#549-future-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.9 Future Extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-announcement-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Announcement Discovery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 Announcement Discovery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#551-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.1 Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#552-announcement-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.2 Announcement Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#553-recipient-scanning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.3 Recipient Scanning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#554-view-tag-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.4 View Tag Filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#555-ownership-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.5 Ownership Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#556-metadata-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.6 Metadata Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#557-discovery-complexity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.7 Discovery Complexity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#558-relationship-to-ownership-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.8 Relationship to Ownership Privacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#559-future-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.9 Future Extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-metadata-confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Metadata Confidentiality
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6 Metadata Confidentiality">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#561-metadata-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.1 Metadata Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#562-shared-secret-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.2 Shared Secret Derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#563-metadata-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.3 Metadata Layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#564-authenticated-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.4 Authenticated Encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#565-confidentiality-and-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.5 Confidentiality and Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confidentiality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#566-design-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.6 Design Rationale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#567-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.7 Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-selective-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Selective Disclosure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7 Selective Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#571-transaction-scoped-shared-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.1 Transaction-Scoped Shared Secrets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#572-metadata-confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.2 Metadata Confidentiality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#573-disclosure-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.3 Disclosure Isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#574-deterministic-disclosure-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.4 Deterministic Disclosure References
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#575-security-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.5 Security Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bounded-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bounded Disclosure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ownership-preservation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ownership Preservation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-deterministic-shared-key-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Deterministic Shared Key Generation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.8 Deterministic Shared Key Generation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#581-motivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.1 Motivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#582-deterministic-ephemeral-key-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.2 Deterministic Ephemeral Key Derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#583-structured-transaction-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.3 Structured Transaction Labels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#584-mesh-transaction-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.4 Mesh Transaction Support
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#585-institutional-disclosure-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.5 Institutional Disclosure Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#586-entropy-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.6 Entropy Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#587-security-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.7 Security Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-disclosure-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent Disclosure Boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-viewing-key-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No Viewing-Key Exposure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operational-simplicity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Simplicity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#588-scope-and-future-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.8 Scope and Future Work
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#510-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.10 Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-execution-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-economic-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economic Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-privacy-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-compliance-and-selective-disclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance and Selective Disclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-security-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-performance-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-roadmap-and-future-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-identity-and-key-hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Identity and Key Hierarchy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 Identity and Key Hierarchy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#521-key-hierarchy-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.1 Key Hierarchy Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#522-root-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.2 Root Identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#523-root-seed-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.3 Root Seed Derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#524-deterministic-key-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.4 Deterministic Key Derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spending-key-material" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spending Key Material
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#viewing-key-material" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewing Key Material
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-encryption-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Encryption Key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#525-spending-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.5 Spending Keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#526-viewing-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.6 Viewing Keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#527-database-encryption-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.7 Database Encryption Keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#528-security-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.8 Security Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deterministic-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deterministic Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#minimal-trust-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal Trust Surface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wallet Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#529-future-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.9 Future Extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-meta-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Meta-Addresses
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 Meta-Addresses">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#531-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.1 Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#532-erc-5564-meta-address-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.2 ERC-5564 Meta-Address Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#533-public-key-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.3 Public Key Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#534-publishing-meta-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.4 Publishing Meta-Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#off-chain-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Off-Chain Distribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-6538-registration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-6538 Registration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#535-receiving-identity-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.5 Receiving Identity Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#536-dual-key-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.6 Dual-Key Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#537-privacy-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.7 Privacy Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reusable-receiving-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reusable Receiving Identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recipient-unlinkability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recipient Unlinkability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-ownership-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No Ownership Exposure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional-public-discoverability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional Public Discoverability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#538-future-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.8 Future Extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#539-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3.9 Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-stealth-address-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Stealth Address Generation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 Stealth Address Generation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#541-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.1 Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#542-ephemeral-key-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.2 Ephemeral Key Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#543-shared-secret-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.3 Shared Secret Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#544-stealth-public-key-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.4 Stealth Public Key Derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#545-shard-address-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.5 Shard Address Creation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#546-recipient-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.6 Recipient Reconstruction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#547-shard-private-key-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.7 Shard Private Key Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#548-relationship-to-disposable-ownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.8 Relationship to Disposable Ownership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#549-future-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.9 Future Extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-announcement-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Announcement Discovery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 Announcement Discovery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#551-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.1 Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#552-announcement-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.2 Announcement Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#553-recipient-scanning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.3 Recipient Scanning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#554-view-tag-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.4 View Tag Filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#555-ownership-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.5 Ownership Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#556-metadata-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.6 Metadata Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#557-discovery-complexity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.7 Discovery Complexity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#558-relationship-to-ownership-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.8 Relationship to Ownership Privacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#559-future-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.9 Future Extensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-metadata-confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Metadata Confidentiality
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6 Metadata Confidentiality">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#561-metadata-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.1 Metadata Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#562-shared-secret-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.2 Shared Secret Derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#563-metadata-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.3 Metadata Layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#564-authenticated-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.4 Authenticated Encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#565-confidentiality-and-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.5 Confidentiality and Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confidentiality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#566-design-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.6 Design Rationale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#567-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6.7 Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-selective-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Selective Disclosure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7 Selective Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#571-transaction-scoped-shared-secrets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.1 Transaction-Scoped Shared Secrets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#572-metadata-confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.2 Metadata Confidentiality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#573-disclosure-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.3 Disclosure Isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#574-deterministic-disclosure-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.4 Deterministic Disclosure References
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#575-security-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.5 Security Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bounded-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bounded Disclosure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ownership-preservation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ownership Preservation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-deterministic-shared-key-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Deterministic Shared Key Generation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.8 Deterministic Shared Key Generation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#581-motivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.1 Motivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#582-deterministic-ephemeral-key-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.2 Deterministic Ephemeral Key Derivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#583-structured-transaction-labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.3 Structured Transaction Labels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#584-mesh-transaction-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.4 Mesh Transaction Support
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#585-institutional-disclosure-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.5 Institutional Disclosure Workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#586-entropy-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.6 Entropy Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#587-security-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.7 Security Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-disclosure-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent Disclosure Boundaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-viewing-key-exposure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No Viewing-Key Exposure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operational-simplicity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Simplicity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#588-scope-and-future-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8.8 Scope and Future Work
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#510-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.10 Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="5-cryptographic-foundation">5. Cryptographic Foundation</h1>
+<h3 id="51-overview">5.1 Overview</h3>
+<p>GhostShard's privacy model is built on a layered cryptographic architecture that combines deterministic identity derivation, stealth addressing, encrypted metadata, and selective disclosure.</p>
+<p>Rather than introducing a new cryptographic primitive, GhostShard composes established standards and techniques—including ERC-5564, elliptic-curve Diffie-Hellman (ECDH) key exchange, authenticated encryption, and deterministic key derivation—into a unified ownership model for the EVM.</p>
+<p>The cryptographic layer serves four primary purposes:</p>
+<ul>
+<li>Deriving protocol-specific keys from a user's root identity.</li>
+<li>Creating unlinkable stealth ownership units (shards).</li>
+<li>Enabling private recipient discovery and metadata exchange.</li>
+<li>Supporting selective disclosure without exposing unrelated activity.</li>
+</ul>
+<p>These mechanisms provide the foundation upon which higher-level protocol properties are built. Recipient privacy, shard ownership, announcement discovery, encrypted asset metadata, and compliance-oriented disclosure all originate from the cryptographic layer.</p>
+<p>However, cryptography alone does not provide the complete GhostShard privacy model. Ownership ambiguity, mesh execution, transaction propagation privacy, gas sponsorship, and economic incentives emerge from the protocol architecture described in later chapters.</p>
+<p>This chapter follows the lifecycle of a shard from key generation to optional disclosure. It begins with identity and key derivation, proceeds through stealth address creation and discovery, then concludes with metadata protection, selective disclosure mechanisms, and the resulting security properties.</p>
+<p>By the end of this chapter, the reader will understand how GhostShard transforms a conventional EVM account into a system capable of private ownership, private discovery, and controlled disclosure while remaining compatible with existing Ethereum infrastructure.</p>
+<h2 id="52-identity-and-key-hierarchy">5.2 Identity and Key Hierarchy</h2>
+<p>The GhostShard cryptographic architecture begins from a single root identity and deterministically derives all protocol keys required for ownership, discovery, viewing, and local data protection.</p>
+<p>This design provides three primary properties:</p>
+<ul>
+<li><strong>Recoverability</strong> — a single wallet backup is sufficient to recover the entire GhostShard identity.</li>
+<li><strong>Key Separation</strong> — spending, viewing, and encryption capabilities remain cryptographically independent.</li>
+<li><strong>Stateless Deployment</strong> — no protocol-specific secrets must be stored on-chain or registered with a trusted service.</li>
+</ul>
+<p>Every GhostShard user begins with a standard EVM Externally Owned Account (EOA). Through a deterministic derivation process, this EOA becomes the root of the entire GhostShard key hierarchy.</p>
+<hr />
+<h3 id="521-key-hierarchy-overview">5.2.1 Key Hierarchy Overview</h3>
+<p>The derivation process can be viewed as a cryptographic tree.</p>
+<pre class="mermaid"><code>flowchart TD
+
+    A[EOA Private Key]
+
+    A --&gt; B[EIP-712 Identity Signature]
+
+    B --&gt; C[Root Seed]
+
+    C --&gt; D[Spending Key]
+    C --&gt; E[Viewing Key]
+    C --&gt; F[Database Encryption Key]
+
+    D --&gt; G[Stealth Ownership]
+    E --&gt; H[Shard Discovery]
+    F --&gt; I[Shard Storage Protection]</code></pre>
+<p>A single identity signature produces a root seed.</p>
+<p>The root seed is expanded into multiple protocol keys through domain-separated key derivation.</p>
+<p>Compromise of one derived key does not reveal any other derived key.</p>
+<hr />
+<h3 id="522-root-identity">5.2.2 Root Identity</h3>
+<p>GhostShard does not introduce a separate wallet system.</p>
+<p>Instead, the user's existing EOA acts as the root cryptographic identity.</p>
+<p>To initialize the protocol, the EOA signs a structured EIP-712 message containing its account address and protocol domain parameters.</p>
+<p>The resulting signature serves as a deterministic identity proof from which all protocol keys are derived.</p>
+<p>Because the signature originates from the user's existing wallet, no additional seed phrase or protocol-specific backup mechanism is required.</p>
+<hr />
+<h3 id="523-root-seed-derivation">5.2.3 Root Seed Derivation</h3>
+<p>Let</p>
+<div class="arithmatex">\[
+\sigma
+\]</div>
+<p>denote the EIP-712 identity signature produced by the user's EOA.</p>
+<p>The protocol derives a root seed</p>
+<div class="arithmatex">\[
+R
+\]</div>
+<p>by computing</p>
+<div class="arithmatex">\[
+R = \operatorname{Keccak256}(\sigma)
+\]</div>
+<p>where</p>
+<div class="arithmatex">\[
+R \in {0,1}^{256}
+\]</div>
+<p>is a uniformly distributed 256-bit value.</p>
+<p>The signature itself consists of the standard ECDSA tuple</p>
+<div class="arithmatex">\[
+(r,s,v)
+\]</div>
+<p>but only the final signature encoding is used as input to the hash function.</p>
+<p>The root seed never leaves the client device and is never transmitted or stored on-chain.</p>
+<hr />
+<h3 id="524-deterministic-key-derivation">5.2.4 Deterministic Key Derivation</h3>
+<p>GhostShard derives protocol keys from the root seed using HKDF-SHA256.</p>
+<p>Let</p>
+<div class="arithmatex">\[
+\operatorname{HKDF}(R,\texttt{info})
+\]</div>
+<p>represent a domain-separated HKDF invocation.</p>
+<p>The protocol derives:</p>
+<h3 id="spending-key-material">Spending Key Material</h3>
+<div class="arithmatex">\[
+K_{\text{spend}}=\operatorname{HKDF}
+\left(
+R,
+\texttt{"ghost-shard-spending-key"}
+\right)
+\]</div>
+<h3 id="viewing-key-material">Viewing Key Material</h3>
+<div class="arithmatex">\[
+K_{\text{view}}=\operatorname{HKDF}
+\left(
+R,
+\texttt{"ghost-shard-viewing-key"}
+\right)
+\]</div>
+<h3 id="database-encryption-key">Database Encryption Key</h3>
+<div class="arithmatex">\[
+K_{\text{db}}=\operatorname{HKDF}
+\left(
+R,
+\texttt{"ghost-shard-db-encryption-key"}
+\right)
+\]</div>
+<p>Distinct context labels provide domain separation between outputs.</p>
+<p>Consequently,</p>
+<div class="arithmatex">\[
+K_{\text{spend}},
+\quad
+K_{\text{view}},
+\quad
+K_{\text{db}}
+\]</div>
+<p>are computationally independent despite sharing the same root seed.</p>
+<hr />
+<h3 id="525-spending-keys">5.2.5 Spending Keys</h3>
+<p>The spending key controls ownership and authorization of GhostShard assets.</p>
+<p>The derived key material must be converted into a valid secp256k1 private scalar.</p>
+<p>Let</p>
+<div class="arithmatex">\[
+n
+\]</div>
+<p>denote the order of the secp256k1 elliptic curve.</p>
+<p>The normalized spending key</p>
+<div class="arithmatex">\[
+sk_{\text{spend}}
+\]</div>
+<p>must satisfy</p>
+<div class="arithmatex">\[
+1 \leq sk_{\text{spend}} &lt; n
+\]</div>
+<p>Invalid outputs are repeatedly hashed until a valid scalar is obtained.</p>
+<p>The corresponding public key is</p>
+<div class="arithmatex">\[
+pk_{\text{spend}}=sk_{\text{spend}} G
+\]</div>
+<p>where</p>
+<div class="arithmatex">\[
+G
+\]</div>
+<p>is the secp256k1 generator point.</p>
+<p>The spending key ultimately controls stealth ownership and authorizes shard spending.</p>
+<hr />
+<h3 id="526-viewing-keys">5.2.6 Viewing Keys</h3>
+<p>The viewing key enables ownership discovery without granting spending authority.</p>
+<p>The derived viewing scalar</p>
+<div class="arithmatex">\[
+sk_{\text{view}}
+\]</div>
+<p>is normalized in the same manner:</p>
+<div class="arithmatex">\[
+1 \leq sk_{\text{view}} &lt; n
+\]</div>
+<p>Its public key is</p>
+<div class="arithmatex">\[
+pk_{\text{view}}=sk_{\text{view}} G
+\]</div>
+<p>The viewing key is used during ERC-5564 announcement scanning and ownership detection.</p>
+<p>Possession of</p>
+<div class="arithmatex">\[
+sk_{\text{view}}
+\]</div>
+<p>allows a user to discover assets but does not permit asset movement.</p>
+<p>This separation forms the foundation for selective disclosure and auditing workflows.</p>
+<hr />
+<h3 id="527-database-encryption-keys">5.2.7 Database Encryption Keys</h3>
+<p>GhostShard maintains local metadata describing:</p>
+<ul>
+<li>Discovered shards</li>
+<li>Transaction history</li>
+<li>User labels</li>
+<li>Cached protocol state</li>
+</ul>
+<p>This information may contain privacy-sensitive information despite never appearing on-chain.</p>
+<p>The database encryption key is derived as</p>
+<div class="arithmatex">\[
+K_{\text{db}}=\operatorname{HKDF}
+\left(
+R,
+\texttt{"ghost-shard-db-encryption-key"}
+\right)
+\]</div>
+<p>Unlike spending and viewing keys, no elliptic-curve normalization is required.</p>
+<p>The key is used directly as symmetric encryption material for storage protection.</p>
+<hr />
+<h3 id="528-security-properties">5.2.8 Security Properties</h3>
+<h3 id="deterministic-recovery">Deterministic Recovery</h3>
+<p>The same identity signature always produces the same root seed:</p>
+<div class="arithmatex">\[
+\sigma
+\rightarrow
+R
+\rightarrow
+{
+K_{\text{spend}},
+K_{\text{view}},
+K_{\text{db}}
+}
+\]</div>
+<p>Recovery therefore requires only access to the original wallet.</p>
+<p>No protocol-specific backup procedure is necessary.</p>
+<h3 id="key-separation">Key Separation</h3>
+<p>Domain-separated HKDF invocations ensure that:</p>
+<div class="arithmatex">\[
+K_{\text{spend}}
+\not\Rightarrow
+K_{\text{view}}
+\]</div>
+<div class="arithmatex">\[
+K_{\text{view}}
+\not\Rightarrow
+K_{\text{db}}
+\]</div>
+<div class="arithmatex">\[
+K_{\text{db}}
+\not\Rightarrow
+K_{\text{spend}}
+\]</div>
+<p>Compromise of one key does not reveal any other derived key.</p>
+<h3 id="minimal-trust-surface">Minimal Trust Surface</h3>
+<p>No derived key material is transmitted over the network.</p>
+<p>No protocol-specific secrets are stored on-chain.</p>
+<p>All derivation occurs locally within the GhostShard SDK.</p>
+<h3 id="wallet-compatibility">Wallet Compatibility</h3>
+<p>Because the root identity originates from a standard EOA signature, GhostShard remains compatible with existing wallets and account-management infrastructure.</p>
+<hr />
+<h3 id="529-future-extensions">5.2.9 Future Extensions</h3>
+<p>The current implementation derives protocol keys from ECDSA-based identities and secp256k1 cryptography.</p>
+<p>Future versions may support:</p>
+<ul>
+<li>Hardware Security Modules (HSMs)</li>
+<li>Trusted Execution Environments (TEEs)</li>
+<li>Multi-signature identity roots</li>
+<li>Post-quantum signature schemes</li>
+</ul>
+<p>Because the architecture is built around deterministic key expansion rather than a specific signature algorithm, future identity systems can be introduced without redesigning the remainder of the protocol.</p>
+<p>The hierarchy therefore provides a migration path for future cryptographic upgrades while preserving compatibility with existing GhostShard ownership structures.</p>
+<h2 id="53-meta-addresses">5.3 Meta-Addresses</h2>
+<p>A meta-address is a reusable public receiving identifier that allows third parties to derive stealth ownership units for a recipient without learning the recipient's ownership graph.</p>
+<p>Unlike a conventional EVM address, a meta-address does not hold assets, sign transactions, or participate directly in protocol execution. Instead, it serves as a cryptographic template from which fresh one-time shard addresses are deterministically derived.</p>
+<p>The meta-address is therefore best understood as a receiving identity rather than an ownership identity.</p>
+<hr />
+<h3 id="531-overview">5.3.1 Overview</h3>
+<p>GhostShard adopts the meta-address construction defined by ERC-5564.</p>
+<p>Each user publishes two public keys:</p>
+<ul>
+<li>A spending public key</li>
+<li>A viewing public key</li>
+</ul>
+<p>Together these keys form a reusable receiving identifier.</p>
+<p>Let</p>
+<div class="arithmatex">\[
+pk_{\text{spend}}
+\]</div>
+<p>denote the spending public key and</p>
+<div class="arithmatex">\[
+pk_{\text{view}}
+\]</div>
+<p>denote the viewing public key.</p>
+<p>The user's meta-address is defined as</p>
+<div class="arithmatex">\[
+M=(pk_{\text{spend}}, pk_{\text{view}})
+\]</div>
+<p>A sender uses</p>
+<div class="arithmatex">\[
+M
+\]</div>
+<p>to derive a unique stealth shard for each transfer.</p>
+<p>The recipient uses the corresponding private keys to discover and control the resulting shard.</p>
+<hr />
+<h3 id="532-erc-5564-meta-address-structure">5.3.2 ERC-5564 Meta-Address Structure</h3>
+<p>GhostShard v0 uses ERC-5564 Scheme ID 1, which specifies secp256k1 stealth addresses with view tags.</p>
+<p>The encoded payload consists of:</p>
+<div class="arithmatex">\[
+M=(\texttt{schemeId},
+pk_{\text{spend}},
+pk_{\text{view}})
+\]</div>
+<p>where</p>
+<div class="arithmatex">\[
+\texttt{schemeId}=1
+\]</div>
+<p>and both public keys are compressed secp256k1 points.</p>
+<p>The resulting binary representation contains:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scheme ID</td>
+<td>1 byte</td>
+</tr>
+<tr>
+<td>Spending Public Key</td>
+<td>33 bytes</td>
+</tr>
+<tr>
+<td>Viewing Public Key</td>
+<td>33 bytes</td>
+</tr>
+</tbody>
+</table>
+<p>for a total payload size of</p>
+<div class="arithmatex">\[
+67 \text{ bytes}
+\]</div>
+<p>The human-readable ERC-5564 representation is encoded as</p>
+<div class="highlight"><pre><span></span><code>st:&lt;chainIdentifier&gt;:0x&lt;schemeId&gt;&lt;spendingPubKey&gt;&lt;viewingPubKey&gt;
+</code></pre></div>
+<p>where the payload is hex encoded.</p>
+<hr />
+<h3 id="533-public-key-construction">5.3.3 Public Key Construction</h3>
+<p>The meta-address is derived from the spending and viewing private keys introduced in Section 5.2.</p>
+<p>Let</p>
+<div class="arithmatex">\[
+sk_{\text{spend}}
+\]</div>
+<p>and</p>
+<div class="arithmatex">\[
+sk_{\text{view}}
+\]</div>
+<p>denote the corresponding private scalars.</p>
+<p>Their public keys are</p>
+<div class="arithmatex">\[
+pk_{\text{spend}}=sk_{\text{spend}}G
+\]</div>
+<p>and</p>
+<div class="arithmatex">\[
+pk_{\text{view}}=sk_{\text{view}}G
+\]</div>
+<p>where</p>
+<div class="arithmatex">\[
+G
+\]</div>
+<p>is the secp256k1 generator point.</p>
+<p>Both public keys are stored in compressed form before inclusion in the meta-address.</p>
+<hr />
+<h3 id="534-publishing-meta-addresses">5.3.4 Publishing Meta-Addresses</h3>
+<p>Meta-addresses may be distributed through either off-chain or on-chain mechanisms.</p>
+<h3 id="off-chain-distribution">Off-Chain Distribution</h3>
+<p>The preferred approach is direct sharing.</p>
+<p>Examples include:</p>
+<ul>
+<li>QR codes</li>
+<li>Contact exchange</li>
+<li>Messaging applications</li>
+<li>Application-level address books</li>
+</ul>
+<p>Because no on-chain registration occurs, no public relationship exists between the user's EOA and receiving identity.</p>
+<p>This provides the strongest privacy guarantees.</p>
+<h3 id="erc-6538-registration">ERC-6538 Registration</h3>
+<p>Users may optionally register their meta-address through the ERC-6538 Registry.</p>
+<p>The registry maps an EOA to a meta-address using:</p>
+<div class="highlight"><pre><span></span><code>registerKeys<span class="p">(</span>
+<span class="w">    </span><span class="kt">uint256</span><span class="w"> </span><span class="nv">schemeId</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">bytes</span><span class="w"> </span><span class="nv">stealthMetaAddress</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Registration simplifies discovery but introduces an explicit public link between:</p>
+<div class="arithmatex">\[
+\text{EOA}
+\longrightarrow
+M
+\]</div>
+<p>This trade-off improves usability at the cost of additional public metadata.</p>
+<p>GhostShard therefore treats registration as optional rather than mandatory.</p>
+<hr />
+<h3 id="535-receiving-identity-separation">5.3.5 Receiving Identity Separation</h3>
+<p>A fundamental property of the design is the separation between receiving identities and ownership identities.</p>
+<p>The meta-address itself:</p>
+<ul>
+<li>Cannot hold assets</li>
+<li>Cannot authorize transactions</li>
+<li>Cannot execute protocol actions</li>
+<li>Cannot spend shards</li>
+</ul>
+<p>Its sole purpose is the derivation of future ownership units.</p>
+<p>This separation ensures that publication of a meta-address does not expose any spendable asset.</p>
+<p>Even complete knowledge of</p>
+<div class="arithmatex">\[
+M=(pk_{\text{spend}}, pk_{\text{view}})
+\]</div>
+<p>provides no ability to control shards.</p>
+<p>Only possession of the corresponding private keys grants ownership.</p>
+<hr />
+<h3 id="536-dual-key-architecture">5.3.6 Dual-Key Architecture</h3>
+<p>GhostShard inherits ERC-5564's dual-key model.</p>
+<p>The spending key and viewing key serve distinct purposes.</p>
+<p>The spending key participates in stealth ownership generation.</p>
+<p>The viewing key participates in recipient discovery.</p>
+<p>Formally,</p>
+<div class="arithmatex">\[
+pk_{\text{spend}}
+\neq
+pk_{\text{view}}
+\]</div>
+<p>and</p>
+<div class="arithmatex">\[
+sk_{\text{spend}}
+\neq
+sk_{\text{view}}
+\]</div>
+<p>with both keys derived independently through the domain-separated hierarchy described in Section 5.2.</p>
+<p>This separation ensures that ownership discovery and asset spending remain independent capabilities.</p>
+<p>Consequently:</p>
+<ul>
+<li>Discovery authority does not imply spending authority.</li>
+<li>Spending authority does not reveal viewing secrets.</li>
+<li>Auditing workflows can be implemented without exposing ownership control.</li>
+</ul>
+<p>This property becomes important for selective disclosure mechanisms introduced later in this chapter.</p>
+<hr />
+<h3 id="537-privacy-properties">5.3.7 Privacy Properties</h3>
+<p>Meta-addresses provide several important privacy guarantees.</p>
+<h3 id="reusable-receiving-identity">Reusable Receiving Identity</h3>
+<p>A single meta-address can safely receive an unlimited number of transfers.</p>
+<p>Each transfer produces a distinct stealth shard.</p>
+<p>Observers cannot determine whether two shards originated from the same meta-address.</p>
+<h3 id="recipient-unlinkability">Recipient Unlinkability</h3>
+<p>Given a stealth shard address</p>
+<div class="arithmatex">\[
+A_s
+\]</div>
+<p>an observer cannot efficiently determine which recipient meta-address generated it.</p>
+<p>The derivation process requires knowledge of private viewing material unavailable to third parties.</p>
+<h3 id="no-ownership-exposure">No Ownership Exposure</h3>
+<p>The meta-address itself never appears as the owner of any asset.</p>
+<p>Only derived shards hold assets.</p>
+<p>Ownership therefore remains separated from public receiving identities.</p>
+<h3 id="optional-public-discoverability">Optional Public Discoverability</h3>
+<p>Users may choose whether to register their meta-address publicly.</p>
+<p>This allows privacy and usability requirements to be balanced according to application needs.</p>
+<hr />
+<h3 id="538-future-extensions">5.3.8 Future Extensions</h3>
+<p>ERC-5564 intentionally supports multiple cryptographic schemes through the scheme identifier field.</p>
+<p>Future GhostShard versions may introduce:</p>
+<ul>
+<li>Post-quantum stealth address schemes</li>
+<li>Alternative elliptic curves</li>
+<li>Threshold ownership constructions</li>
+<li>Hardware-backed receiving identities</li>
+</ul>
+<p>The meta-address abstraction remains unchanged.</p>
+<p>Only the underlying cryptographic scheme associated with the scheme identifier would change.</p>
+<p>This design provides a forward-compatible migration path while preserving the remainder of the GhostShard architecture.</p>
+<hr />
+<h3 id="539-summary">5.3.9 Summary</h3>
+<p>Meta-addresses provide the public receiving layer of GhostShard.</p>
+<p>They allow recipients to publish a reusable receiving identity while keeping ownership distributed across independent stealth shards.</p>
+<p>By separating receiving identities from ownership identities, GhostShard avoids exposing long-lived ownership relationships while preserving compatibility with the ERC-5564 ecosystem.</p>
+<p>The next section describes how senders use a recipient's meta-address to derive one-time shard addresses through elliptic-curve Diffie-Hellman key exchange.</p>
+<h2 id="54-stealth-address-generation">5.4 Stealth Address Generation</h2>
+<p>Stealth address generation is the process by which a sender creates a one-time ownership unit for a recipient using the recipient's meta-address.</p>
+<p>The sender derives a fresh shard address that only the intended recipient can discover and control.</p>
+<p>No interaction with the recipient is required, and no ownership information is revealed on-chain beyond the resulting shard address and announcement metadata.</p>
+<p>GhostShard adopts the stealth address construction defined by ERC-5564 Scheme 1 and extends it as the foundation of the disposable ownership model.</p>
+<hr />
+<h3 id="541-overview">5.4.1 Overview</h3>
+<p>The stealth address generation process can be summarized as:</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Recipient Meta Address]
+
+    A --&gt; B[Viewing Public Key]
+    A --&gt; C[Spending Public Key]
+
+    D[Ephemeral Keypair]
+
+    B --&gt; E[ECDH Shared Secret]
+    D --&gt; E
+
+    E --&gt; F[Stealth Public Key]
+
+    C --&gt; F
+
+    F --&gt; G[Shard Address]</code></pre>
+<p>The sender combines:</p>
+<ul>
+<li>The recipient's public keys</li>
+<li>A newly generated ephemeral keypair</li>
+</ul>
+<p>to derive a unique shard address.</p>
+<p>The recipient later performs the same computation and independently discovers ownership.</p>
+<hr />
+<h3 id="542-ephemeral-key-generation">5.4.2 Ephemeral Key Generation</h3>
+<p>For every transfer, the sender generates a fresh ephemeral private key</p>
+<div class="arithmatex">\[
+e \in [1,n-1]
+\]</div>
+<p>where</p>
+<div class="arithmatex">\[
+n
+\]</div>
+<p>is the order of the secp256k1 curve.</p>
+<p>The corresponding ephemeral public key is</p>
+<div class="arithmatex">\[
+E = eG
+\]</div>
+<p>where</p>
+<div class="arithmatex">\[
+G
+\]</div>
+<p>is the secp256k1 generator point.</p>
+<p>The ephemeral keypair is used exactly once.</p>
+<p>After announcement publication, the ephemeral private key is discarded.</p>
+<p>The ephemeral public key</p>
+<div class="arithmatex">\[
+E
+\]</div>
+<p>is included in the ERC-5564 announcement so that the recipient can later reconstruct the same shared secret.</p>
+<hr />
+<h3 id="543-shared-secret-construction">5.4.3 Shared Secret Construction</h3>
+<p>Let</p>
+<div class="arithmatex">\[
+pk_{\text{view}}
+\]</div>
+<p>denote the recipient's viewing public key.</p>
+<p>The sender computes an Elliptic Curve Diffie–Hellman (ECDH) shared point</p>
+<div class="arithmatex">\[
+S=e \cdot pk_{\text{view}}
+\]</div>
+<p>The x-coordinate of the resulting point is extracted and hashed:</p>
+<div class="arithmatex">\[
+s=\operatorname{Keccak256}
+\left(
+x(S)
+\right)
+\]</div>
+<p>where</p>
+<div class="arithmatex">\[
+s
+\]</div>
+<p>is the shared secret scalar used throughout the remainder of the derivation process.</p>
+<p>Only the sender and recipient can compute</p>
+<div class="arithmatex">\[
+s
+\]</div>
+<p>because both parties possess one side of the ECDH exchange.</p>
+<hr />
+<h3 id="544-stealth-public-key-derivation">5.4.4 Stealth Public Key Derivation</h3>
+<p>Let</p>
+<div class="arithmatex">\[
+pk_{\text{spend}}
+\]</div>
+<p>denote the recipient's spending public key.</p>
+<p>The shard public key is computed as</p>
+<div class="arithmatex">\[
+pk_{\text{shard}}=pk_{\text{spend}}
++
+sG
+\]</div>
+<p>This operation produces a valid secp256k1 public key corresponding to a unique ownership unit.</p>
+<p>The resulting key is mathematically independent from every previously generated shard.</p>
+<p>Each transfer therefore produces a distinct ownership address even when the same recipient receives multiple assets.</p>
+<hr />
+<h3 id="545-shard-address-creation">5.4.5 Shard Address Creation</h3>
+<p>The shard public key is converted into a standard Ethereum address using the normal EVM address derivation procedure.</p>
+<p>Let</p>
+<div class="arithmatex">\[
+pk_{\text{shard}}^{u}
+\]</div>
+<p>denote the uncompressed shard public key.</p>
+<p>The shard address is</p>
+<div class="arithmatex">\[
+A_{\text{shard}}=\operatorname{last}*{20}
+\left(
+\operatorname{Keccak256}
+\left(
+pk*{\text{shard}}^{u}
+\right)
+\right)
+\]</div>
+<p>where</p>
+<div class="arithmatex">\[
+\operatorname{last}_{20}
+\]</div>
+<p>returns the final twenty bytes of the hash output.</p>
+<p>The resulting address is indistinguishable from any ordinary EVM externally owned account.</p>
+<p>No protocol-specific address format is required.</p>
+<hr />
+<h3 id="546-recipient-reconstruction">5.4.6 Recipient Reconstruction</h3>
+<p>When scanning announcements, the recipient extracts the ephemeral public key</p>
+<div class="arithmatex">\[
+E
+\]</div>
+<p>and computes</p>
+<div class="arithmatex">\[
+S'=sk_{\text{view}}
+\cdot E
+\]</div>
+<p>Substituting</p>
+<div class="arithmatex">\[
+E=eG
+\]</div>
+<p>gives</p>
+<div class="arithmatex">\[
+S'=sk_{\text{view}}
+\cdot
+(eG)=e
+\cdot
+(sk_{\text{view}}G)=e
+\cdot
+pk_{\text{view}}=S
+\]</div>
+<p>The sender and recipient therefore derive the same shared point.</p>
+<p>The recipient computes the same shared secret</p>
+<div class="arithmatex">\[
+s
+\]</div>
+<p>and reconstructs the identical shard public key</p>
+<div class="arithmatex">\[
+pk_{\text{shard}}
+\]</div>
+<p>and shard address</p>
+<div class="arithmatex">\[
+A_{\text{shard}}
+\]</div>
+<p>without any communication with the sender.</p>
+<hr />
+<h3 id="547-shard-private-key-recovery">5.4.7 Shard Private Key Recovery</h3>
+<p>Because</p>
+<div class="arithmatex">\[
+pk_{\text{shard}}=pk_{\text{spend}}
++
+sG
+\]</div>
+<p>the corresponding private key is</p>
+<div class="arithmatex">\[
+sk_{\text{shard}}=(sk_{\text{spend}} + s)\bmod n
+\]</div>
+<p>Only the recipient can compute this value because only the recipient possesses</p>
+<div class="arithmatex">\[
+sk_{\text{spend}}
+\]</div>
+<p>The shard private key grants complete control over the ownership unit and is subsequently used for transaction authorization within the GhostShard execution model.</p>
+<hr />
+<h3 id="548-relationship-to-disposable-ownership">5.4.8 Relationship to Disposable Ownership</h3>
+<p>Every stealth address generation event produces a new shard.</p>
+<p>No shard address is reused.</p>
+<p>Repeated transfers to the same recipient therefore create independent ownership units:</p>
+<div class="arithmatex">\[
+A_1,;A_2,;A_3,;\ldots
+\]</div>
+<p>rather than accumulating activity around a persistent address.</p>
+<p>This property forms the cryptographic foundation of GhostShard's disposable ownership model.</p>
+<p>Ownership becomes fragmented across ephemeral shards rather than concentrated around long-lived accounts.</p>
+<hr />
+<h3 id="549-future-extensions">5.4.9 Future Extensions</h3>
+<p>The current construction relies on secp256k1 and ECDH as defined by ERC-5564 Scheme 1.</p>
+<p>Future versions may introduce alternate stealth-address schemes through the ERC-5564 scheme identifier mechanism.</p>
+<p>Potential upgrades include:</p>
+<ul>
+<li>Alternative elliptic curves</li>
+<li>Threshold stealth ownership</li>
+<li>Hardware-backed key derivation</li>
+<li>Post-quantum key exchange systems</li>
+</ul>
+<p>Regardless of the underlying cryptographic primitive, the high-level structure remains unchanged:</p>
+<div class="arithmatex">\[
+\text{Meta Address}
+\rightarrow
+\text{Shared Secret}
+\rightarrow
+\text{Stealth Ownership Unit}
+\]</div>
+<p>The disposable ownership model therefore remains compatible with future cryptographic migrations.</p>
+<h2 id="55-announcement-discovery">5.5 Announcement Discovery</h2>
+<p>Stealth address generation creates a shard, but creation alone is insufficient.</p>
+<p>The recipient must also discover that the shard exists, determine that it belongs to them, and recover the information necessary to manage it.</p>
+<p>GhostShard adopts the ERC-5564 announcement mechanism as its discovery layer.</p>
+<p>Each newly created shard is accompanied by an on-chain announcement containing the information required for recipient discovery and metadata recovery.</p>
+<p>The announcement reveals the existence of a shard while preserving recipient privacy.</p>
+<p>Only the intended recipient can determine ownership of the announced shard.</p>
+<hr />
+<h3 id="551-overview">5.5.1 Overview</h3>
+<p>The announcement discovery process can be viewed as a recipient-side filtering and reconstruction procedure.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[ERC-5564 Announcement]
+
+    A --&gt; B[Extract Ephemeral Public Key]
+
+    B --&gt; C[Compute Shared Secret]
+
+    C --&gt; D[View Tag Check]
+
+    D --&gt; E[Derive Shard Address]
+
+    E --&gt; F[Ownership Match]
+
+    F --&gt; G[Decrypt Metadata]
+
+    G --&gt; H[Register Shard]</code></pre>
+<p>Every recipient independently performs this process.</p>
+<p>No trusted indexer, coordinator, or registry is required for ownership discovery.</p>
+<hr />
+<h3 id="552-announcement-structure">5.5.2 Announcement Structure</h3>
+<p>GhostShard publishes one ERC-5564 announcement for every newly created shard.</p>
+<p>Conceptually, an announcement contains four fields:</p>
+<div class="arithmatex">\[
+\text{Announcement}=(
+\text{schemeId},
+A_{\text{shard}},
+E,
+M
+)
+\]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\(\text{schemeId}\)</span> identifies the stealth-address scheme.</li>
+<li><span class="arithmatex">\(A_{\text{shard}}\)</span> is the resulting shard address.</li>
+<li><span class="arithmatex">\(E\)</span> is the ephemeral public key.</li>
+<li><span class="arithmatex">\(M\)</span> is the encrypted metadata payload.</li>
+</ul>
+<p>The announcement is emitted atomically alongside shard creation.</p>
+<p>If shard creation fails, the announcement is reverted as part of the same transaction.</p>
+<p>This guarantees consistency between ownership creation and ownership discovery.</p>
+<hr />
+<h3 id="553-recipient-scanning">5.5.3 Recipient Scanning</h3>
+<p>Recipients continuously scan the ERC-5564 announcement stream.</p>
+<p>For each announcement, the recipient extracts the ephemeral public key</p>
+<div class="arithmatex">\[
+E
+\]</div>
+<p>and computes the shared point</p>
+<p>S’=sk</p>
+<p>Using the procedure defined in Section 5.4, the recipient derives</p>
+<div class="arithmatex">\[
+s=\operatorname{Keccak256}(x(S))
+\]</div>
+<p>where</p>
+<div class="arithmatex">\[
+s
+\]</div>
+<p>is the shared secret scalar.</p>
+<p>Only recipients possessing the correct viewing key can derive the correct shared secret.</p>
+<p>All other observers obtain meaningless results.</p>
+<hr />
+<h3 id="554-view-tag-filtering">5.5.4 View Tag Filtering</h3>
+<p>Performing a complete stealth-address reconstruction for every announcement would be computationally expensive.</p>
+<p>To reduce scanning cost, GhostShard uses the ERC-5564 view tag mechanism.</p>
+<p>The view tag is defined as:</p>
+<div class="arithmatex">\[
+v=\operatorname{firstByte}(s)
+\]</div>
+<p>where</p>
+<div class="arithmatex">\[
+s
+\]</div>
+<p>is the shared secret.</p>
+<p>The view tag is stored in plaintext within the announcement metadata.</p>
+<p>Upon receiving an announcement, the recipient computes</p>
+<div class="arithmatex">\[
+v'=\operatorname{firstByte}(s')
+\]</div>
+<p>and compares it against the published value.</p>
+<p>If</p>
+<div class="arithmatex">\[
+v' \neq v
+\]</div>
+<p>the announcement is immediately discarded.</p>
+<p>Because the view tag contains eight bits, a random announcement passes the filter with probability</p>
+<div class="arithmatex">\[
+\frac{1}{256}
+\]</div>
+<p>Consequently, approximately</p>
+<div class="arithmatex">\[
+99.6%
+\]</div>
+<p>of unrelated announcements are rejected before any further processing is required.</p>
+<p>The view tag improves discovery efficiency while revealing only a negligible fraction of the shared secret.</p>
+<hr />
+<h3 id="555-ownership-verification">5.5.5 Ownership Verification</h3>
+<p>Announcements that pass the view tag filter undergo ownership verification.</p>
+<p>Using the shared secret</p>
+<div class="arithmatex">\[
+s
+\]</div>
+<p>the recipient reconstructs the shard public key</p>
+<div class="arithmatex">\[
+pk_{\text{shard}}=pk_{\text{spend}}
++
+sG
+\]</div>
+<p>and derives the corresponding address</p>
+<div class="arithmatex">\[
+A'_{\text{shard}}
+\]</div>
+<p>If</p>
+<div class="arithmatex">\[
+A'_{\text{shard}}=A_{\text{shard}}
+\]</div>
+<p>the announcement is confirmed as belonging to the recipient.</p>
+<p>Otherwise the announcement is discarded.</p>
+<p>Ownership detection therefore requires no interaction with the sender and no disclosure of recipient identity.</p>
+<hr />
+<h3 id="556-metadata-recovery">5.5.6 Metadata Recovery</h3>
+<p>After ownership has been confirmed, the recipient decrypts the announcement payload.</p>
+<p>The metadata contains information describing the newly created shard, including:</p>
+<ul>
+<li>Asset type</li>
+<li>Token contract</li>
+<li>Token amount</li>
+<li>NFT identifier</li>
+<li>Optional encrypted sender metadata</li>
+</ul>
+<p>The decryption process is described in Section 5.6.</p>
+<p>Successful decryption completes the discovery process and transforms an anonymous on-chain address into a usable ownership object within the recipient's wallet.</p>
+<hr />
+<h3 id="557-discovery-complexity">5.5.7 Discovery Complexity</h3>
+<p>The discovery algorithm scales linearly with the number of announcements.</p>
+<p>Let</p>
+<div class="arithmatex">\[
+N
+\]</div>
+<p>represent the total number of announcements observed by a recipient.</p>
+<p>The discovery cost is</p>
+<div class="arithmatex">\[
+O(N)
+\]</div>
+<p>with view-tag filtering reducing the number of expensive ownership reconstruction operations to approximately</p>
+<div class="arithmatex">\[
+\frac{N}{256}
+\]</div>
+<p>under normal conditions.</p>
+<p>As network activity grows, recipients therefore process only a small fraction of announcements beyond the initial filtering stage.</p>
+<p>This property enables practical large-scale stealth-address discovery without requiring specialized infrastructure.</p>
+<hr />
+<h3 id="558-relationship-to-ownership-privacy">5.5.8 Relationship to Ownership Privacy</h3>
+<p>Announcement discovery reveals that a stealth transfer occurred.</p>
+<p>It does not reveal the recipient.</p>
+<p>Observers can see:</p>
+<ul>
+<li>The announcement</li>
+<li>The shard address</li>
+<li>The ephemeral public key</li>
+</ul>
+<p>Observers cannot determine:</p>
+<ul>
+<li>Which recipient owns the shard</li>
+<li>Which meta-address was used</li>
+<li>Whether two shards belong to the same recipient</li>
+<li>Whether a shard is a payment or change output</li>
+</ul>
+<p>Ownership discovery therefore remains private even though announcements themselves are publicly visible.</p>
+<hr />
+<h3 id="559-future-extensions">5.5.9 Future Extensions</h3>
+<p>Future versions of GhostShard may introduce additional discovery optimizations, including:</p>
+<ul>
+<li>Larger view tags</li>
+<li>Indexed discovery services</li>
+<li>Chain-specific announcement aggregators</li>
+<li>Zero-knowledge ownership discovery schemes</li>
+</ul>
+<p>These improvements affect discovery efficiency but do not alter the fundamental ownership model.</p>
+<p>Regardless of the discovery mechanism used, ownership remains recoverable only by entities possessing the appropriate viewing key.</p>
+<h2 id="56-metadata-confidentiality">5.6 Metadata Confidentiality</h2>
+<p>Stealth address discovery identifies ownership, but ownership discovery alone is insufficient for practical asset management. Recipients must also learn what assets a shard contains and, in some cases, who created the shard.</p>
+<p>GhostShard therefore associates each shard announcement with metadata describing the shard's contents. The protocol separates metadata into two categories:</p>
+<ul>
+<li><strong>Public asset metadata</strong>, which describes the asset contained within the shard.</li>
+<li><strong>Private sender metadata</strong>, which may contain sender identity information, payment references, invoice identifiers, or application-specific notes.</li>
+</ul>
+<p>Public asset metadata remains unencrypted for efficient discovery and parsing, while private sender metadata is protected through authenticated encryption derived from the shard's ECDH shared secret.</p>
+<hr />
+<h3 id="561-metadata-architecture">5.6.1 Metadata Architecture</h3>
+<p>Each ERC-5564 announcement contains a metadata payload associated with a single shard.</p>
+<p>The metadata structure is divided into a plaintext header and an optional encrypted section.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[View Tag]
+    B[Asset Type]
+    C[Token Address]
+    D[Amount / Token ID]
+    E[Encrypted Sender Information]
+
+    A --&gt; B --&gt; C --&gt; D --&gt; E</code></pre>
+<p>The plaintext header allows recipients to efficiently identify shard contents after discovery.</p>
+<p>The encrypted section protects information that could reveal relationships between counterparties.</p>
+<hr />
+<h3 id="562-shared-secret-derivation">5.6.2 Shared Secret Derivation</h3>
+<p>Metadata encryption reuses the ECDH shared secret generated during stealth address creation.</p>
+<p>Let</p>
+<div class="arithmatex">\[
+S = e \cdot V
+\]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\(e\)</span> is the sender's ephemeral private key.</li>
+<li><span class="arithmatex">\(V\)</span> is the recipient's viewing public key.</li>
+</ul>
+<p>The shared secret is derived as:</p>
+<div class="arithmatex">\[
+sharedSecret = \text{Keccak256}(x(S))
+\]</div>
+<p>where <span class="arithmatex">\(x(S)\)</span> denotes the x-coordinate of the ECDH point.</p>
+<p>A dedicated encryption key is then derived using HKDF-SHA256:</p>
+<div class="arithmatex">\[
+K_{meta}=\operatorname{HKDF}_{SHA256}
+(
+sharedSecret,
+\text{info}=\texttt{"ghost-shard-metadata"}
+)
+\]</div>
+<p>The HKDF context string provides domain separation, ensuring that metadata encryption keys remain independent from any other keys derived from the same shared secret.</p>
+<hr />
+<h3 id="563-metadata-layout">5.6.3 Metadata Layout</h3>
+<p>The metadata payload begins with a fixed-width plaintext header.</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1 byte</td>
+<td>View Tag</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1 byte</td>
+<td>Asset Type</td>
+</tr>
+<tr>
+<td>2</td>
+<td>20 bytes</td>
+<td>Token Address</td>
+</tr>
+<tr>
+<td>22</td>
+<td>32 bytes</td>
+<td>Amount or Token ID</td>
+</tr>
+</tbody>
+</table>
+<p>The total header size is:</p>
+<div class="arithmatex">\[
+1 + 1 + 20 + 32 = 54\text{ bytes}
+\]</div>
+<p>Asset types are encoded as:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Asset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Native Asset</td>
+</tr>
+<tr>
+<td>1</td>
+<td>ERC-20</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ERC-721</td>
+</tr>
+</tbody>
+</table>
+<p>For native assets, the token address field is set to the zero address.</p>
+<p>When sender metadata is present, the encrypted section is appended after the header:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IV</td>
+<td>12 bytes</td>
+</tr>
+<tr>
+<td>Ciphertext</td>
+<td>Variable</td>
+</tr>
+<tr>
+<td>Authentication Tag</td>
+<td>16 bytes</td>
+</tr>
+</tbody>
+</table>
+<p>The complete structure is therefore:</p>
+<div class="highlight"><pre><span></span><code>+-----------------------------+
+| Plaintext Header (54 bytes) |
++-----------------------------+
+| AES-GCM IV (12 bytes)       |
++-----------------------------+
+| Encrypted Sender Metadata   |
++-----------------------------+
+| GCM Authentication Tag      |
++-----------------------------+
+</code></pre></div>
+<hr />
+<h3 id="564-authenticated-encryption">5.6.4 Authenticated Encryption</h3>
+<p>GhostShard v0 uses AES-256-GCM for sender metadata protection.</p>
+<p>A random 96-bit initialization vector is generated for every encryption operation:</p>
+<div class="arithmatex">\[
+IV \leftarrow {0,1}^{96}
+\]</div>
+<p>Sender metadata is encrypted as:</p>
+<div class="arithmatex">\[
+(C,T)=AES\text{-}256\text{-}GCM
+(
+K_{meta},
+IV,
+senderInfo
+)
+\]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\(C\)</span> is the ciphertext.</li>
+<li><span class="arithmatex">\(T\)</span> is the authentication tag.</li>
+</ul>
+<p>Only recipients capable of deriving the correct shared secret can reconstruct <span class="arithmatex">\(K_{meta}\)</span> and decrypt the ciphertext.</p>
+<hr />
+<h3 id="565-confidentiality-and-integrity">5.6.5 Confidentiality and Integrity</h3>
+<p>The encrypted metadata provides both confidentiality and authenticity.</p>
+<h3 id="confidentiality">Confidentiality</h3>
+<p>Only the intended recipient possesses the viewing key required to reconstruct the ECDH shared secret.</p>
+<p>Consequently, only the intended recipient can derive <span class="arithmatex">\(K_{meta}\)</span> and recover the encrypted sender information.</p>
+<p>Observers can view the ciphertext but cannot distinguish its contents from random data.</p>
+<h3 id="integrity">Integrity</h3>
+<p>AES-GCM provides authenticated encryption.</p>
+<p>Any modification of the ciphertext, initialization vector, or authentication tag causes decryption to fail.</p>
+<p>Recipients can therefore detect tampering without requiring additional signatures or verification mechanisms.</p>
+<hr />
+<h3 id="566-design-rationale">5.6.6 Design Rationale</h3>
+<p>GhostShard intentionally leaves asset information unencrypted while protecting sender-specific information.</p>
+<p>This design choice provides several advantages:</p>
+<ul>
+<li>Recipients can quickly understand shard contents after discovery.</li>
+<li>Wallet synchronization remains efficient.</li>
+<li>Asset balances can be indexed without decryption.</li>
+<li>Sender identity and payment references remain private.</li>
+</ul>
+<p>The protocol therefore encrypts the information that reveals relationships between participants while leaving operational asset information directly accessible.</p>
+<hr />
+<h3 id="567-summary">5.6.7 Summary</h3>
+<p>Metadata confidentiality extends stealth ownership by protecting information associated with a shard after discovery.</p>
+<p>GhostShard derives a dedicated metadata encryption key from the stealth-address ECDH shared secret and uses AES-256-GCM to protect sender-specific information.</p>
+<p>The resulting design preserves efficient asset discovery while ensuring that sensitive counterparty information remains visible only to the intended recipient.</p>
+<h2 id="57-selective-disclosure">5.7 Selective Disclosure</h2>
+<p>GhostShard's announcement architecture naturally supports selective disclosure.</p>
+<p>Because every shard announcement is derived from an independent ECDH exchange, disclosure can be scoped to individual announcements rather than entire ownership histories.</p>
+<p>This property allows users to reveal information about specific transfers without exposing unrelated protocol activity.</p>
+<hr />
+<h3 id="571-transaction-scoped-shared-secrets">5.7.1 Transaction-Scoped Shared Secrets</h3>
+<p>For each announcement, the sender generates a fresh ephemeral key pair:</p>
+<div class="arithmatex">\[
+(e_i, E_i)
+\]</div>
+<p>and derives an ECDH shared secret with the recipient's viewing public key:</p>
+<div class="arithmatex">\[
+SS_i = \operatorname{Keccak256}(x(e_i \cdot V))
+\]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\(e_i\)</span> is the ephemeral private key.</li>
+<li><span class="arithmatex">\(V\)</span> is the recipient's viewing public key.</li>
+<li><span class="arithmatex">\(x(\cdot)\)</span> denotes the x-coordinate of the ECDH point.</li>
+</ul>
+<p>Because a new ephemeral key is generated for every announcement,</p>
+<div class="arithmatex">\[
+SS_i \neq SS_j
+\quad\text{for}\quad i \neq j
+\]</div>
+<p>with overwhelming probability.</p>
+<p>Each announcement therefore possesses an independent cryptographic disclosure boundary.</p>
+<hr />
+<h3 id="572-metadata-confidentiality">5.7.2 Metadata Confidentiality</h3>
+<p>The shared secret is used to derive the metadata encryption key through HKDF-SHA256:</p>
+<div class="arithmatex">\[
+K_i =\operatorname{HKDF}
+(
+SS_i,
+\texttt{"ghost-shard-metadata"}
+)
+\]</div>
+<p>The resulting key encrypts announcement metadata using AES-256-GCM.</p>
+<p>Only parties capable of reconstructing the corresponding shared secret can decrypt the protected metadata.</p>
+<p>Consequently, metadata visibility is scoped to individual announcements rather than to an entire ownership identity.</p>
+<hr />
+<h3 id="573-disclosure-isolation">5.7.3 Disclosure Isolation</h3>
+<p>A fundamental property of the design is disclosure isolation.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Announcement A]
+    --&gt; SA[Shared Secret A]
+
+    B[Announcement B]
+    --&gt; SB[Shared Secret B]
+
+    C[Announcement C]
+    --&gt; SC[Shared Secret C]
+
+    SA -. disclosed .-&gt; V[Verifier]
+
+    SB -. remains private .-&gt; X[Hidden]
+    SC -. remains private .-&gt; X</code></pre>
+<p>Knowledge of:</p>
+<div class="arithmatex">\[
+SS_A
+\]</div>
+<p>provides no computational advantage in deriving:</p>
+<div class="arithmatex">\[
+SS_B
+\]</div>
+<p>or</p>
+<div class="arithmatex">\[
+SS_C
+\]</div>
+<p>because each secret originates from an independent ECDH exchange.</p>
+<p>As a result, disclosure can remain bounded to individual announcements.</p>
+<hr />
+<h3 id="574-deterministic-disclosure-references">5.7.4 Deterministic Disclosure References</h3>
+<p>Section 5.8 introduces deterministic shared-key generation.</p>
+<p>Instead of generating ephemeral keys randomly, an ephemeral key may be deterministically derived from an external reference such as:</p>
+<ul>
+<li>Invoice identifiers</li>
+<li>Payment references</li>
+<li>UUIDs</li>
+<li>Business records</li>
+</ul>
+<p>For a disclosure reference <span class="arithmatex">\(R\)</span>:</p>
+<div class="arithmatex">\[
+e_R=\operatorname{Keccak256}(R)
+\]</div>
+<p>The corresponding ephemeral public key is:</p>
+<div class="arithmatex">\[
+E_R = e_R G
+\]</div>
+<p>This allows announcements to be reconstructed from external records while preserving the same selective disclosure properties.</p>
+<p>Deterministic references therefore provide a mechanism for reproducible transaction proofs without requiring persistent storage of ephemeral keys.</p>
+<hr />
+<h3 id="575-security-properties">5.7.5 Security Properties</h3>
+<p>The selective disclosure mechanism provides the following properties:</p>
+<h3 id="bounded-disclosure">Bounded Disclosure</h3>
+<p>Disclosure of one announcement reveals no information about unrelated announcements.</p>
+<h3 id="independent-verification">Independent Verification</h3>
+<p>Third parties can verify disclosed announcements without obtaining ownership-level visibility.</p>
+<h3 id="ownership-preservation">Ownership Preservation</h3>
+<p>Selective disclosure reveals information about a specific transfer rather than a user's complete ownership graph.</p>
+<h2 id="58-deterministic-shared-key-generation">5.8 Deterministic Shared Key Generation</h2>
+<p>The selective disclosure model described in Section 5.7 assumes that each announcement is created using a randomly generated ephemeral key pair.</p>
+<p>While this approach provides strong privacy properties, it introduces operational complexity for institutions processing large numbers of payments. In such environments, payment verification may require long-term retention of disclosure material associated with individual transactions.</p>
+<p>Deterministic Shared Key Generation is a proposed extension that allows disclosure material to be reconstructed from structured off-chain data rather than stored indefinitely.</p>
+<p>This mechanism is intended primarily for institutional accounting, auditing, and reconciliation workflows.</p>
+<hr />
+<h3 id="581-motivation">5.8.1 Motivation</h3>
+<p>Under the standard ERC-5564 workflow, each announcement uses a randomly generated ephemeral private key:</p>
+<div class="arithmatex">\[
+e \in_R [1, n-1]
+\]</div>
+<p>The corresponding public key is included in the announcement and later participates in stealth-address derivation.</p>
+<p>For ordinary users this approach is sufficient.</p>
+<p>For institutions, however, maintaining disclosure records for thousands or millions of transactions can create operational overhead.</p>
+<p>The objective of deterministic shared key generation is to allow transaction-specific proof material to be reconstructed from existing business records rather than permanently stored.</p>
+<hr />
+<h3 id="582-deterministic-ephemeral-key-derivation">5.8.2 Deterministic Ephemeral Key Derivation</h3>
+<p>Instead of generating a random ephemeral key, the sender derives the key from structured transaction data using HKDF-SHA256.</p>
+<div class="arithmatex">\[
+e =\operatorname{HKDF}
+(
+L,
+\text{salt},
+\text{"ghost-shard-ephemeral"}
+)
+\]</div>
+<p>where:</p>
+<ul>
+<li>(e) is the ephemeral private key.</li>
+<li>(L) is a structured transaction label.</li>
+<li>(\text{salt}) is a fixed protocol value.</li>
+<li><code>"ghost-shard-ephemeral"</code> is the HKDF context string.</li>
+</ul>
+<p>The resulting public key is:</p>
+<div class="arithmatex">\[
+E = eG
+\]</div>
+<p>where (G) is the secp256k1 generator point.</p>
+<p>The derived key behaves identically to a randomly generated ephemeral key from the perspective of the stealth-address protocol.</p>
+<hr />
+<h3 id="583-structured-transaction-labels">5.8.3 Structured Transaction Labels</h3>
+<p>The label is intended to encode information already known to both parties during normal business operations.</p>
+<p>A representative format is:</p>
+<div class="arithmatex">\[
+L =
+(
+\text{assetType},
+\text{tokenAddress},
+\text{amount},
+\text{reference},
+\text{shardIndex}
+)
+\]</div>
+<p>where:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asset Type</td>
+<td>Prevents cross-asset collisions</td>
+</tr>
+<tr>
+<td>Token Address</td>
+<td>Prevents cross-token collisions</td>
+</tr>
+<tr>
+<td>Amount / Token ID</td>
+<td>Prevents cross-value collisions</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>Invoice ID, settlement reference, UUID, etc.</td>
+</tr>
+<tr>
+<td>Shard Index</td>
+<td>Distinguishes multiple outputs within a transaction</td>
+</tr>
+</tbody>
+</table>
+<p>The label is never published on-chain.</p>
+<p>Only the resulting announcement is visible.</p>
+<hr />
+<h3 id="584-mesh-transaction-support">5.8.4 Mesh Transaction Support</h3>
+<p>GhostShard mesh transactions may generate multiple outputs associated with the same payment workflow.</p>
+<p>To ensure that each output derives a unique stealth address, the label includes a shard index.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Invoice Reference]
+
+    A --&gt; B0[Shard Index 0]
+    A --&gt; B1[Shard Index 1]
+    A --&gt; B2[Shard Index 2]
+
+    B0 --&gt; S0[Stealth Address 0]
+    B1 --&gt; S1[Stealth Address 1]
+    B2 --&gt; S2[Stealth Address 2]</code></pre>
+<p>Each shard index produces a unique deterministic ephemeral key and therefore a unique stealth address.</p>
+<p>This allows a recipient to reconstruct all disclosure material associated with a payment using only the original business reference and the output count.</p>
+<hr />
+<h3 id="585-institutional-disclosure-workflow">5.8.5 Institutional Disclosure Workflow</h3>
+<p>A typical institutional workflow proceeds as follows:</p>
+<ol>
+<li>An invoice or settlement reference is created.</li>
+<li>The sender derives deterministic ephemeral keys from the reference and transaction parameters.</li>
+<li>Announcements are published normally through the ERC-5564 workflow.</li>
+<li>The recipient records the business reference rather than individual disclosure keys.</li>
+<li>During an audit, the reference is supplied to a disclosure system.</li>
+<li>The disclosure system reconstructs the deterministic ephemeral keys and verifies the associated announcements.</li>
+</ol>
+<pre class="mermaid"><code>flowchart LR
+
+    I[Invoice Reference]
+
+    I --&gt; D[Deterministic Derivation]
+
+    D --&gt; A[Announcements]
+
+    A --&gt; V[Verification]</code></pre>
+<p>This eliminates the need to archive per-transaction disclosure material while preserving the ability to verify historical payments.</p>
+<hr />
+<h3 id="586-entropy-requirements">5.8.6 Entropy Requirements</h3>
+<p>The security of deterministic derivation depends on the unpredictability of the transaction reference.</p>
+<p>Low-entropy identifiers such as sequential invoice numbers are unsuitable because they may be susceptible to enumeration attacks.</p>
+<p>GhostShard recommends references containing at least 128 bits of entropy.</p>
+<p>Examples include:</p>
+<ul>
+<li>UUIDv4 identifiers</li>
+<li>Cryptographically generated settlement references</li>
+<li>Randomized payment identifiers</li>
+</ul>
+<p>High-entropy references ensure that deterministic derivation remains computationally infeasible to brute force.</p>
+<hr />
+<h3 id="587-security-properties">5.8.7 Security Properties</h3>
+<p>Deterministic derivation preserves the fundamental security properties of the underlying stealth-address protocol.</p>
+<h3 id="independent-disclosure-boundaries">Independent Disclosure Boundaries</h3>
+<p>Distinct labels produce distinct ephemeral keys:</p>
+<div class="arithmatex">\[
+L_i \neq L_j
+\implies
+e_i \neq e_j
+\]</div>
+<p>with overwhelming probability.</p>
+<p>As a result, disclosure associated with one reference does not reveal information about another.</p>
+<h3 id="no-viewing-key-exposure">No Viewing-Key Exposure</h3>
+<p>Verification relies on reconstruction of transaction-specific proof material rather than disclosure of the recipient's viewing key.</p>
+<p>This preserves the bounded-disclosure philosophy introduced in Section 5.7.</p>
+<h3 id="operational-simplicity">Operational Simplicity</h3>
+<p>Institutions may archive compact business references instead of maintaining large stores of disclosure artifacts.</p>
+<p>The reference itself becomes the retrieval mechanism for future verification.</p>
+<hr />
+<h3 id="588-scope-and-future-work">5.8.8 Scope and Future Work</h3>
+<p>Deterministic Shared Key Generation is not part of GhostShard v0.</p>
+<p>The current implementation uses randomly generated ephemeral keys for all announcements.</p>
+<p>The design is included here because it provides a natural extension of the selective disclosure model and enables future compliance workflows without requiring disclosure of viewing keys.</p>
+<p>Future research directions include:</p>
+<ul>
+<li>Hierarchical deterministic disclosure trees.</li>
+<li>Time-bounded audit references.</li>
+<li>MPC-based disclosure reconstruction.</li>
+<li>Zero-knowledge proofs over deterministic references.</li>
+<li>Regulatory reporting systems built on reconstructed announcement histories.</li>
+</ul>
+<h2 id="510-summary">5.10 Summary</h2>
+<p>This chapter defined the cryptographic foundations of GhostShard.</p>
+<p>Beginning from a single EOA-derived root identity, the protocol deterministically derives independent spending, viewing, and encryption keys while preserving recoverability and key separation.</p>
+<p>Using ERC-5564 meta-addresses, recipients publish a reusable receiving identifier from which senders can derive one-time stealth shards. Through ECDH-based stealth address generation, ownership is established without requiring recipient interaction and without exposing recipient identities on-chain.</p>
+<p>ERC-5564 announcements provide the discovery mechanism that allows recipients to locate newly created shards and recover associated metadata. Metadata confidentiality is achieved through authenticated encryption derived from transaction-specific shared secrets, enabling private sender attribution and payment references.</p>
+<p>The chapter also introduced GhostShard's selective disclosure model, in which transaction-specific cryptographic boundaries allow users to reveal individual payments without exposing unrelated activity. Finally, it described deterministic shared key generation as a future extension for institutional auditing and compliance workflows.</p>
+<p>Together, these mechanisms provide the cryptographic primitives required for private ownership, recipient discovery, metadata protection, and bounded disclosure.</p>
+<p>The next chapter builds on these primitives to describe how shards are combined into mesh transactions and how ownership is transferred within the GhostShard execution model.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

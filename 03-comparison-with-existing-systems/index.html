@@ -1,0 +1,2201 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.io/03-comparison-with-existing-systems/">
+      
+      
+        <link rel="prev" href="../02-design-rationale/">
+      
+      
+        <link rel="next" href="../04-system-overview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Comparison with Existing Systems - The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-comparison-with-existing-privacy-systems" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-header__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Comparison with Existing Systems
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-nav__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-design-rationale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Rationale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with Existing Systems
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with Existing Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31-privacy-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Privacy Models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-system-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 System Comparison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-privacy-as-an-action-vs-privacy-as-a-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Privacy as an Action vs Privacy as a State
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 Privacy as an Action vs Privacy as a State">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-recipient-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Recipient Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.4 Recipient Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-sender-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Sender Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5 Sender Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-ownership-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Ownership Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.6 Ownership Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#37-capital-concentration-and-honeypot-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Capital Concentration and Honeypot Risk
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.7 Capital Concentration and Honeypot Risk">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#38-compliance-and-selective-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Compliance and Selective Disclosure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.8 Compliance and Selective Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#39-composability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9 Composability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.9 Composability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310-user-experience-and-developer-experience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.10 User Experience and Developer Experience
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.10 User Experience and Developer Experience">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.11 Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-system-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-cryptographic-foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cryptographic Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-execution-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-economic-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economic Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-privacy-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-compliance-and-selective-disclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance and Selective Disclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-security-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-performance-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-roadmap-and-future-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#31-privacy-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Privacy Models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-system-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 System Comparison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-privacy-as-an-action-vs-privacy-as-a-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Privacy as an Action vs Privacy as a State
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 Privacy as an Action vs Privacy as a State">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-recipient-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Recipient Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.4 Recipient Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-sender-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Sender Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5 Sender Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-ownership-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Ownership Privacy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.6 Ownership Privacy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#37-capital-concentration-and-honeypot-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Capital Concentration and Honeypot Risk
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.7 Capital Concentration and Honeypot Risk">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#38-compliance-and-selective-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Compliance and Selective Disclosure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.8 Compliance and Selective Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#39-composability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9 Composability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.9 Composability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310-user-experience-and-developer-experience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.10 User Experience and Developer Experience
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.10 User Experience and Developer Experience">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mixers_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mixers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-pools_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Pools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erc-5564-stealth-addresses_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERC-5564 Stealth Addresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghostshard_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GhostShard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.11 Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="3-comparison-with-existing-privacy-systems">3. Comparison with Existing Privacy Systems</h1>
+<p>GhostShard does not attempt to solve privacy through the same mechanism as existing Ethereum privacy systems.</p>
+<p>Most EVM privacy systems focus on obscuring relationships between transactions.</p>
+<p>GhostShard instead focuses on obscuring relationships between ownership units.</p>
+<p>This distinction influences every aspect of the architecture.</p>
+<p>Mixers achieve privacy through pooled deposits and withdrawals.</p>
+<p>Privacy pools achieve privacy through shielded balances and zero-knowledge proofs.</p>
+<p>Stealth address systems achieve privacy through recipient unlinkability.</p>
+<p>GhostShard combines stealth-address recipient privacy with disposable ownership, atomic mesh transactions, EIP-7702 execution, and sponsored transaction propagation.</p>
+<p>The result is a privacy model centered on ownership ambiguity rather than transaction concealment.</p>
+<hr />
+<h2 id="31-privacy-models">3.1 Privacy Models</h2>
+<p>The major privacy approaches on Ethereum can be viewed as addressing different layers of the ownership lifecycle.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A["Mixers"] --&gt; B["Hide Deposit &lt;-&gt; Withdrawal Link"]
+
+    C["Privacy Pools"] --&gt; D["Hide Internal State Transitions"]
+
+    E["Stealth Addresses"] --&gt; F["Hide Recipient Identity"]
+
+    G["GhostShard"] --&gt; H["Hide Ownership Relationships"]</code></pre>
+<p>Each approach improves privacy, but they do so at different layers of the system.</p>
+<hr />
+<h2 id="32-system-comparison">3.2 System Comparison</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Tornado Cash</th>
+<th>Railgun / Privacy Pools</th>
+<th>ERC-5564 Stealth Addresses</th>
+<th>GhostShard v0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recipient Privacy</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sender Privacy</td>
+<td>No</td>
+<td>Partial</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Ownership Privacy</td>
+<td>Partial</td>
+<td>Partial</td>
+<td>Recipient Only</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Privacy by Default</td>
+<td>No</td>
+<td>No</td>
+<td>Partial</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Privacy Requires User Action</td>
+<td>Deposit Into Mixer</td>
+<td>Shield Assets</td>
+<td>Use Stealth Address</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Exit Back To Public State Required</td>
+<td>Yes</td>
+<td>Often</td>
+<td>N/A</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Withdrawal Delay / Waiting Strategy</td>
+<td>Common</td>
+<td>Common</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Self-Custody</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Native NFT Support</td>
+<td>No</td>
+<td>Limited</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Wrapping Required</td>
+<td>Yes</td>
+<td>Often</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Gas Sponsorship</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Selective Disclosure</td>
+<td>Limited</td>
+<td>Partial</td>
+<td>Not Defined</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Compliance-Friendly Auditing</td>
+<td>Limited</td>
+<td>Partial</td>
+<td>Limited</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Shared Capital Pool</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Honeypot Concentration Risk</td>
+<td>High</td>
+<td>Medium</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Composable With Existing EVM Assets</td>
+<td>Limited</td>
+<td>Limited</td>
+<td>High</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Composable With Existing Wallet Model</td>
+<td>Low</td>
+<td>Medium</td>
+<td>High</td>
+<td>High</td>
+</tr>
+<tr>
+<td>User Experience (UX)</td>
+<td>Low</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Developer Experience (DevX)</td>
+<td>Low</td>
+<td>Low</td>
+<td>Medium</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Trusted Setup</td>
+<td>Required</td>
+<td>Required</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>ZK Proof Generation</td>
+<td>Required</td>
+<td>Required</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Protocol Fee</td>
+<td>No</td>
+<td>Often</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Primary Privacy Mechanism</td>
+<td>Pool Mixing</td>
+<td>Shielded Notes</td>
+<td>Stealth Addresses</td>
+<td>Disposable Ownership</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="33-privacy-as-an-action-vs-privacy-as-a-state">3.3 Privacy as an Action vs Privacy as a State</h2>
+<p>A useful distinction between existing privacy systems and GhostShard is whether privacy is something users must actively enter.</p>
+<h3 id="mixers">Mixers</h3>
+<p>Privacy is an action.</p>
+<p>Users begin in a public ownership state.</p>
+<p>To obtain privacy they must:</p>
+<ol>
+<li>Deposit into a mixer.</li>
+<li>Wait.</li>
+<li>Withdraw to a fresh address.</li>
+</ol>
+<p>Privacy exists only within the mixer workflow.</p>
+<h3 id="privacy-pools">Privacy Pools</h3>
+<p>Privacy is also an action.</p>
+<p>Users must deliberately shield assets before obtaining privacy benefits.</p>
+<p>Assets move from a public state into a private state and often back into a public state again.</p>
+<p>Privacy therefore depends on entering and remaining inside the privacy system.</p>
+<h3 id="erc-5564-stealth-addresses">ERC-5564 Stealth Addresses</h3>
+<p>Recipient privacy is automatic.</p>
+<p>However ownership management remains external to the protocol.</p>
+<p>Users must still manage gas funding, spending, consolidation, and ownership utilization.</p>
+<p>Privacy applies primarily to receipt rather than the complete ownership lifecycle.</p>
+<h3 id="ghostshard">GhostShard</h3>
+<p>Privacy is the default ownership state.</p>
+<p>Assets are received, stored, transferred, and retired through disposable ownership units.</p>
+<p>Users do not move assets into a dedicated privacy environment.</p>
+<p>Ownership itself is private by construction.</p>
+<hr />
+<h2 id="34-recipient-privacy">3.4 Recipient Privacy</h2>
+<p>Recipient privacy concerns whether observers can determine who ultimately receives an asset.</p>
+<h3 id="mixers_1">Mixers</h3>
+<p>Mixers achieve recipient privacy through pooled anonymity.</p>
+<p>Users deposit assets into a common pool and later withdraw using a zero-knowledge proof.</p>
+<p>Observers cannot directly determine which deposit corresponds to which withdrawal.</p>
+<p>Privacy depends on the size and activity of the pool.</p>
+<h3 id="privacy-pools_1">Privacy Pools</h3>
+<p>Privacy pools achieve recipient privacy through shielded notes and commitment trees.</p>
+<p>Transfers occur within a private state transition system.</p>
+<p>Observers cannot determine which participant owns which note.</p>
+<p>Privacy depends on the active note set within the pool.</p>
+<h3 id="erc-5564-stealth-addresses_1">ERC-5564 Stealth Addresses</h3>
+<p>Stealth address systems derive a unique one-time address for every transfer.</p>
+<p>Only the intended recipient can identify and spend from the resulting address.</p>
+<p>No pool is required.</p>
+<h3 id="ghostshard_1">GhostShard</h3>
+<p>GhostShard inherits recipient privacy from ERC-5564.</p>
+<p>Every output shard is represented by a newly derived stealth address.</p>
+<p>Only the intended recipient can discover ownership of the resulting shard.</p>
+<p>Recipient privacy therefore derives from cryptographic unlinkability rather than pooled anonymity.</p>
+<hr />
+<h2 id="35-sender-privacy">3.5 Sender Privacy</h2>
+<p>Sender privacy concerns whether observers can determine who initiated a transfer.</p>
+<h3 id="mixers_2">Mixers</h3>
+<p>Deposits originate directly from a user's EOA.</p>
+<p>The sender remains publicly visible even if the subsequent withdrawal is unlinkable.</p>
+<h3 id="privacy-pools_2">Privacy Pools</h3>
+<p>Shielding and unshielding operations originate from visible EOAs.</p>
+<p>The sender's interaction with the privacy system remains observable.</p>
+<h3 id="erc-5564-stealth-addresses_2">ERC-5564 Stealth Addresses</h3>
+<p>The sender directly funds the stealth address.</p>
+<p>The recipient is hidden, but the sender remains visible.</p>
+<h3 id="ghostshard_2">GhostShard</h3>
+<p>GhostShard separates ownership from transaction propagation.</p>
+<p>Users authorize execution off-chain.</p>
+<p>A relayer broadcasts the final transaction.</p>
+<p>The user's EOA never appears as the transaction origin of a mesh transaction.</p>
+<p>Sender privacy is therefore preserved alongside recipient privacy.</p>
+<hr />
+<h2 id="36-ownership-privacy">3.6 Ownership Privacy</h2>
+<p>Recipient privacy and sender privacy do not necessarily imply ownership privacy.</p>
+<p>Observers may still reconstruct ownership relationships through balance accumulation, address reuse, and transaction history.</p>
+<h3 id="mixers_3">Mixers</h3>
+<p>Mixers obscure deposit-withdrawal relationships.</p>
+<p>Ownership remains visible before entering and after exiting the pool.</p>
+<h3 id="privacy-pools_3">Privacy Pools</h3>
+<p>Privacy pools conceal ownership within the shielded state.</p>
+<p>Ownership becomes visible again whenever assets enter or leave the pool.</p>
+<h3 id="erc-5564-stealth-addresses_3">ERC-5564 Stealth Addresses</h3>
+<p>Stealth addresses hide recipient identity.</p>
+<p>However the standard does not define ownership lifecycle management.</p>
+<p>Ownership relationships may reappear during spending, consolidation, or gas funding.</p>
+<h3 id="ghostshard_3">GhostShard</h3>
+<p>GhostShard treats ownership as disposable.</p>
+<p>Assets are held inside temporary ownership units called shards.</p>
+<p>Shards receive assets, participate in a mesh transaction, and are permanently retired.</p>
+<p>Because ownership units do not persist indefinitely, ownership history does not accumulate around a long-lived address.</p>
+<p>Privacy is therefore applied at the ownership layer rather than solely at the transaction layer.</p>
+<hr />
+<h2 id="37-capital-concentration-and-honeypot-risk">3.7 Capital Concentration and Honeypot Risk</h2>
+<p>Privacy systems differ significantly in where assets reside.</p>
+<h3 id="mixers_4">Mixers</h3>
+<p>Assets are concentrated inside a common pool contract.</p>
+<p>As adoption grows, the value stored within the pool increases.</p>
+<p>This creates a highly visible target for exploits, surveillance, and regulatory scrutiny.</p>
+<h3 id="privacy-pools_4">Privacy Pools</h3>
+<p>Privacy pools similarly aggregate assets within a shared shielded state.</p>
+<p>Ownership is hidden, but capital remains concentrated inside a common system.</p>
+<h3 id="erc-5564-stealth-addresses_4">ERC-5564 Stealth Addresses</h3>
+<p>No pooling exists.</p>
+<p>Assets remain distributed across independent stealth addresses.</p>
+<h3 id="ghostshard_4">GhostShard</h3>
+<p>GhostShard never pools user funds.</p>
+<p>Assets remain distributed across independent shards controlled by individual users.</p>
+<p>There is no shared liquidity pool, shielded vault, or protocol treasury whose balance grows with adoption.</p>
+<p>Privacy scales without concentrating capital.</p>
+<hr />
+<h2 id="38-compliance-and-selective-disclosure">3.8 Compliance and Selective Disclosure</h2>
+<p>Privacy and auditability are often treated as competing objectives.</p>
+<p>Different systems make different trade-offs.</p>
+<h3 id="mixers_5">Mixers</h3>
+<p>Withdrawals are intentionally unlinkable from deposits.</p>
+<p>Demonstrating a specific payment relationship typically requires revealing additional information outside the protocol.</p>
+<h3 id="privacy-pools_5">Privacy Pools</h3>
+<p>Privacy pools may support selective proofs, but auditing often requires specialized proof systems or disclosure of note history.</p>
+<h3 id="erc-5564-stealth-addresses_5">ERC-5564 Stealth Addresses</h3>
+<p>The standard focuses on recipient privacy and discovery.</p>
+<p>It does not define a disclosure framework.</p>
+<h3 id="ghostshard_5">GhostShard</h3>
+<p>GhostShard incorporates selective disclosure directly into the ownership model.</p>
+<p>Users may disclose:</p>
+<ul>
+<li>Individual transfers</li>
+<li>Specific counterparties</li>
+<li>Transaction metadata</li>
+<li>Complete viewing histories</li>
+</ul>
+<p>Disclosure remains granular and user-controlled.</p>
+<p>Privacy and auditing can therefore coexist within the same architecture.</p>
+<hr />
+<h2 id="39-composability">3.9 Composability</h2>
+<p>Privacy systems differ in how naturally they integrate with existing EVM infrastructure.</p>
+<h3 id="mixers_6">Mixers</h3>
+<p>Assets must enter and exit a specialized pool.</p>
+<p>Integration is limited to supported assets and workflows.</p>
+<h3 id="privacy-pools_6">Privacy Pools</h3>
+<p>Assets interact through a shielded execution environment.</p>
+<p>Many integrations require protocol-specific support.</p>
+<h3 id="erc-5564-stealth-addresses_6">ERC-5564 Stealth Addresses</h3>
+<p>Stealth addresses preserve the standard EOA ownership model.</p>
+<p>Assets remain compatible with existing infrastructure.</p>
+<h3 id="ghostshard_6">GhostShard</h3>
+<p>GhostShard preserves direct ownership of native assets, ERC-20 tokens, and ERC-721 tokens.</p>
+<p>Assets are not wrapped, pooled, or moved into a separate privacy state.</p>
+<p>Privacy is integrated into ownership itself rather than added through a separate execution environment.</p>
+<hr />
+<h2 id="310-user-experience-and-developer-experience">3.10 User Experience and Developer Experience</h2>
+<p>Cryptographic privacy alone does not guarantee adoption.</p>
+<p>Practical systems must also be usable by end users and integrators.</p>
+<h3 id="mixers_7">Mixers</h3>
+<p>Users must understand deposit workflows, withdrawal workflows, anonymity considerations, and timing strategies.</p>
+<p>Developers integrate against specialized pool contracts.</p>
+<h3 id="privacy-pools_7">Privacy Pools</h3>
+<p>Users must manage shielding, unshielding, notes, and proof generation.</p>
+<p>Developers often require protocol-specific integrations and privacy-aware application logic.</p>
+<h3 id="erc-5564-stealth-addresses_7">ERC-5564 Stealth Addresses</h3>
+<p>Recipient privacy is straightforward.</p>
+<p>However discovery, gas funding, spending, consolidation, and ownership management remain implementation responsibilities.</p>
+<h3 id="ghostshard_7">GhostShard</h3>
+<p>GhostShard attempts to make privacy infrastructure largely invisible.</p>
+<p>Users interact with assets through familiar ownership workflows while the SDK manages discovery, shard management, coin selection, announcements, and execution orchestration.</p>
+<p>Developers integrate through standard asset interfaces and SDK abstractions rather than pool-specific execution environments.</p>
+<p>The objective is not merely stronger privacy, but privacy that can be adopted without fundamentally changing how users and applications interact with the EVM.</p>
+<hr />
+<h2 id="311-summary">3.11 Summary</h2>
+<p>Tornado Cash, privacy pools, and stealth address systems each address important aspects of EVM privacy.</p>
+<p>Mixers obscure deposit-withdrawal relationships.</p>
+<p>Privacy pools obscure internal state transitions.</p>
+<p>Stealth addresses obscure recipient identity.</p>
+<p>GhostShard approaches the problem from a different direction.</p>
+<p>Rather than attempting to hide relationships between persistent owners, GhostShard makes ownership itself temporary.</p>
+<p>The protocol combines stealth-address recipient privacy, disposable ownership, atomic mesh execution, EIP-7702 delegation, sponsored transaction propagation, selective disclosure, and self-custodial asset management into a single ownership model.</p>
+<p>The remainder of this paper describes the cryptographic, architectural, economic, and security mechanisms that make this model possible.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

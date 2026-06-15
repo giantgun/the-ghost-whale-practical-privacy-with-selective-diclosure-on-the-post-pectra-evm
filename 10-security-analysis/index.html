@@ -1,0 +1,6439 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.io/10-security-analysis/">
+      
+      
+        <link rel="prev" href="../09-compliance-and-selective-disclosure/">
+      
+      
+        <link rel="next" href="../11-performance-evaluation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Security Analysis - The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#10-security-analysis" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-header__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Security Analysis
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-nav__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-design-rationale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Rationale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-comparison-with-existing-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with Existing Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-system-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-cryptographic-foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cryptographic Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-execution-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-economic-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economic Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-privacy-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-compliance-and-selective-disclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance and Selective Disclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Analysis
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core-principle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Principle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-of-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope of Analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#101-threat-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Threat Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.1 Threat Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1011-security-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1.1 Security Objectives
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.1.1 Security Objectives">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fund-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fund Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#double-spend-prevention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Double-Spend Prevention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sender-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sender Privacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recipient-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recipient Privacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata Confidentiality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authorization-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#censorship-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Censorship Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infrastructure-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1012-adversary-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1.2 Adversary Classes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.1.2 Adversary Classes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#passive-observer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passive Observer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-protocol-participant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Active Protocol Participant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#counterparty-adversary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Counterparty Adversary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infrastructure-adversary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure Adversary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#economic-adversary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Economic Adversary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cryptographic-adversary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cryptographic Adversary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1013-out-of-scope-threats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1.3 Out-of-Scope Threats
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.1.3 Out-of-Scope Threats">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#endpoint-compromise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Endpoint Compromise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#social-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Social Engineering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#physical-attacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical Attacks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#global-network-surveillance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Global Network Surveillance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#large-scale-quantum-adversaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Large-Scale Quantum Adversaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#malicious-wallet-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Malicious Wallet Interfaces
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#102-authorization-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Authorization Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.2 Authorization Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1021-authorization-ownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2.1 Authorization Ownership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1022-replay-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2.2 Replay Resistance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.2.2 Replay Resistance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#permanent-replay-prevention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permanent Replay Prevention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authorization-replay-prevention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Replay Prevention
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1023-authorization-scope-binding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2.3 Authorization Scope Binding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1024-cross-transaction-reuse-attacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2.4 Cross-Transaction Reuse Attacks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.2.4 Cross-Transaction Reuse Attacks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shard-consumption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shard Consumption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authorization-consumption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Consumption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bundle-binding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bundle Binding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1025-signature-phishing-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2.5 Signature Phishing Resistance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.2.5 Signature Phishing Resistance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cross-scheme-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-Scheme Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-level-phishing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wallet-Level Phishing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1026-authorization-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2.6 Authorization Visibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#103-front-running-and-transaction-ordering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Front-Running and Transaction Ordering
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.3 Front-Running and Transaction Ordering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1031-front-running-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3.1 Front-Running Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1032-authorization-theft-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3.2 Authorization Theft Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1033-mempool-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3.3 Mempool Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1034-bundle-manipulation-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3.4 Bundle Manipulation Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1035-transaction-reordering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3.5 Transaction Reordering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1036-mev-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3.6 MEV Considerations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#104-paymaster-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 Paymaster Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.4 Paymaster Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1041-security-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.1 Security Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1042-trust-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.2 Trust Assumptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.4.2 Trust Assumptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fund-safety_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fund Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authorization-integrity_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1043-sponsorship-scope-binding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.3 Sponsorship Scope Binding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1044-economic-abuse-and-bleeding-attacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.4 Economic Abuse and Bleeding Attacks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.4.4 Economic Abuse and Bleeding Attacks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expensive-transaction-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expensive Transaction Requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simulation-abuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation Abuse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gas-exposure-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gas Exposure Control
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1045-user-protection-against-paymaster-abuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.5 User Protection Against Paymaster Abuse
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.4.5 User Protection Against Paymaster Abuse">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sponsorship-refusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sponsorship Refusal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sponsorship-quote-independence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sponsorship Quote Independence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v0-sponsorship-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0 Sponsorship Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sponsorship-policy-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sponsorship Policy Control
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expiration-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expiration Controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1046-denial-of-service-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.6 Denial-of-Service Considerations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1047-future-sponsorship-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.7 Future Sponsorship Models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1048-security-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.8 Security Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#105-relayer-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5 Relayer Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.5 Relayer Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1051-security-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.1 Security Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1052-trust-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.2 Trust Assumptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.5.2 Trust Assumptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fund-safety_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fund Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1053-authorization-front-running-and-relayer-bleeding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.3 Authorization Front-Running and Relayer Bleeding
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.5.3 Authorization Front-Running and Relayer Bleeding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-the-attack-does-not-compromise-fund-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the Attack Does Not Compromise Fund Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mitigations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitigations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1054-simulation-and-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.4 Simulation and Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1055-bundle-manipulation-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.5 Bundle Manipulation Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1056-censorship-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.6 Censorship Risks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1057-relayer-decentralization-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.7 Relayer Decentralization Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1058-security-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.8 Security Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#106-shard-abuse-and-spam-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6 Shard Abuse and Spam Resistance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.6 Shard Abuse and Spam Resistance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1061-dust-shard-attacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6.1 Dust Shard Attacks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.6.1 Dust Shard Attacks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mitigations_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitigations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1062-meta-address-spam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6.2 Meta-Address Spam
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.6.2 Meta-Address Spam">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mitigations_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitigations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1063-announcement-flooding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6.3 Announcement Flooding
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.6.3 Announcement Flooding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1064-state-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6.4 State Growth
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.6.4 State Growth">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spent-shard-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spent-Shard Tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paymaster-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paymaster State
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1065-state-growth-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6.5 State Growth Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1065-economic-cost-as-a-spam-deterrent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6.5 Economic Cost as a Spam Deterrent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#107-key-management-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7 Key Management Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.7 Key Management Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1071-root-seed-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7.1 Root Seed Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.7.1 Root Seed Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compromise-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compromise Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1072-viewing-key-compromise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7.2 Viewing Key Compromise
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.7.2 Viewing Key Compromise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compromise-impact_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compromise Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-boundary_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operational-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Considerations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1073-shard-key-compromise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7.3 Shard-Key Compromise
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.7.3 Shard-Key Compromise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compromise-impact_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compromise Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-boundary_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exposure-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exposure Window
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1074-device-compromise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7.4 Device Compromise
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.7.4 Device Compromise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security-boundary_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mitigations_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitigations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1075-recovery-and-rotation-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7.5 Recovery and Rotation Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#108-smart-contract-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8 Smart Contract Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.8 Smart Contract Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1081-reentrancy-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8.1 Reentrancy Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1082-authorization-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8.2 Authorization Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1083-state-consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8.3 State Consistency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1084-failure-atomicity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8.4 Failure Atomicity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1085-upgrade-and-governance-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8.5 Upgrade and Governance Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#109-cryptographic-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9 Cryptographic Assumptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.9 Cryptographic Assumptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1091-ecdh-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.1 ECDH Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1092-stealth-address-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.2 Stealth Address Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1093-aes-gcm-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.3 AES-GCM Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.9.3 AES-GCM Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confidentiality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv-collision-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV Collision Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1094-hkdf-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.4 HKDF Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1095-signature-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.5 Signature Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1096-security-reduction-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.6 Security Reduction Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1097-post-quantum-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.7 Post-Quantum Considerations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1098-trusted-setup-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.8 Trusted Setup Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1010-security-boundary-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10 Security Boundary Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.10 Security Boundary Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#10101-fund-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.1 Fund Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10102-authorization-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.2 Authorization Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10103-privacy-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.3 Privacy Protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10104-infrastructure-resilience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.4 Infrastructure Resilience
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10105-economic-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.5 Economic Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10106-known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.6 Known Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10107-final-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.7 Final Assessment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-performance-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-roadmap-and-future-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#core-principle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Principle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-of-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope of Analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#101-threat-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Threat Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.1 Threat Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1011-security-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1.1 Security Objectives
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.1.1 Security Objectives">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fund-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fund Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#double-spend-prevention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Double-Spend Prevention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sender-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sender Privacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recipient-privacy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recipient Privacy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata Confidentiality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authorization-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#censorship-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Censorship Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infrastructure-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1012-adversary-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1.2 Adversary Classes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.1.2 Adversary Classes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#passive-observer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passive Observer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-protocol-participant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Active Protocol Participant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#counterparty-adversary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Counterparty Adversary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infrastructure-adversary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure Adversary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#economic-adversary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Economic Adversary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cryptographic-adversary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cryptographic Adversary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1013-out-of-scope-threats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1.3 Out-of-Scope Threats
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.1.3 Out-of-Scope Threats">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#endpoint-compromise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Endpoint Compromise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#social-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Social Engineering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#physical-attacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical Attacks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#global-network-surveillance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Global Network Surveillance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#large-scale-quantum-adversaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Large-Scale Quantum Adversaries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#malicious-wallet-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Malicious Wallet Interfaces
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#102-authorization-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Authorization Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.2 Authorization Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1021-authorization-ownership" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2.1 Authorization Ownership
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1022-replay-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2.2 Replay Resistance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.2.2 Replay Resistance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#permanent-replay-prevention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permanent Replay Prevention
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authorization-replay-prevention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Replay Prevention
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1023-authorization-scope-binding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2.3 Authorization Scope Binding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1024-cross-transaction-reuse-attacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2.4 Cross-Transaction Reuse Attacks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.2.4 Cross-Transaction Reuse Attacks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shard-consumption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shard Consumption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authorization-consumption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Consumption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bundle-binding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bundle Binding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1025-signature-phishing-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2.5 Signature Phishing Resistance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.2.5 Signature Phishing Resistance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cross-scheme-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-Scheme Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-level-phishing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wallet-Level Phishing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1026-authorization-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2.6 Authorization Visibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#103-front-running-and-transaction-ordering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3 Front-Running and Transaction Ordering
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.3 Front-Running and Transaction Ordering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1031-front-running-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3.1 Front-Running Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1032-authorization-theft-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3.2 Authorization Theft Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1033-mempool-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3.3 Mempool Observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1034-bundle-manipulation-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3.4 Bundle Manipulation Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1035-transaction-reordering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3.5 Transaction Reordering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1036-mev-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3.6 MEV Considerations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#104-paymaster-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4 Paymaster Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.4 Paymaster Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1041-security-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.1 Security Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1042-trust-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.2 Trust Assumptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.4.2 Trust Assumptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fund-safety_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fund Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authorization-integrity_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1043-sponsorship-scope-binding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.3 Sponsorship Scope Binding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1044-economic-abuse-and-bleeding-attacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.4 Economic Abuse and Bleeding Attacks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.4.4 Economic Abuse and Bleeding Attacks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#expensive-transaction-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expensive Transaction Requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simulation-abuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulation Abuse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gas-exposure-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gas Exposure Control
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1045-user-protection-against-paymaster-abuse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.5 User Protection Against Paymaster Abuse
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.4.5 User Protection Against Paymaster Abuse">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sponsorship-refusal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sponsorship Refusal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sponsorship-quote-independence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sponsorship Quote Independence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#v0-sponsorship-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0 Sponsorship Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sponsorship-policy-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sponsorship Policy Control
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expiration-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expiration Controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1046-denial-of-service-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.6 Denial-of-Service Considerations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1047-future-sponsorship-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.7 Future Sponsorship Models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1048-security-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4.8 Security Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#105-relayer-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5 Relayer Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.5 Relayer Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1051-security-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.1 Security Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1052-trust-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.2 Trust Assumptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.5.2 Trust Assumptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fund-safety_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fund Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1053-authorization-front-running-and-relayer-bleeding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.3 Authorization Front-Running and Relayer Bleeding
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.5.3 Authorization Front-Running and Relayer Bleeding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-the-attack-does-not-compromise-fund-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the Attack Does Not Compromise Fund Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mitigations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitigations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1054-simulation-and-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.4 Simulation and Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1055-bundle-manipulation-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.5 Bundle Manipulation Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1056-censorship-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.6 Censorship Risks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1057-relayer-decentralization-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.7 Relayer Decentralization Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1058-security-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5.8 Security Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#106-shard-abuse-and-spam-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6 Shard Abuse and Spam Resistance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.6 Shard Abuse and Spam Resistance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1061-dust-shard-attacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6.1 Dust Shard Attacks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.6.1 Dust Shard Attacks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mitigations_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitigations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1062-meta-address-spam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6.2 Meta-Address Spam
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.6.2 Meta-Address Spam">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mitigations_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitigations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1063-announcement-flooding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6.3 Announcement Flooding
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.6.3 Announcement Flooding">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1064-state-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6.4 State Growth
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.6.4 State Growth">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spent-shard-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spent-Shard Tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paymaster-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paymaster State
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1065-state-growth-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6.5 State Growth Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1065-economic-cost-as-a-spam-deterrent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6.5 Economic Cost as a Spam Deterrent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#107-key-management-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7 Key Management Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.7 Key Management Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1071-root-seed-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7.1 Root Seed Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.7.1 Root Seed Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compromise-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compromise Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1072-viewing-key-compromise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7.2 Viewing Key Compromise
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.7.2 Viewing Key Compromise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compromise-impact_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compromise Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-boundary_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operational-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Considerations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1073-shard-key-compromise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7.3 Shard-Key Compromise
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.7.3 Shard-Key Compromise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compromise-impact_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compromise Impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-boundary_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exposure-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exposure Window
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1074-device-compromise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7.4 Device Compromise
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.7.4 Device Compromise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security-boundary_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Boundary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mitigations_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mitigations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1075-recovery-and-rotation-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.7.5 Recovery and Rotation Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#108-smart-contract-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8 Smart Contract Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.8 Smart Contract Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1081-reentrancy-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8.1 Reentrancy Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1082-authorization-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8.2 Authorization Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1083-state-consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8.3 State Consistency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1084-failure-atomicity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8.4 Failure Atomicity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1085-upgrade-and-governance-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.8.5 Upgrade and Governance Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#109-cryptographic-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9 Cryptographic Assumptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.9 Cryptographic Assumptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1091-ecdh-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.1 ECDH Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1092-stealth-address-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.2 Stealth Address Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1093-aes-gcm-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.3 AES-GCM Security
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.9.3 AES-GCM Security">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#confidentiality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confidentiality
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iv-collision-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV Collision Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1094-hkdf-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.4 HKDF Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1095-signature-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.5 Signature Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1096-security-reduction-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.6 Security Reduction Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1097-post-quantum-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.7 Post-Quantum Considerations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1098-trusted-setup-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.9.8 Trusted Setup Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1010-security-boundary-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10 Security Boundary Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.10 Security Boundary Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#10101-fund-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.1 Fund Safety
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10102-authorization-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.2 Authorization Integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10103-privacy-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.3 Privacy Protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10104-infrastructure-resilience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.4 Infrastructure Resilience
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10105-economic-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.5 Economic Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10106-known-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.6 Known Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#10107-final-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.10.7 Final Assessment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="10-security-analysis">10. Security Analysis</h1>
+<blockquote>
+<p><strong>Question:</strong> What can go wrong, and why does it not compromise the security of the system?</p>
+</blockquote>
+<p>This chapter analyzes the security properties of GhostShard under realistic adversarial conditions.</p>
+<p>The objective is not to argue that attacks are impossible, but to identify the classes of adversaries the protocol may encounter, define their capabilities, and evaluate whether those capabilities can compromise fund safety, authorization integrity, privacy guarantees, or protocol operation.</p>
+<p>Security is examined across multiple layers of the system, including cryptographic assumptions, authorization mechanisms, paymaster sponsorship, relayer infrastructure, smart-contract execution, and SDK-level key management.</p>
+<hr />
+<h3 id="core-principle">Core Principle</h3>
+<p>GhostShard follows a defense-in-depth security model.</p>
+<p>No single participant, infrastructure provider, protocol component, or cryptographic primitive should be capable of unilaterally compromising user funds, authorization integrity, or ownership privacy.</p>
+<p>Instead, security emerges from multiple independent protection layers:</p>
+<ul>
+<li>Cryptographic authorization controls asset movement.</li>
+<li>One-time-use shards limit ownership propagation.</li>
+<li>Stealth-address construction protects recipient privacy.</li>
+<li>Sponsorship controls protect paymaster resources.</li>
+<li>Execution controls protect relayer infrastructure.</li>
+<li>SDK safeguards protect key material and authorization workflows.</li>
+</ul>
+<p>Consequently, the failure or compromise of a single component does not automatically imply compromise of the entire system.</p>
+<p>The security analysis that follows evaluates whether this property holds against the adversaries defined in the threat model.</p>
+<hr />
+<h3 id="scope-of-analysis">Scope of Analysis</h3>
+<p>This chapter evaluates the security of GhostShard across the major attack surfaces introduced throughout the protocol.</p>
+<p>The analysis focuses on:</p>
+<ul>
+<li><strong>Threat modeling</strong> — defining security objectives, adversary classes, and trust assumptions.</li>
+<li><strong>Authorization security</strong> — preventing unauthorized spending, replay attacks, authorization misuse, and signature abuse.</li>
+<li><strong>Transaction-ordering attacks</strong> — analyzing front-running, bundle manipulation, transaction reordering, and authorization theft attempts.</li>
+<li><strong>Paymaster security</strong> — protecting sponsorship infrastructure from abuse, griefing, economic draining attacks, and unwanted sponsorship liabilities.</li>
+<li><strong>Relayer security</strong> — evaluating censorship risks, resource exhaustion attacks, simulation abuse, and operational trust assumptions.</li>
+<li><strong>Protocol abuse resistance</strong> — examining dust spam, meta-address spam, announcement flooding, and state-growth attacks.</li>
+<li><strong>Key-management security</strong> — analyzing root-seed protection, viewing-key compromise, spending-key compromise, device compromise, and recovery assumptions.</li>
+<li><strong>Smart-contract security</strong> — evaluating authorization validation, state consistency, execution safety, and contract-level attack surfaces.</li>
+<li><strong>Cryptographic security</strong> — reviewing the assumptions underlying ECDH, stealth-address construction, metadata encryption, and future post-quantum considerations.</li>
+</ul>
+<p>Each section follows a common structure:</p>
+<ol>
+<li>Define the attack or adversarial objective.</li>
+<li>Explain why the attack is relevant.</li>
+<li>Analyze the protocol's exposure.</li>
+<li>Describe the mechanisms that mitigate or contain the threat.</li>
+<li>Identify any remaining assumptions or limitations.</li>
+</ol>
+<p>Privacy-specific adversaries and ownership-inference attacks were analyzed separately in Chapter 8 and are referenced here only where they intersect with protocol security.</p>
+<p>The goal of this chapter is therefore not merely to catalog threats, but to evaluate whether GhostShard maintains its core security properties when confronted with realistic adversarial behavior.</p>
+<h2 id="101-threat-model">10.1 Threat Model</h2>
+<p>This section defines the security objectives, adversary classes, and threat assumptions used throughout the remainder of the security analysis.</p>
+<p>The purpose of the threat model is to establish who the protocol is attempting to defend against, what capabilities those adversaries possess, and which classes of attacks are considered within scope for GhostShard v0.</p>
+<p>Unless otherwise stated, all subsequent security claims are evaluated relative to the adversaries defined in this section.</p>
+<hr />
+<h3 id="1011-security-objectives">10.1.1 Security Objectives</h3>
+<p>GhostShard v0 is designed to achieve the following security objectives.</p>
+<h4 id="fund-safety">Fund Safety</h4>
+<p>Only the legitimate owner of a shard can authorize its spending.</p>
+<p>No relayer, paymaster, block builder, smart contract, or other infrastructure participant can unilaterally transfer user assets without possession of the required authorization keys.</p>
+<h4 id="double-spend-prevention">Double-Spend Prevention</h4>
+<p>Each shard can be consumed exactly once.</p>
+<p>GhostShard enforces this property through permanent on-chain spend tracking (<code>isShardSpent</code>) together with transient-storage deduplication that prevents duplicate consumption attempts within the same transaction execution context.</p>
+<h4 id="sender-privacy">Sender Privacy</h4>
+<p>Observers should not be able to reliably link a user's externally owned account (EOA) to the shards they control or the transfers they initiate.</p>
+<h4 id="recipient-privacy">Recipient Privacy</h4>
+<p>Recipients should not be identifiable through publicly observable transaction data.</p>
+<p>Stealth-address derivation and encrypted announcement metadata are designed to prevent recipient identification by passive observers.</p>
+<h4 id="metadata-confidentiality">Metadata Confidentiality</h4>
+<p>Sender-specific metadata should remain confidential to authorized participants.</p>
+<p>Metadata confidentiality is provided through AES-256-GCM encryption using keys derived from transaction-specific ECDH shared secrets.</p>
+<h4 id="authorization-integrity">Authorization Integrity</h4>
+<p>Valid authorizations should be usable only for their intended purpose.</p>
+<p>Authorizations are bound to specific actions, contracts, chains, and execution contexts, preventing cross-contract, cross-chain, and cross-transaction replay.</p>
+<h4 id="censorship-resistance">Censorship Resistance</h4>
+<p>Users should retain the ability to submit transactions even when individual relayers refuse service.</p>
+<p>GhostShard therefore permits direct user submission and does not require reliance on any single relaying provider.</p>
+<h4 id="infrastructure-safety">Infrastructure Safety</h4>
+<p>Protocol participants operating relayers or paymasters should be protected from protocol-level resource exhaustion and economic-draining attacks.</p>
+<p>The protocol seeks to ensure that valid participation cannot be weaponized to force infrastructure providers into sustained economic loss.</p>
+<hr />
+<h3 id="1012-adversary-classes">10.1.2 Adversary Classes</h3>
+<p>GhostShard considers several classes of adversaries with different capabilities and objectives.</p>
+<h4 id="passive-observer">Passive Observer</h4>
+<p>A passive observer has access to all publicly available blockchain information, including:</p>
+<ul>
+<li>Complete transaction history.</li>
+<li>ERC-5564 announcements.</li>
+<li>Authorization lists.</li>
+<li>Shard creation events.</li>
+<li>Shard consumption events.</li>
+<li>Smart-contract state.</li>
+</ul>
+<p>A passive observer cannot:</p>
+<ul>
+<li>Forge signatures.</li>
+<li>Modify transactions.</li>
+<li>Access viewing keys.</li>
+<li>Access spending keys.</li>
+</ul>
+<p>This adversary class models blockchain analytics companies, researchers, and public observers attempting to reconstruct ownership relationships from observable data.</p>
+<hr />
+<h4 id="active-protocol-participant">Active Protocol Participant</h4>
+<p>An active protocol participant operates within the GhostShard ecosystem as a relayer, paymaster, RPC provider, or similar infrastructure service.</p>
+<p>Such an adversary may observe:</p>
+<ul>
+<li>Transaction submission timing.</li>
+<li>Sponsorship requests.</li>
+<li>Bundle contents.</li>
+<li>Network metadata.</li>
+<li>User information collected during onboarding.</li>
+</ul>
+<p>The participant may act maliciously within the permissions of its role, including:</p>
+<ul>
+<li>Logging user activity.</li>
+<li>Refusing service.</li>
+<li>Attempting censorship.</li>
+<li>Performing transaction-ordering attacks.</li>
+</ul>
+<p>However, the participant cannot forge valid authorizations or modify signed transaction contents without invalidating the associated signatures.</p>
+<hr />
+<h4 id="counterparty-adversary">Counterparty Adversary</h4>
+<p>A counterparty adversary participates directly in economic activity with the target user.</p>
+<p>The adversary may possess:</p>
+<ul>
+<li>Knowledge of transfers sent.</li>
+<li>Knowledge of transfers received.</li>
+<li>Expected payment schedules.</li>
+<li>Commercial relationships.</li>
+<li>Off-chain contextual information.</li>
+</ul>
+<p>Because of repeated interaction, counterparties may accumulate substantially more information than passive observers.</p>
+<p>However, counterparties do not automatically obtain:</p>
+<ul>
+<li>Viewing-key access.</li>
+<li>Ownership discovery capabilities.</li>
+<li>Visibility into unrelated transactions.</li>
+<li>Visibility into unrelated counterparties.</li>
+</ul>
+<hr />
+<h4 id="infrastructure-adversary">Infrastructure Adversary</h4>
+<p>An infrastructure adversary controls network-level services such as:</p>
+<ul>
+<li>RPC endpoints.</li>
+<li>Mempool access.</li>
+<li>Transaction-routing systems.</li>
+<li>Builder relationships.</li>
+</ul>
+<p>Such an adversary may attempt:</p>
+<ul>
+<li>Timing analysis.</li>
+<li>Transaction correlation.</li>
+<li>Network-level attribution.</li>
+<li>Observation of unconfirmed transaction activity.</li>
+</ul>
+<p>GhostShard assumes these adversaries may possess significant observational capabilities but cannot break the underlying cryptographic primitives.</p>
+<hr />
+<h4 id="economic-adversary">Economic Adversary</h4>
+<p>An economic adversary seeks financial advantage by exploiting protocol incentives or imposing costs on other participants.</p>
+<p>Potential objectives include:</p>
+<ul>
+<li>Draining paymaster deposits.</li>
+<li>Bleeding relayer resources.</li>
+<li>Triggering excessive computation.</li>
+<li>Creating denial-of-service conditions.</li>
+<li>Exploiting protocol economics.</li>
+<li>Griefing users or infrastructure providers.</li>
+</ul>
+<p>Unlike purely external attackers, economic adversaries may possess fully valid protocol credentials and may submit valid transactions if doing so creates costs for others.</p>
+<hr />
+<h4 id="cryptographic-adversary">Cryptographic Adversary</h4>
+<p>A cryptographic adversary attempts to violate the security assumptions underlying the protocol.</p>
+<p>Potential objectives include:</p>
+<ul>
+<li>Recovering private keys from public information.</li>
+<li>Forging signatures.</li>
+<li>Decrypting metadata without authorization.</li>
+<li>Linking stealth addresses to identities.</li>
+<li>Breaking authorization schemes.</li>
+</ul>
+<p>GhostShard assumes the security of:</p>
+<ul>
+<li>secp256k1 discrete logarithms.</li>
+<li>Elliptic-Curve Diffie-Hellman (ECDH).</li>
+<li>HKDF-SHA256.</li>
+<li>AES-256-GCM.</li>
+</ul>
+<p>The protocol's security guarantees are contingent upon the continued security of these primitives.</p>
+<hr />
+<h3 id="1013-out-of-scope-threats">10.1.3 Out-of-Scope Threats</h3>
+<p>The following threats are considered outside the scope of GhostShard v0 protocol-level protections.</p>
+<h4 id="endpoint-compromise">Endpoint Compromise</h4>
+<p>GhostShard does not protect users whose devices are compromised.</p>
+<p>Examples include:</p>
+<ul>
+<li>Malware.</li>
+<li>Keyloggers.</li>
+<li>Remote-access trojans.</li>
+<li>Root-seed theft.</li>
+<li>Memory extraction attacks.</li>
+</ul>
+<h4 id="social-engineering">Social Engineering</h4>
+<p>The protocol cannot prevent users from voluntarily authorizing malicious actions.</p>
+<p>Examples include:</p>
+<ul>
+<li>Phishing attacks.</li>
+<li>Fraudulent signing requests.</li>
+<li>Impersonation attacks.</li>
+<li>User deception outside protocol controls.</li>
+</ul>
+<h4 id="physical-attacks">Physical Attacks</h4>
+<p>GhostShard does not address:</p>
+<ul>
+<li>Device theft.</li>
+<li>Coercion.</li>
+<li>Hardware tampering.</li>
+<li>Physical extraction of secrets.</li>
+</ul>
+<h4 id="global-network-surveillance">Global Network Surveillance</h4>
+<p>Nation-state or ISP-level surveillance capable of monitoring large portions of internet traffic is considered outside the scope of v0 protections.</p>
+<h4 id="large-scale-quantum-adversaries">Large-Scale Quantum Adversaries</h4>
+<p>GhostShard v0 does not claim resistance against fault-tolerant quantum computers capable of executing:</p>
+<ul>
+<li>Shor's algorithm against secp256k1.</li>
+<li>Large-scale quantum attacks against current public-key cryptography.</li>
+</ul>
+<h4 id="malicious-wallet-interfaces">Malicious Wallet Interfaces</h4>
+<p>GhostShard assumes that wallets present signing information honestly.</p>
+<p>A wallet intentionally displaying incorrect transaction information to a user is considered outside protocol scope.</p>
+<hr />
+<p>Threats in these categories require operational security measures, trusted hardware, user education, future cryptographic upgrades, or wallet-level protections rather than protocol-level modifications.</p>
+<h2 id="102-authorization-security">10.2 Authorization Security</h2>
+<blockquote>
+<p><strong>Question:</strong> Can an attacker spend assets they do not control?</p>
+</blockquote>
+<p>Under the security assumptions defined in Section 10.1, the answer is no.</p>
+<p>GhostShard's authorization architecture is designed such that asset movement requires possession of the private key corresponding to the shard being spent. Neither relayers, paymasters, builders, routers, nor other infrastructure participants can authorize transfers on behalf of a shard owner.</p>
+<p>This section analyzes the mechanisms that enforce authorization ownership, prevent replay attacks, constrain authorization scope, and resist signature misuse.</p>
+<hr />
+<h3 id="1021-authorization-ownership">10.2.1 Authorization Ownership</h3>
+<p>Every transfer command must be authorized by the private key corresponding to the shard being consumed.</p>
+<p>Let</p>
+<div class="arithmatex">\[
+H = \operatorname{Keccak256}
+\left(
+\operatorname{abi.encode}
+(
+chainId,
+routerAddress,
+shardAddress,
+assetType,
+token,
+to,
+value,
+announcements
+)
+\right)
+\]</div>
+<p>The transfer authorization is then:</p>
+<div class="arithmatex">\[
+\sigma = \operatorname{EIP191Sign}(H, shardPrivateKey)
+\]</div>
+<p>On-chain verification recovers the signer from the EIP-191 signature and requires it to match the shard being spent:</p>
+<div class="arithmatex">\[
+[
+\operatorname{Recover}
+\Big(
+\operatorname{EthSignedMessageHash}(H),
+\sigma
+\Big)=
+S
+]
+\]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\((H)\)</span> is the transfer-command hash.</li>
+<li><span class="arithmatex">\((\sigma)\)</span> is the EIP-191 signature.</li>
+<li><span class="arithmatex">\((S)\)</span> is the shard address being consumed.</li>
+</ul>
+<p>Only the holder of the private key corresponding to <span class="arithmatex">\((\S)\)</span> can produce a signature that satisfies this equality.</p>
+<p>The authorization flow is therefore:</p>
+<pre class="mermaid"><code>flowchart LR
+
+    K[Shard Private Key]
+    --&gt; S[Generate Transfer Authorization]
+
+    S --&gt; SIG[Signature]
+
+    SIG --&gt; V[Contract Verification]
+
+    V --&gt; OK[Authorized]</code></pre>
+<p>Only the holder of <code>shardPrivateKey</code> can produce a signature that recovers to <code>cmd.shard</code>.</p>
+<p>Neither the relayer, paymaster, router, nor block builder possesses this key.</p>
+<p>Consequently, an attacker cannot authorize asset movement without compromising the shard's private key itself.</p>
+<p>This property ultimately relies on the unforgeability of ECDSA signatures over secp256k1.</p>
+<hr />
+<h3 id="1022-replay-resistance">10.2.2 Replay Resistance</h3>
+<p>GhostShard employs multiple independent replay-prevention mechanisms.</p>
+<h4 id="permanent-replay-prevention">Permanent Replay Prevention</h4>
+<p>Each shard functions as a one-time-use ownership object.:</p>
+<p>After successful execution, the shard is permanently marked as spent:</p>
+<div class="arithmatex">\[
+\texttt{isShardSpent}[s] \leftarrow \texttt{true}
+\]</div>
+<p>where (s) denotes the shard being consumed.</p>
+<p>Any subsequent attempt to consume the same shard causes execution to revert:</p>
+<div class="arithmatex">\[
+\texttt{isShardSpent}[s] = \texttt{true}
+;\Longrightarrow;
+\texttt{revert}(\texttt{ShardAlreadySpent})
+\]</div>
+<p>The shard can therefore be spent at most once.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Shard]
+    --&gt; B[Spend]
+
+    B --&gt; C[Marked Spent]
+
+    C --&gt; D[Reuse Attempt]
+
+    D --&gt; E[Revert]</code></pre>
+<hr />
+<h4 id="authorization-replay-prevention">Authorization Replay Prevention</h4>
+<p>Replay protection also exists at the EIP-7702 layer.</p>
+<p>Each authorization:</p>
+<ul>
+<li>Ghost Shard v0 Uses nonce <code>0</code>.</li>
+<li>Delegates to a specific implementation contract.</li>
+<li>Is bound to a specific chain.</li>
+</ul>
+<p>Consequently, an authorization cannot be:</p>
+<ul>
+<li>Replayed on another chain.</li>
+<li>Replayed against another contract.</li>
+<li>Reused after shard consumption.</li>
+</ul>
+<p>Authorization validity therefore terminates with the lifecycle of the shard itself.</p>
+<hr />
+<h3 id="1023-authorization-scope-binding">10.2.3 Authorization Scope Binding</h3>
+<p>A valid authorization permits exactly one action.</p>
+<p>The signed transfer hash commits to:</p>
+<ul>
+<li><code>chainId</code></li>
+<li><code>routerAddress</code></li>
+<li><code>shardAddress</code></li>
+<li><code>assetType</code></li>
+<li><code>token</code></li>
+<li><code>to</code></li>
+<li><code>value</code></li>
+<li><code>announcements</code></li>
+</ul>
+<p>Any modification produces a different hash:
+$$
+[
+H' \neq H
+]
+$$</p>
+<p>which invalidates the corresponding signature.</p>
+<p>As a result, an attacker cannot:</p>
+<ul>
+<li>Substitute recipients.</li>
+<li>Modify transfer amounts.</li>
+<li>Replace assets.</li>
+<li>Alter announcement sets.</li>
+<li>Redirect outputs.</li>
+<li>Execute the authorization against another contract.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+
+    H[Signed Transfer Hash]
+
+    H --&gt; A[Recipient]
+    H --&gt; B[Amount]
+    H --&gt; C[Asset]
+    H --&gt; D[Announcements]
+
+    X[Modify Any Field]
+    --&gt; F[Hash Changes]
+
+    F --&gt; R[Signature Invalid]</code></pre>
+<p>The authorization remains cryptographically bound to the exact transfer intended by the signer.</p>
+<hr />
+<h3 id="1024-cross-transaction-reuse-attacks">10.2.4 Cross-Transaction Reuse Attacks</h3>
+<p>An attacker observing a valid transfer command may attempt to reuse it in a separate transaction.</p>
+<p>Such attacks fail for three independent reasons.</p>
+<h4 id="shard-consumption">Shard Consumption</h4>
+<p>The shard has already been marked spent:</p>
+<div class="arithmatex">\[
+[
+isShardSpent[s] = true
+]
+\]</div>
+<p>Execution therefore reverts immediately.</p>
+<h4 id="authorization-consumption">Authorization Consumption</h4>
+<p>The corresponding EIP-7702 delegation is tied to a one-time-use shard lifecycle.</p>
+<p>Once the shard is consumed, the authorization has no remaining utility.</p>
+<h4 id="bundle-binding">Bundle Binding</h4>
+<p>Paymaster sponsorship commits to the specific bundle being sponsored.</p>
+<p>Commands extracted from one bundle cannot be inserted into another without invalidating sponsorship approval.</p>
+<p>Consequently, observing a valid transaction does not yield reusable authorization material.</p>
+<hr />
+<h3 id="1025-signature-phishing-resistance">10.2.5 Signature Phishing Resistance</h3>
+<p>GhostShard deliberately separates authorization responsibilities across multiple cryptographic domains.</p>
+<table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>Type</th>
+<th>Signed By</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EIP-7702 Authorization</td>
+<td>Type 0x05</td>
+<td>Shard Key</td>
+<td>Delegation</td>
+</tr>
+<tr>
+<td>EIP-191 Transfer Command</td>
+<td>Personal Message</td>
+<td>Shard Key</td>
+<td>Asset Transfer</td>
+</tr>
+<tr>
+<td>EIP-191 User Bundle</td>
+<td>Personal Message</td>
+<td>User EOA</td>
+<td>Sponsorship Approval</td>
+</tr>
+</tbody>
+</table>
+<p>Each scheme uses a distinct encoding format and execution context.</p>
+<h4 id="cross-scheme-separation">Cross-Scheme Separation</h4>
+<p>EIP-7702 authorizations:</p>
+<ul>
+<li>Use transaction type <code>0x05</code>.</li>
+<li>Use RLP encoding.</li>
+<li>Authorize delegation.</li>
+</ul>
+<p>EIP-191 signatures:</p>
+<ul>
+<li>Use the Ethereum signed-message domain.</li>
+<li>Authorize application-specific actions.</li>
+</ul>
+<p>Therefore:</p>
+<ul>
+<li>An EIP-191 signature cannot be interpreted as an EIP-7702 authorization.</li>
+<li>An EIP-7702 authorization cannot be interpreted as a transfer command.</li>
+<li>A transfer command cannot be interpreted as a sponsorship approval.</li>
+</ul>
+<p>Cryptographic domain separation prevents cross-scheme replay and signature confusion attacks.</p>
+<hr />
+<h4 id="key-separation">Key Separation</h4>
+<p>GhostShard further separates authorization authority across distinct key classes.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    RK[Root Seed]
+
+    RK --&gt; SK[Shard Keys]
+    RK --&gt; VK[Viewing Keys]
+    RK --&gt; UK[User EOA]
+
+    SK --&gt; TC[Transfer Commands]
+
+    UK --&gt; PB[Paymaster Approval]</code></pre>
+<p>Transfer commands are signed by shard keys.</p>
+<p>Paymaster approvals are signed by the user's EOA.</p>
+<p>Compromise of one authorization context does not automatically compromise another.</p>
+<hr />
+<h4 id="wallet-level-phishing">Wallet-Level Phishing</h4>
+<p>GhostShard's cryptographic protections do not eliminate UI-level deception.</p>
+<p>A malicious website may attempt to misrepresent transaction details and induce a user to sign a valid authorization.</p>
+<p>Users should therefore verify:</p>
+<ul>
+<li>Router address.</li>
+<li>Chain identifier.</li>
+<li>Recipient information.</li>
+<li>Sponsorship details.</li>
+</ul>
+<p>before signing.</p>
+<p>Such attacks target wallet interfaces rather than the protocol itself and are discussed further in Section 10.7.</p>
+<hr />
+<h3 id="1026-authorization-visibility">10.2.6 Authorization Visibility</h3>
+<p>EIP-7702 authorizations are publicly visible within transaction authorization lists.</p>
+<p>Observers can therefore determine:</p>
+<ul>
+<li>Which shards participated in execution.</li>
+<li>Which shards delegated execution authority.</li>
+</ul>
+<p>However, visibility does not imply control.</p>
+<p>An observer who sees an authorization still lacks:</p>
+<ul>
+<li>The shard private key.</li>
+<li>A valid transfer-command signature.</li>
+<li>The ability to generate new authorizations.</li>
+</ul>
+<p>Authorization visibility therefore creates no direct spending vulnerability.</p>
+<p>At most, it reveals participation of a shard in a transaction, a privacy consideration discussed separately in Chapter 8.</p>
+<h2 id="103-front-running-and-transaction-ordering">10.3 Front-Running and Transaction Ordering</h2>
+<blockquote>
+<p><strong>Question:</strong> Can transaction ordering compromise the security of GhostShard?</p>
+</blockquote>
+<p>Transaction-ordering attacks are a common source of value extraction in public blockchain systems. In conventional account-based transactions, an adversary may observe a pending transaction, copy its parameters, and submit a competing transaction with a higher fee in an attempt to capture value or alter execution outcomes.</p>
+<p>GhostShard's authorization architecture significantly limits the effectiveness of such attacks because transaction execution depends on ownership-bound signatures and one-time-use shards rather than publicly observable transaction intent alone.</p>
+<p>This section analyzes front-running, authorization theft, bundle manipulation, mempool observation, and transaction reordering.</p>
+<hr />
+<h3 id="1031-front-running-resistance">10.3.1 Front-Running Resistance</h3>
+<p>A front-running attack typically follows a simple pattern:</p>
+<pre class="mermaid"><code>flowchart LR
+
+    U[User Transaction]
+    --&gt; M[Mempool]
+
+    A[Attacker]
+    --&gt; M
+
+    M --&gt; F[Front-Run Transaction]
+
+    F --&gt; B[Block Inclusion]</code></pre>
+<p>The attacker observes a pending transaction, copies its parameters, modifies the fee, and attempts to execute first.</p>
+<p>This strategy is ineffective against GhostShard.</p>
+<p>A mesh transaction spends specific shards that are controlled by specific private keys.</p>
+<p>Even if an attacker observes every transaction parameter, they still cannot:</p>
+<ul>
+<li>Produce valid shard signatures.</li>
+<li>Modify transfer destinations.</li>
+<li>Alter announcement outputs.</li>
+<li>Substitute recipients.</li>
+<li>Redirect funds.</li>
+</ul>
+<p>The attacker may copy the transaction, but they cannot produce the required authorizations.</p>
+<p>Ownership remains the controlling factor rather than transaction ordering.</p>
+<hr />
+<h3 id="1032-authorization-theft-resistance">10.3.2 Authorization Theft Resistance</h3>
+<p>GhostShard separates delegation authority from spending authority.</p>
+<p>An observed EIP-7702 authorization does not grant control over assets.</p>
+<p>The authorization only delegates execution authority to the GhostShard implementation contract.</p>
+<p>Actual asset movement requires a separate transfer command signed by the shard owner.</p>
+<p>The authorization flow is:</p>
+<pre class="mermaid"><code>flowchart LR
+
+    K[Shard Private Key]
+    --&gt; A[EIP-7702 Authorization]
+
+    K --&gt; T[EIP-191 Transfer Command]
+
+    A --&gt; E[Execution]
+
+    T --&gt; E
+
+    E --&gt; S[Shard Spend]</code></pre>
+<p>Successful execution requires both components.</p>
+<p>An attacker who observes an authorization still lacks:</p>
+<ul>
+<li>The shard private key.</li>
+<li>The transfer-command signature.</li>
+<li>The ability to create valid spending instructions.</li>
+</ul>
+<p>Furthermore, because shards are single-use objects, even a copied authorization becomes useless once the shard has been consumed.</p>
+<p>Authorization visibility therefore does not translate into authorization theft.</p>
+<hr />
+<h3 id="1033-mempool-observation">10.3.3 Mempool Observation</h3>
+<p>Relayers, builders, searchers, and other infrastructure participants may observe pending mesh transactions before inclusion.</p>
+<p>Such observers may learn:</p>
+<ul>
+<li>Bundle contents.</li>
+<li>Announcement structures.</li>
+<li>Sponsorship information.</li>
+<li>Gas parameters.</li>
+<li>Transaction timing.</li>
+</ul>
+<p>However, observation alone does not provide spending capability.</p>
+<p>The observer cannot:</p>
+<ul>
+<li>Forge shard signatures.</li>
+<li>Modify transfer commands.</li>
+<li>Redirect assets.</li>
+<li>Create new valid announcements.</li>
+<li>Recover viewing keys.</li>
+</ul>
+<p>The information exposed through mempool visibility is therefore operational rather than authorization-related.</p>
+<p>This distinction is important:</p>
+<blockquote>
+<p>Observing a transaction is not equivalent to controlling a transaction.</p>
+</blockquote>
+<p>GhostShard assumes mempool visibility is possible and remains secure under that assumption.</p>
+<hr />
+<h3 id="1034-bundle-manipulation-resistance">10.3.4 Bundle Manipulation Resistance</h3>
+<p>A malicious relayer may attempt to alter a transaction bundle before broadcasting it.</p>
+<p>Potential modifications include:</p>
+<ul>
+<li>Adding commands.</li>
+<li>Removing commands.</li>
+<li>Reordering commands.</li>
+<li>Replacing announcements.</li>
+<li>Modifying outputs.</li>
+</ul>
+<p>GhostShard prevents such manipulation through bundle binding.</p>
+<p>The sponsorship approval commits to the exact command set and announcement set.</p>
+<p>Conceptually:</p>
+<div class="arithmatex">\[
+B =
+H(\text{commands})
+||
+H(\text{announcements})
+\]</div>
+<p>where:</p>
+<ul>
+<li>(H(\text{commands})) is the hash of the command array.</li>
+<li>(H(\text{announcements})) is the hash of the announcement array.</li>
+</ul>
+<p>The paymaster signature is generated over these values.</p>
+<p>Any modification changes the committed bundle hash and invalidates sponsorship approval.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    O[Original Bundle]
+    --&gt; H[Bundle Hash]
+
+    H --&gt; P[Paymaster Signature]
+
+    M[Modified Bundle]
+    --&gt; H2[Different Hash]
+
+    H2 --&gt; X[Signature Invalid]</code></pre>
+<p>As a result, a relayer cannot successfully alter transaction contents without causing execution to fail.</p>
+<hr />
+<h3 id="1035-transaction-reordering">10.3.5 Transaction Reordering</h3>
+<p>A block producer may reorder transactions before inclusion.</p>
+<p>This capability is unavoidable on public blockchains.</p>
+<p>The relevant question is whether reordering creates a security vulnerability.</p>
+<p>For GhostShard, the answer is generally no.</p>
+<p>Within a mesh transaction:</p>
+<ul>
+<li>Commands are executed atomically.</li>
+<li>Authorization validity is independent of ordering.</li>
+<li>Each shard is consumed at most once.</li>
+<li>Partial execution is impossible.</li>
+</ul>
+<p>The execution model is:</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Command 1]
+    --&gt; B[Command 2]
+
+    B --&gt; C[Command N]
+
+    C --&gt; D[Commit]
+
+    X[Failure]
+    --&gt; R[Full Revert]</code></pre>
+<p>Either:</p>
+<ul>
+<li>Every command succeeds, or</li>
+<li>The entire transaction reverts.</li>
+</ul>
+<p>There is no intermediate state in which an attacker can insert a competing operation between commands.</p>
+<p>Consequently, transaction ordering does not create a path to unauthorized asset movement.</p>
+<hr />
+<h3 id="1036-mev-considerations">10.3.6 MEV Considerations</h3>
+<p>Although front-running does not compromise ownership security, infrastructure participants may still attempt to extract value through transaction observation.</p>
+<p>Examples include:</p>
+<ul>
+<li>Transaction censorship.</li>
+<li>Delayed inclusion.</li>
+<li>Selective bundle forwarding.</li>
+<li>Priority manipulation.</li>
+</ul>
+<p>These attacks affect transaction execution quality rather than authorization correctness.</p>
+<p>Users may reduce exposure through:</p>
+<ul>
+<li>Private RPC infrastructure.</li>
+<li>Self-relaying.</li>
+<li>Multiple relayer options.</li>
+<li>Alternative sponsorship providers.</li>
+</ul>
+<p>Because no single relayer is required for protocol operation, users retain the ability to route transactions through alternative infrastructure when necessary.</p>
+<h2 id="104-paymaster-security">10.4 Paymaster Security</h2>
+<blockquote>
+<p><strong>Question:</strong> Can users abuse, drain, or otherwise compromise sponsorship infrastructure?</p>
+</blockquote>
+<p>This section analyzes the trust assumptions, attack surfaces, and economic security properties of the GhostShard paymaster model.</p>
+<p>The primary objective is to ensure that sponsorship infrastructure can participate in transaction execution without gaining authority over user assets, while simultaneously preventing users from imposing unbounded costs on sponsoring entities.</p>
+<hr />
+<h3 id="1041-security-model">10.4.1 Security Model</h3>
+<p>The paymaster occupies a unique position within the GhostShard architecture.</p>
+<p>It participates in transaction execution by providing gas sponsorship, but it does not participate in asset ownership, authorization generation, or shard control.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    U[User]
+    --&gt; P[Paymaster]
+
+    P --&gt; R[Relayer]
+
+    R --&gt; C[GhostShard Router]
+
+    C --&gt; A[Assets]
+
+    P -. Sponsors Gas .-&gt; C
+
+    P -. No Asset Control .-&gt; A</code></pre>
+<p>This separation creates an important security boundary:</p>
+<ul>
+<li>Sponsorship authority is distinct from spending authority.</li>
+<li>Sponsorship approval does not grant asset access.</li>
+<li>Sponsorship approval does not grant transfer authority.</li>
+<li>Sponsorship compromise cannot directly result in asset theft.</li>
+</ul>
+<p>As a result, the paymaster may influence transaction execution but cannot independently move user funds.</p>
+<hr />
+<h3 id="1042-trust-assumptions">10.4.2 Trust Assumptions</h3>
+<p>GhostShard assumes that a paymaster:</p>
+<ul>
+<li>Validates sponsorship requests before approval.</li>
+<li>Simulates execution before accepting economic exposure.</li>
+<li>Maintains sufficient deposits to cover sponsored transactions.</li>
+<li>Enforces its own sponsorship policies.</li>
+</ul>
+<p>GhostShard does <strong>not</strong> assume that a paymaster is honest, benevolent, censorship-resistant, or continuously available.</p>
+<p>A malicious paymaster may:</p>
+<ul>
+<li>Refuse sponsorship.</li>
+<li>Log user activity.</li>
+<li>Enforce restrictive policies.</li>
+<li>Attempt to correlate transactions.</li>
+</ul>
+<p>However, the paymaster is intentionally excluded from critical security functions.</p>
+<h4 id="fund-safety_1">Fund Safety</h4>
+<p>Asset transfers remain exclusively controlled by shard owners.</p>
+<p>The paymaster cannot:</p>
+<ul>
+<li>Spend user assets.</li>
+<li>Create transfer commands.</li>
+<li>Modify transfer recipients.</li>
+<li>Redirect outputs.</li>
+<li>Authorize transfers.</li>
+</ul>
+<p>Even a fully compromised paymaster cannot move assets without valid shard signatures.</p>
+<hr />
+<h4 id="authorization-integrity_1">Authorization Integrity</h4>
+<p>The paymaster does not possess:</p>
+<ul>
+<li>Shard private keys.</li>
+<li>Viewing keys.</li>
+<li>Transfer-authority credentials.</li>
+</ul>
+<p>Consequently, sponsorship authority and spending authority remain cryptographically independent.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    P[Paymaster]
+
+    P -. No Access .-&gt; SK[Shard Keys]
+    P -. No Access .-&gt; VK[Viewing Keys]
+
+    SK --&gt; T[Transfer Authorization]
+
+    P --&gt; S[Gas Sponsorship]</code></pre>
+<hr />
+<h3 id="1043-sponsorship-scope-binding">10.4.3 Sponsorship Scope Binding</h3>
+<p>A sponsorship approval is valid only for a specific transaction bundle.</p>
+<p>Conceptually, the paymaster signs:</p>
+<div class="arithmatex">\[
+H(
+\text{commands},
+\text{announcements},
+\text{limits},
+\text{chain},
+\text{router},
+\text{expiry}
+)
+\]</div>
+<p>The approval therefore commits to:</p>
+<ul>
+<li>The command set.</li>
+<li>The announcement set.</li>
+<li>Gas limits.</li>
+<li>Chain identifier.</li>
+<li>Router address.</li>
+<li>Expiration time.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+
+    B[Transaction Bundle]
+    --&gt; H[Bundle Hash]
+
+    H --&gt; S[Paymaster Signature]
+
+    M[Modified Bundle]
+    --&gt; H2[Different Hash]
+
+    H2 --&gt; X[Signature Invalid]</code></pre>
+<p>As a result:</p>
+<ul>
+<li>A sponsorship approval cannot be reused for another transaction.</li>
+<li>A sponsorship approval cannot be moved to another chain.</li>
+<li>A sponsorship approval cannot survive expiration.</li>
+<li>A sponsorship approval cannot be modified after signing.</li>
+</ul>
+<p>Bundle-substitution attacks therefore fail automatically.</p>
+<hr />
+<h3 id="1044-economic-abuse-and-bleeding-attacks">10.4.4 Economic Abuse and Bleeding Attacks</h3>
+<p>The primary threat against a paymaster is economic rather than cryptographic.</p>
+<p>An attacker may attempt to:</p>
+<ul>
+<li>Consume sponsorship deposits.</li>
+<li>Waste simulation resources.</li>
+<li>Increase operating costs.</li>
+<li>Trigger denial-of-service conditions.</li>
+<li>Force the paymaster into unfavorable sponsorship decisions.</li>
+</ul>
+<p>GhostShard is designed so that these attacks remain bounded.</p>
+<hr />
+<h4 id="expensive-transaction-requests">Expensive Transaction Requests</h4>
+<p>An attacker may repeatedly submit large or computationally expensive sponsorship requests.</p>
+<p>GhostShard mitigates this through pre-sponsorship validation.</p>
+<p>The paymaster evaluates a request before signing and remains free to reject any transaction that exceeds acceptable limits.</p>
+<p>Examples include:</p>
+<ul>
+<li>Excessive gas requirements.</li>
+<li>Large command sets.</li>
+<li>Unacceptable sponsorship exposure.</li>
+<li>Policy violations.</li>
+</ul>
+<p>The paymaster therefore controls its own exposure.</p>
+<hr />
+<h4 id="simulation-abuse">Simulation Abuse</h4>
+<p>A malicious user may attempt to obtain sponsorship for transactions that ultimately fail.</p>
+<p>GhostShard assumes sponsorship occurs only after simulation.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    T[Transaction Request]
+    --&gt; S[Simulation]
+
+    S --&gt;|Pass| A[Sponsorship]
+
+    S --&gt;|Fail| R[Reject]</code></pre>
+<p>Transactions that fail validation or violate policy constraints never receive sponsorship approval.</p>
+<p>The protocol imposes no obligation on a paymaster to sponsor any request.</p>
+<hr />
+<h4 id="gas-exposure-control">Gas Exposure Control</h4>
+<p>Maximum exposure is bounded before execution begins.</p>
+<p>Conceptually:</p>
+<div class="arithmatex">\[
+\text{Maximum Exposure}=
+\text{Maximum Gas}
+\times
+\text{Gas Price}
+\]</div>
+<p>Execution reserves sufficient funds to cover the worst-case scenario permitted by sponsorship policy.</p>
+<p>Consequently:</p>
+<ul>
+<li>Exposure is known before execution.</li>
+<li>Exposure is bounded.</li>
+<li>Exposure cannot exceed approved limits.</li>
+</ul>
+<p>A user therefore cannot create unlimited gas liability for a paymaster.</p>
+<hr />
+<h3 id="1045-user-protection-against-paymaster-abuse">10.4.5 User Protection Against Paymaster Abuse</h3>
+<p>The trust relationship is intentionally asymmetric.</p>
+<p>Users should not be able to abuse paymasters, but paymasters should not be able to control users.</p>
+<hr />
+<h4 id="sponsorship-refusal">Sponsorship Refusal</h4>
+<p>A paymaster may refuse sponsorship for any reason.</p>
+<p>However, users are not dependent on a particular paymaster.</p>
+<p>Alternative sponsorship providers may be used, including self-funded execution.</p>
+<p>A refusal therefore affects only a specific sponsorship request and does not prevent protocol usage.</p>
+<hr />
+<h4 id="sponsorship-quote-independence">Sponsorship Quote Independence</h4>
+<p>In GhostShard v0, sponsorship approval is represented as a signed sponsorship quote.</p>
+<p>The approval remains cryptographically independent from transaction execution.</p>
+<p>The GhostShard SDK may:</p>
+<ul>
+<li>Request quotes from multiple paymasters.</li>
+<li>Compare sponsorship terms.</li>
+<li>Discard previously received quotes.</li>
+<li>Request replacement quotes.</li>
+<li>Fall back to self-funded execution.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+
+    U[User]
+
+    U --&gt; P1[Paymaster A]
+    U --&gt; P2[Paymaster B]
+
+    P1 --&gt; Q1[Quote A]
+    P2 --&gt; Q2[Quote B]
+
+    Q1 --&gt; SDK[GhostShard SDK]
+    Q2 --&gt; SDK
+
+    SDK --&gt; S[Selected Quote]
+
+    SDK -. Discard .-&gt; X[Unused Quote]</code></pre>
+<p>Importantly, receipt of a sponsorship quote does not obligate the user to use it.</p>
+<p>Quote selection remains entirely under user control.</p>
+<hr />
+<h4 id="v0-sponsorship-architecture">v0 Sponsorship Architecture</h4>
+<p>In the current GhostShard v0 architecture, a verifying paymaster may directly submit the sponsored transaction after approval.</p>
+<p>Consequently, quote independence is primarily an SDK-level workflow property rather than an onchain requirement.</p>
+<p>A user may:</p>
+<ul>
+<li>Execute through the sponsoring paymaster.</li>
+<li>Use an alternative execution path.</li>
+<li>Request sponsorship elsewhere.</li>
+</ul>
+<p>Future ERC-20 paymaster architectures introduce a stronger form of quote independence.</p>
+<p>In those systems:</p>
+<ol>
+<li>The paymaster returns a signed sponsorship quote.</li>
+<li>The user selects which shard pays gas fees.</li>
+<li>The user signs the gas-payment authorization.</li>
+<li>The quote becomes part of the execution bundle.</li>
+</ol>
+<p>Under that model, the paymaster cannot finalize execution independently because the user must explicitly choose the gas-paying shard.</p>
+<p>GhostShard v0 does not require this flow, but the architecture remains compatible with it.</p>
+<hr />
+<h4 id="sponsorship-policy-control">Sponsorship Policy Control</h4>
+<p>Each paymaster defines its own sponsorship policies.</p>
+<p>Examples include:</p>
+<ul>
+<li>User allowlists.</li>
+<li>KYC requirements.</li>
+<li>Transaction-size limits.</li>
+<li>Spending limits.</li>
+<li>Geographic restrictions.</li>
+<li>Risk-scoring systems.</li>
+</ul>
+<p>GhostShard does not impose a universal sponsorship policy.</p>
+<p>Instead, sponsorship decisions remain local to the paymaster.</p>
+<p>Users remain free to choose providers whose policies best match their requirements.</p>
+<hr />
+<h4 id="expiration-controls">Expiration Controls</h4>
+<p>Every sponsorship approval contains an expiration window.</p>
+<p>After expiration,</p>
+<div class="arithmatex">\[
+t &gt; t_{\text{validUntil}}
+\]</div>
+<p>the sponsorship becomes invalid.</p>
+<p>This prevents indefinite reuse of previously approved sponsorships and limits long-term exposure for both users and paymasters.</p>
+<p>Expiration also ensures that discarded sponsorship quotes naturally become unusable after their validity period ends.</p>
+<hr />
+<h3 id="1046-denial-of-service-considerations">10.4.6 Denial-of-Service Considerations</h3>
+<p>Paymasters remain exposed to conventional infrastructure-level denial-of-service attacks.</p>
+<p>Examples include:</p>
+<ul>
+<li>Excessive sponsorship requests.</li>
+<li>Repeated simulation requests.</li>
+<li>API flooding.</li>
+<li>Network abuse.</li>
+<li>Automated probing.</li>
+</ul>
+<p>These attacks target infrastructure resources rather than protocol security.</p>
+<p>Typical mitigations include:</p>
+<ul>
+<li>Rate limiting.</li>
+<li>Authentication.</li>
+<li>Reputation systems.</li>
+<li>Request pricing.</li>
+<li>Operational monitoring.</li>
+</ul>
+<p>Such protections are operational concerns rather than protocol-level mechanisms.</p>
+<hr />
+<h3 id="1047-future-sponsorship-models">10.4.7 Future Sponsorship Models</h3>
+<p>GhostShard v0 adopts a single-paymaster sponsorship architecture.</p>
+<p>Future versions may explore more decentralized alternatives, including:</p>
+<ul>
+<li>Threshold-signed sponsorship.</li>
+<li>Multi-paymaster approval systems.</li>
+<li>Sponsorship marketplaces.</li>
+<li>Shared sponsorship pools.</li>
+<li>Reputation-based sponsorship networks.</li>
+<li>ERC-20 settlement paymasters.</li>
+</ul>
+<p>These designs may reduce trust concentration and improve infrastructure resilience, but they are not required for the security of GhostShard v0.</p>
+<hr />
+<h3 id="1048-security-conclusion">10.4.8 Security Conclusion</h3>
+<p>The GhostShard paymaster model intentionally separates sponsorship authority from asset ownership.</p>
+<p>A paymaster may decide whether a transaction is sponsored, but it cannot:</p>
+<ul>
+<li>Spend user assets.</li>
+<li>Forge transfer authorizations.</li>
+<li>Redirect funds.</li>
+<li>Modify valid transaction bundles.</li>
+</ul>
+<p>At the same time, sponsorship exposure remains bounded through simulation, policy enforcement, expiration controls, and bundle-specific approvals.</p>
+<p>As a result, paymaster compromise primarily affects sponsorship availability and infrastructure trust rather than fund safety or authorization integrity.</p>
+<h2 id="105-relayer-security">10.5 Relayer Security</h2>
+<blockquote>
+<p><strong>Question:</strong> Can relayers be exploited, censored, or forced to operate at a loss?</p>
+</blockquote>
+<p>Relayers serve as transaction broadcast infrastructure within GhostShard. They receive transaction bundles, validate them, and submit them to the network.</p>
+<p>Unlike routers, relayers do not participate in authorization generation or asset ownership. Their role is operational rather than custodial.</p>
+<p>This section analyzes the trust assumptions, attack surfaces, economic risks, and censorship considerations associated with relayer operation.</p>
+<hr />
+<h3 id="1051-security-model">10.5.1 Security Model</h3>
+<p>Relayers occupy an infrastructure role between users and the blockchain.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    U[User]
+    --&gt; R[Relayer]
+
+    R --&gt; N[Network]
+
+    N --&gt; C[GhostShard Router]
+
+    C --&gt; A[Assets]
+
+    R -. Broadcast Only .-&gt; C
+
+    R -. No Asset Control .-&gt; A</code></pre>
+<p>The relayer may observe transaction bundles and choose whether to broadcast them, but it cannot independently authorize asset movement.</p>
+<p>This creates a strict separation between:</p>
+<ul>
+<li>Broadcast authority.</li>
+<li>Spending authority.</li>
+</ul>
+<p>As a result, relayer compromise cannot directly result in asset theft.</p>
+<hr />
+<h3 id="1052-trust-assumptions">10.5.2 Trust Assumptions</h3>
+<p>GhostShard assumes that relayers:</p>
+<ul>
+<li>Broadcast transactions they choose to accept.</li>
+<li>Maintain accurate local accounting.</li>
+<li>Perform validation before submission.</li>
+<li>Simulate execution before accepting economic exposure.</li>
+</ul>
+<p>GhostShard does <strong>not</strong> assume that relayers are honest, censorship-resistant, or continuously available.</p>
+<p>A relayer may:</p>
+<ul>
+<li>Refuse service.</li>
+<li>Delay submission.</li>
+<li>Log transaction data.</li>
+<li>Prioritize certain users.</li>
+<li>Censor transactions.</li>
+</ul>
+<p>However, the relayer is intentionally excluded from critical authorization paths.</p>
+<hr />
+<h4 id="fund-safety_2">Fund Safety</h4>
+<p>A relayer cannot:</p>
+<ul>
+<li>Create transfer commands.</li>
+<li>Forge shard signatures.</li>
+<li>Redirect outputs.</li>
+<li>Modify recipients.</li>
+<li>Spend user assets.</li>
+</ul>
+<p>Every transfer remains authorized by shard-owner signatures.</p>
+<p>Even a malicious relayer lacks the credentials required to create valid spending authorizations.</p>
+<hr />
+<h4 id="privacy-limitations">Privacy Limitations</h4>
+<p>Relayers observe the full transaction bundle they broadcast.</p>
+<p>Depending on architecture, they may see:</p>
+<ul>
+<li>Commands.</li>
+<li>Announcements.</li>
+<li>Gas parameters.</li>
+<li>Sponsorship information.</li>
+<li>Submission timing.</li>
+</ul>
+<p>However, relayers do not possess:</p>
+<ul>
+<li>Viewing keys.</li>
+<li>Shard private keys.</li>
+<li>Ownership discovery capabilities.</li>
+</ul>
+<p>Consequently, observing a bundle does not automatically reveal sender-recipient relationships.</p>
+<p>Privacy implications were analyzed separately in Chapter 8.</p>
+<hr />
+<h3 id="1053-authorization-front-running-and-relayer-bleeding">10.5.3 Authorization Front-Running and Relayer Bleeding</h3>
+<p>The primary relayer-specific threat in GhostShard is not unauthorized spending but <strong>authorization griefing</strong>.</p>
+<p>A malicious user may attempt to cause a relayer to pay gas for a transaction that was valid during simulation but becomes invalid before inclusion.</p>
+<p>The attack proceeds as follows:</p>
+<pre class="mermaid"><code>flowchart LR
+
+    U[User]
+
+    U --&gt; B[Valid Bundle]
+
+    B --&gt; S[Relayer Simulation]
+
+    S --&gt; P[Simulation Pass]
+
+    P --&gt; M[Pending Broadcast]
+
+    U --&gt; F[User Front-Runs Bundle]
+
+    F --&gt; C[Shard Consumed]
+
+    M --&gt; X[Relayer Transaction]
+
+    X --&gt; R[Revert]</code></pre>
+<p>The user:</p>
+<ol>
+<li>Constructs a valid transaction bundle.</li>
+<li>Obtains sponsorship approval.</li>
+<li>Submits the bundle to a relayer.</li>
+<li>Allows the relayer to simulate successfully.</li>
+<li>Independently broadcasts the same authorization before the relayer transaction is included.</li>
+</ol>
+<p>Because the shard is consumed by the user's transaction first,</p>
+<div class="arithmatex">\[
+\texttt{isShardSpent[shard]} = \texttt{true}
+\]</div>
+<p>when the relayer transaction executes.</p>
+<p>The relayer transaction therefore reverts despite having passed simulation.</p>
+<p>In this scenario:</p>
+<ul>
+<li>The user does not lose funds.</li>
+<li>No unauthorized spending occurs.</li>
+<li>The protocol remains secure.</li>
+<li>The relayer may incur transaction costs.</li>
+</ul>
+<p>This is a <strong>griefing attack</strong> rather than a theft attack.</p>
+<hr />
+<h4 id="why-the-attack-does-not-compromise-fund-safety">Why the Attack Does Not Compromise Fund Safety</h4>
+<p>The attacker gains no ability to:</p>
+<ul>
+<li>Spend another user's assets.</li>
+<li>Modify transaction contents.</li>
+<li>Forge signatures.</li>
+<li>Bypass authorization checks.</li>
+</ul>
+<p>The only effect is the potential creation of relayer costs.</p>
+<p>Consequently, the attack impacts relayer economics rather than protocol security.</p>
+<hr />
+<h4 id="mitigations">Mitigations</h4>
+<p>GhostShard reduces the practical impact of authorization griefing through several mechanisms.</p>
+<p><strong>Relayer policy controls</strong></p>
+<p>Relayers may:</p>
+<ul>
+<li>Restrict service to known users.</li>
+<li>Require deposits.</li>
+<li>Maintain reputation systems.</li>
+<li>Rate-limit repeated offenders.</li>
+</ul>
+<p><strong>Economic filtering</strong></p>
+<p>Repeated griefing creates a detectable behavioral pattern.</p>
+<p>Relayers can blacklist users that repeatedly submit bundles that become invalid shortly after simulation.</p>
+<p><strong>Private submission paths</strong></p>
+<p>A relayer may submit transactions through private infrastructure rather than the public mempool, reducing the opportunity for the originating user to race the relayer's transaction.</p>
+<p><strong>Future protocol improvements</strong></p>
+<p>Future versions may introduce:</p>
+<ul>
+<li>Relayer deposits.</li>
+<li>Submission commitments.</li>
+<li>Anti-griefing bonds.</li>
+<li>Inclusion commitments.</li>
+<li>Relay reputation networks.</li>
+</ul>
+<p>These mechanisms can further reduce economic exposure without changing authorization security.</p>
+<hr />
+<h3 id="1054-simulation-and-validation">10.5.4 Simulation and Validation</h3>
+<p>Relayers perform local validation before broadcast.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    B[Bundle]
+    --&gt; V[Validation]
+
+    V --&gt; S[Simulation]
+
+    S --&gt;|Pass| T[Broadcast]
+
+    S --&gt;|Fail| R[Reject]</code></pre>
+<p>This protects relayers from:</p>
+<ul>
+<li>Invalid signatures.</li>
+<li>Malformed bundles.</li>
+<li>Invalid sponsorship approvals.</li>
+<li>Predictable execution failures.</li>
+</ul>
+<p>Simulation cannot eliminate authorization-front-running griefing because the bundle is genuinely valid at simulation time.</p>
+<p>However, it prevents relayers from wasting gas on transactions that are already invalid before submission.</p>
+<h3 id="1055-bundle-manipulation-resistance">10.5.5 Bundle Manipulation Resistance</h3>
+<p>A malicious relayer may attempt to alter a transaction before submission.</p>
+<p>Examples include:</p>
+<ul>
+<li>Removing commands.</li>
+<li>Reordering commands.</li>
+<li>Replacing announcements.</li>
+<li>Injecting additional operations.</li>
+</ul>
+<p>These attacks fail because transaction validity depends on cryptographic commitments.</p>
+<p>The bundle is protected by:</p>
+<ul>
+<li>Shard-owner signatures.</li>
+<li>Sponsorship signatures.</li>
+<li>Authorization validation.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+
+    O[Original Bundle]
+    --&gt; H[Signed Hash]
+
+    M[Modified Bundle]
+    --&gt; H2[Different Hash]
+
+    H2 --&gt; X[Verification Failure]</code></pre>
+<p>Any modification changes the committed transaction hash and invalidates the associated approvals.</p>
+<p>Consequently, relayers can choose whether to broadcast a bundle, but cannot safely modify it.</p>
+<hr />
+<h3 id="1056-censorship-risks">10.5.6 Censorship Risks</h3>
+<p>The relayer's most significant power is the ability to refuse service.</p>
+<p>A relayer may:</p>
+<ul>
+<li>Ignore requests.</li>
+<li>Delay broadcasting.</li>
+<li>Prioritize specific users.</li>
+<li>Selectively censor transactions.</li>
+</ul>
+<p>This does not compromise fund safety but may affect transaction availability.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    U[User]
+    --&gt; R1[Relayer A]
+
+    R1 --&gt;|Refuses| X[Censored]
+
+    U --&gt; R2[Relayer B]
+
+    R2 --&gt; N[Network]</code></pre>
+<p>GhostShard mitigates censorship through optionality rather than protocol enforcement.</p>
+<p>Users may:</p>
+<ul>
+<li>Submit through alternative relayers.</li>
+<li>Operate private relayers.</li>
+<li>Broadcast directly.</li>
+<li>Use self-funded execution.</li>
+</ul>
+<p>As long as at least one submission path remains available, censorship by a single relayer cannot permanently block protocol usage.</p>
+<hr />
+<h3 id="1057-relayer-decentralization-assumptions">10.5.7 Relayer Decentralization Assumptions</h3>
+<p>GhostShard v0 does not require a decentralized relayer network.</p>
+<p>Instead, it assumes that users have access to at least one functioning submission path.</p>
+<p>The protocol therefore tolerates:</p>
+<ul>
+<li>Relayer failures.</li>
+<li>Relayer churn.</li>
+<li>Relayer replacement.</li>
+<li>Partial relayer censorship.</li>
+</ul>
+<p>Future versions may explore:</p>
+<ul>
+<li>Decentralized relay networks.</li>
+<li>Shared broadcast infrastructure.</li>
+<li>Reputation systems.</li>
+<li>Relay marketplaces.</li>
+</ul>
+<p>However, these are improvements to availability rather than requirements for security.</p>
+<hr />
+<h3 id="1058-security-conclusion">10.5.8 Security Conclusion</h3>
+<p>Relayers occupy an operational role rather than a custodial one.</p>
+<p>A relayer may:</p>
+<ul>
+<li>Observe bundles.</li>
+<li>Refuse service.</li>
+<li>Delay submission.</li>
+<li>Consume infrastructure resources.</li>
+</ul>
+<p>A relayer cannot:</p>
+<ul>
+<li>Spend assets.</li>
+<li>Forge authorizations.</li>
+<li>Modify valid transactions.</li>
+<li>Redirect transfers.</li>
+</ul>
+<p>The primary risks are therefore economic and availability-related rather than authorization-related.</p>
+<p>Under the GhostShard security model, relayer compromise may affect transaction delivery but does not compromise fund safety or authorization integrity.</p>
+<h2 id="106-shard-abuse-and-spam-resistance">10.6 Shard Abuse and Spam Resistance</h2>
+<blockquote>
+<p><strong>Question:</strong> Can protocol state, wallet state, or discovery infrastructure be polluted or weaponized?</p>
+</blockquote>
+<p>GhostShard introduces new protocol objects, including shards, announcements, and ownership-discovery mechanisms. As with any public system, an adversary may attempt to exploit these structures to increase costs, degrade usability, or create operational burdens for users and infrastructure providers.</p>
+<p>This section analyzes the primary spam and state-growth vectors within the GhostShard architecture.</p>
+<hr />
+<h3 id="1061-dust-shard-attacks">10.6.1 Dust Shard Attacks</h3>
+<p>A dust attack attempts to create large numbers of economically insignificant shards owned by a victim.</p>
+<p>An attacker may repeatedly send very small amounts of ETH or tokens to stealth addresses associated with a target user.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Attacker]
+    --&gt; D1[Dust Shard]
+
+    A --&gt; D2[Dust Shard]
+
+    A --&gt; D3[Dust Shard]
+
+    D1 --&gt; U[Victim Wallet]
+    D2 --&gt; U
+    D3 --&gt; U</code></pre>
+<p>The objective is not theft but state pollution.</p>
+<p>Potential consequences include:</p>
+<ul>
+<li>Increased wallet reconstruction work.</li>
+<li>Larger shard inventories.</li>
+<li>More ownership records to manage.</li>
+<li>Additional scanning and indexing overhead.</li>
+</ul>
+<p>Importantly, dust shards remain owned by the recipient.</p>
+<p>The attacker cannot reclaim or spend them after creation.</p>
+<p>Consequently, dust attacks do not compromise:</p>
+<ul>
+<li>Fund safety.</li>
+<li>Authorization integrity.</li>
+<li>Ownership privacy.</li>
+</ul>
+<p>The primary impact is operational rather than security-related.</p>
+<hr />
+<h4 id="mitigations_1">Mitigations</h4>
+<p>GhostShard naturally limits the effectiveness of dust attacks.</p>
+<p><strong>Wallet policies</strong></p>
+<p>Wallet implementations may:</p>
+<ul>
+<li>Ignore shards below configurable thresholds.</li>
+<li>Hide economically insignificant balances.</li>
+<li>Aggregate low-value shards during spending.</li>
+</ul>
+<hr />
+<h3 id="1062-meta-address-spam">10.6.2 Meta-Address Spam</h3>
+<p>An attacker may target a specific meta-address by generating large numbers of valid ERC-5564 announcements.</p>
+<p>Unlike dust attacks, the attacker is not attempting to transfer value.</p>
+<p>Instead, the goal is to increase ownership-discovery workload.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Attacker]
+    --&gt; N[Large Announcement Set]
+
+    N --&gt; M[Victim Meta-Address]
+
+    M --&gt; W[Wallet Discovery Process]</code></pre>
+<p>Potential consequences include:</p>
+<ul>
+<li>Increased announcement scanning.</li>
+<li>Larger discovery indexes.</li>
+<li>Increased synchronization costs.</li>
+</ul>
+<p>However, the attacker gains no ownership visibility and cannot force decryption of unrelated announcements.</p>
+<hr />
+<h4 id="mitigations_2">Mitigations</h4>
+<p>GhostShard's discovery architecture is specifically designed to reduce announcement-processing costs.</p>
+<p><strong>Batch processing</strong></p>
+<p>SDk may:</p>
+<ul>
+<li>Process announcements incrementally.</li>
+<li>Cache discovery results.</li>
+<li>Parallelize verification.</li>
+</ul>
+<hr />
+<h3 id="1063-announcement-flooding">10.6.3 Announcement Flooding</h3>
+<p>Announcement flooding targets the broader network rather than a specific recipient.</p>
+<p>An attacker may generate large numbers of transactions containing announcements in an attempt to increase:</p>
+<ul>
+<li>Event volume.</li>
+<li>Indexing costs.</li>
+<li>Blockchain log growth.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Attacker]
+    --&gt; T[Transactions]
+
+    T --&gt; E[Announcement Events]
+
+    E --&gt; N[Network Indexers]</code></pre>
+<p>Unlike meta-address spam, announcement flooding affects ecosystem infrastructure rather than individual users.</p>
+<hr />
+<h4 id="security-impact">Security Impact</h4>
+<p>Announcement flooding does not compromise:</p>
+<ul>
+<li>Fund safety.</li>
+<li>Authorization integrity.</li>
+<li>Recipient privacy.</li>
+<li>Sender privacy.</li>
+</ul>
+<p>Announcements are emitted only as part of valid protocol execution.</p>
+<p>An attacker must therefore pay the normal economic costs associated with transaction creation.</p>
+<p>The attack increases operational load but does not create a protocol-level security failure.</p>
+<hr />
+<h3 id="1064-state-growth">10.6.4 State Growth</h3>
+<p>GhostShard maintains a small amount of permanent protocol state.</p>
+<p>The most significant source of long-term growth is spent-shard tracking.</p>
+<hr />
+<h4 id="spent-shard-tracking">Spent-Shard Tracking</h4>
+<p>Each consumed shard creates a permanent entry:</p>
+<div class="arithmatex">\[
+\texttt{isShardSpent[shard]}=\texttt{true}
+\]</div>
+<p>This mapping grows monotonically over time.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    S1[Spent Shard]
+    --&gt; M[isShardSpent]
+
+    S2[Spent Shard]
+    --&gt; M
+
+    S3[Spent Shard]
+    --&gt; M
+
+    M --&gt; G[Growing State]</code></pre>
+<p>Growth characteristics:</p>
+<ul>
+<li>One entry per spent shard.</li>
+<li>Written only during spending.</li>
+<li>Never written during shard creation.</li>
+<li>Constant-time lookup.</li>
+</ul>
+<p>Because shard creation occurs off-chain through stealth-address derivation, state growth scales with spending activity rather than ownership creation.</p>
+<hr />
+<h4 id="paymaster-state">Paymaster State</h4>
+<p>Paymaster storage grows with the number of participating paymasters.</p>
+<p>This includes:</p>
+<div class="arithmatex">\[
+\texttt{paymasterDeposits}
+\]</div>
+<p>and related accounting structures.</p>
+<p>Growth is expected to remain relatively small because the number of paymasters is substantially smaller than the number of users.</p>
+<hr />
+<h3 id="1065-state-growth-limitations">10.6.5 State Growth Limitations</h3>
+<p>GhostShard v0 does not implement spent-shard pruning.</p>
+<p>Consequently:</p>
+<ul>
+<li>State growth is permanent.</li>
+<li>Historical spent-shard records remain accessible.</li>
+<li>Storage requirements increase over time.</li>
+</ul>
+<p>This is a deliberate design choice that prioritizes simplicity and replay resistance.</p>
+<p>Future versions may explore:</p>
+<ul>
+<li>State-pruning mechanisms.</li>
+<li>UTXO commitment schemes.</li>
+<li>Accumulator-based spent-shard proofs.</li>
+<li>Alternative replay-protection constructions.</li>
+</ul>
+<p>Such mechanisms could reduce long-term storage requirements without changing the ownership model.</p>
+<h3 id="1065-economic-cost-as-a-spam-deterrent">10.6.5 Economic Cost as a Spam Deterrent</h3>
+<p>A common property of the abuse vectors described above is that they impose direct and unavoidable costs on the attacker.</p>
+<p>Unlike many traditional denial-of-service attacks, GhostShard spam attacks cannot be performed for free.</p>
+<p>Creating dust shards, generating announcements, or flooding discovery infrastructure requires the attacker to execute valid protocol transactions and pay the associated network fees.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Attacker]
+    --&gt; T[Spam Transaction]
+
+    T --&gt; G[Gas Cost]
+
+    T --&gt; N[Network Fees]
+
+    G --&gt; C[Direct Economic Cost]
+    N --&gt; C</code></pre>
+<p>Consequently, attack cost scales approximately linearly with attack volume:</p>
+<div class="arithmatex">\[
+\text{Attack Cost}
+\propto
+\text{Number of Spam Operations}
+\]</div>
+<p>An attacker attempting to create:</p>
+<ul>
+<li>More dust shards,</li>
+<li>More announcements,</li>
+<li>More discovery workload,</li>
+<li>More network events,</li>
+</ul>
+<p>must continuously spend additional capital to do so.</p>
+<p>Importantly, these expenditures do not provide the attacker with:</p>
+<ul>
+<li>Asset access,</li>
+<li>Ownership visibility,</li>
+<li>Authorization capabilities,</li>
+<li>Viewing-key access,</li>
+<li>Wallet reconstruction capabilities.</li>
+</ul>
+<p>The attacker therefore incurs real economic costs while obtaining little or no corresponding security advantage.</p>
+<p>This cost asymmetry acts as a natural deterrent against large-scale abuse and helps ensure that spam attacks remain economically expensive relative to their practical impact.</p>
+<h2 id="107-key-management-security">10.7 Key Management Security</h2>
+<blockquote>
+<p><strong>Question:</strong> What happens if secret material is compromised?</p>
+</blockquote>
+<p>The security of GhostShard ultimately depends on the confidentiality of the cryptographic secrets used to derive ownership, discover incoming transfers, and authorize spending.</p>
+<p>Unlike traditional account-based wallets, GhostShard separates responsibilities across multiple classes of keys. As a result, compromise of one key does not necessarily imply compromise of all protocol security properties.</p>
+<p>This section analyzes the consequences of compromise for each key class and identifies the resulting security boundaries.</p>
+<hr />
+<h3 id="1071-root-seed-security">10.7.1 Root Seed Security</h3>
+<p>The root seed is the master secret from which all protocol keys are deterministically derived.</p>
+<p>Conceptually:</p>
+<div class="arithmatex">\[
+\text{Root Seed}
+\rightarrow
+{\text{Shard Keys},\ \text{Viewing Keys},\ \text{Future Derived Keys}}
+\]</div>
+<p>The root seed is generated from a domain-separated EIP-712 signature during wallet initialization.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    U[User EOA]
+    --&gt; S[EIP-712 Signature]
+
+    S --&gt; R[Root Seed]
+
+    R --&gt; VK[Viewing Keys]
+    R --&gt; SK[Shard Keys]</code></pre>
+<p>The root seed represents the highest-value secret within the GhostShard architecture.</p>
+<h4 id="compromise-impact">Compromise Impact</h4>
+<p>Compromise of the root seed results in complete loss of security.</p>
+<p>An attacker obtaining the root seed can:</p>
+<ul>
+<li>Derive all shard private keys.</li>
+<li>Derive all viewing keys.</li>
+<li>Discover historical transfers.</li>
+<li>Discover future transfers.</li>
+<li>Spend all currently controlled shards.</li>
+<li>Reconstruct the user's entire wallet state.</li>
+</ul>
+<p>In practical terms, root-seed compromise is equivalent to full wallet compromise.</p>
+<h4 id="security-boundary">Security Boundary</h4>
+<p>GhostShard v0 does not implement:</p>
+<ul>
+<li>Root-seed rotation.</li>
+<li>Root-seed revocation.</li>
+<li>Key migration.</li>
+<li>Protocol-level recovery.</li>
+</ul>
+<p>Consequently, protection of the root seed remains the user's primary security responsibility.</p>
+<hr />
+<h3 id="1072-viewing-key-compromise">10.7.2 Viewing Key Compromise</h3>
+<p>Viewing keys provide ownership-discovery capabilities without granting spending authority.</p>
+<p>A viewing key holder can:</p>
+<ul>
+<li>Discover incoming transfers.</li>
+<li>Recover stealth-address ownership.</li>
+<li>Decrypt associated metadata.</li>
+<li>Reconstruct wallet balances.</li>
+</ul>
+<p>However, viewing keys do not authorize spending.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    VK[Viewing Key]
+
+    VK --&gt; D[Transfer Discovery]
+    VK --&gt; M[Metadata Recovery]
+
+    VK -. No Access .-&gt; S[Spending Authority]</code></pre>
+<h4 id="compromise-impact_1">Compromise Impact</h4>
+<p>Viewing-key compromise results primarily in privacy loss.</p>
+<p>An attacker may obtain visibility into:</p>
+<ul>
+<li>Incoming transfers.</li>
+<li>Transfer timing.</li>
+<li>Transfer values.</li>
+<li>Sender metadata.</li>
+</ul>
+<p>However, the attacker cannot:</p>
+<ul>
+<li>Spend assets.</li>
+<li>Produce transfer authorizations.</li>
+<li>Modify ownership records.</li>
+<li>Create valid shard signatures.</li>
+</ul>
+<h4 id="security-boundary_1">Security Boundary</h4>
+<p>Viewing-key compromise affects privacy but not fund safety.</p>
+<p>This separation is an intentional design goal of the GhostShard architecture.</p>
+<h4 id="operational-considerations">Operational Considerations</h4>
+<p>Viewing keys may be shared with auditors, accountants, compliance providers, or monitoring systems.</p>
+<p>Such sharing should be treated as a deliberate privacy decision because it grants long-term visibility into wallet activity.</p>
+<hr />
+<h3 id="1073-shard-key-compromise">10.7.3 Shard-Key Compromise</h3>
+<p>Each shard possesses an independent spending key.</p>
+<p>Ownership authorization occurs at the shard level rather than at the wallet level.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    Root[Root Seed]
+
+    Root --&gt; S1[Shard Key A]
+    Root --&gt; S2[Shard Key B]
+    Root --&gt; S3[Shard Key C]</code></pre>
+<h4 id="compromise-impact_2">Compromise Impact</h4>
+<p>Compromise of a shard key affects only the corresponding shard.</p>
+<p>The attacker may:</p>
+<ul>
+<li>Spend that shard.</li>
+<li>Authorize transfers using that shard.</li>
+</ul>
+<p>The attacker cannot automatically:</p>
+<ul>
+<li>Spend unrelated shards.</li>
+<li>Recover the root seed.</li>
+<li>Derive viewing keys.</li>
+<li>Control the remainder of the wallet.</li>
+</ul>
+<h4 id="security-boundary_2">Security Boundary</h4>
+<p>This compartmentalization significantly limits blast radius.</p>
+<p>Unlike conventional account-based wallets where a single key controls all assets, GhostShard distributes authorization authority across independent shard keys.</p>
+<h4 id="exposure-window">Exposure Window</h4>
+<p>Because shards are one-time-use objects, the usefulness of a compromised shard key ends once the shard has been consumed.</p>
+<p>Consequently, shard-key compromise produces a naturally bounded exposure period.</p>
+<hr />
+<h3 id="1074-device-compromise">10.7.4 Device Compromise</h3>
+<p>GhostShard cannot protect users against compromise of the device responsible for key management.</p>
+<p>Examples include:</p>
+<ul>
+<li>Malware.</li>
+<li>Keyloggers.</li>
+<li>Remote-access trojans.</li>
+<li>Memory scraping attacks.</li>
+<li>Browser compromise.</li>
+</ul>
+<p>The consequences depend on which secrets become accessible.</p>
+<table>
+<thead>
+<tr>
+<th>Captured Secret</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Viewing Key</td>
+<td>Privacy compromise</td>
+</tr>
+<tr>
+<td>Single Shard Key</td>
+<td>Localized fund compromise</td>
+</tr>
+<tr>
+<td>Root Seed</td>
+<td>Full wallet compromise</td>
+</tr>
+</tbody>
+</table>
+<h4 id="security-boundary_3">Security Boundary</h4>
+<p>Device security lies outside the protocol security model.</p>
+<p>GhostShard assumes that cryptographic secrets remain confidential on the user's device.</p>
+<p>Once a device becomes hostile, protocol-level protections become substantially weaker.</p>
+<h4 id="mitigations_3">Mitigations</h4>
+<p>Operational protections include:</p>
+<ul>
+<li>Hardware wallets.</li>
+<li>Secure enclaves.</li>
+<li>Isolated signing environments.</li>
+<li>Memory-hard storage protections.</li>
+<li>Dedicated wallet devices.</li>
+</ul>
+<hr />
+<h3 id="1075-recovery-and-rotation-limitations">10.7.5 Recovery and Rotation Limitations</h3>
+<p>GhostShard v0 intentionally prioritizes deterministic key derivation and simplicity over complex recovery mechanisms.</p>
+<p>Unlike conventional wallet architectures, the root seed is not a randomly generated secret that exists independently of the user's wallet.</p>
+<p>Instead, it is deterministically derived from an EIP-712 signature produced by the user's root wallet during initialization.</p>
+<p>As a result, loss of a locally stored root seed does not necessarily result in permanent loss of access.</p>
+<p>Provided the user still controls the original root wallet, the root seed can be deterministically regenerated and the entire GhostShard key hierarchy reconstructed.</p>
+<p>However, GhostShard v0 does not currently support:</p>
+<ul>
+<li>Viewing-key revocation.</li>
+<li>Viewing-key rotation.</li>
+<li>Shard-key rotation.</li>
+<li>Automatic ownership migration.</li>
+<li>Recovery from loss of the root wallet itself.</li>
+</ul>
+<p>If the root wallet is permanently lost, access to the corresponding GhostShard key hierarchy is also permanently lost.</p>
+<p>Similarly, if a viewing key is disclosed, there is no mechanism to revoke or invalidate that disclosure. The compromised party retains visibility into both historical and future transfers associated with that viewing key.</p>
+<p>These limitations arise from the deterministic key architecture adopted by GhostShard v0.</p>
+<p>Future versions may explore:</p>
+<ul>
+<li>Hierarchical key rotation.</li>
+<li>Time-bounded viewing keys.</li>
+<li>Social recovery systems.</li>
+<li>Multi-signature shard authorization.</li>
+<li>Recovery-oriented ownership migration.</li>
+<li>Wallet-migration procedures for deterministic key hierarchies.</li>
+</ul>
+<h2 id="108-smart-contract-security">10.8 Smart Contract Security</h2>
+<blockquote>
+<p><strong>Question:</strong> What prevents contract-level exploits?</p>
+</blockquote>
+<p>This section analyzes the security properties of the GhostRouter and GhostShard contracts, focusing on reentrancy resistance, authorization validation, state consistency, execution atomicity, and protocol immutability.</p>
+<hr />
+<h3 id="1081-reentrancy-analysis">10.8.1 Reentrancy Analysis</h3>
+<p>GhostRouter follows a strict checks-effects-interactions execution model and employs OpenZeppelin's ReentrancyGuard on all externally callable state-mutating entry points.</p>
+<p>The router performs critical state updates before any asset-transfer operations occur.</p>
+<p>Conceptually:</p>
+<div class="arithmatex">\[
+\texttt{isShardSpent}(\texttt{shard})
+\leftarrow
+\texttt{true}
+\]</div>
+<p>occurs before transfer execution begins.</p>
+<p>Similarly:</p>
+<ul>
+<li>Paymaster deposits are debited before user execution.</li>
+<li>Withdrawal balances are reduced before ETH transfers.</li>
+<li>Accounting state is updated before external interactions.</li>
+</ul>
+<p>Additionally, OpenZeppelin's <code>nonReentrant</code> protection is applied to externally callable entry points, including:</p>
+<ul>
+<li><code>executeMesh()</code></li>
+<li><code>withdrawGas()</code></li>
+</ul>
+<p>This prevents malicious contracts from recursively invoking router functions during execution.</p>
+<p>Asset transfers are executed through the isolated execution sandbox.</p>
+<p>Execution is permitted only when:</p>
+<div class="arithmatex">\[
+\texttt{caller}=\texttt{Router}
+\]</div>
+<p>and rejected otherwise:</p>
+<div class="arithmatex">\[
+\texttt{caller}
+\neq
+\texttt{Router}
+;\Longrightarrow;
+\texttt{ExecutionRejected}
+\]</div>
+<pre class="mermaid"><code>flowchart LR
+
+    U[External Caller]
+    --&gt; V{Caller = Router?}
+
+    V --&gt;|No| R[Reject]
+
+    V --&gt;|Yes| E[Execute Sandbox]</code></pre>
+<p>As a result, even if a GhostShard implementation or token contract attempted to reenter the router during execution, nested mesh execution would be blocked by the reentrancy guard.</p>
+<p>The <code>onlyRouter</code> restriction on GhostShard further ensures that transfer functions cannot be invoked directly by arbitrary external actors.</p>
+<p>Finally, execution occurs within explicitly bounded gas limits supplied by the bundler and paymaster authorization. These limits constrain resource consumption and reduce the impact of malicious implementations attempting to consume excessive gas.</p>
+<hr />
+<h3 id="1082-authorization-validation">10.8.2 Authorization Validation</h3>
+<p>Before execution begins, GhostRouter validates the active EIP-7702 delegation target associated with every participating shard.</p>
+<p>Conceptually, the following invariant must hold:</p>
+<div class="arithmatex">\[
+\texttt{ActiveImplementation}=\texttt{AuthorizedImplementation}
+\]</div>
+<p>If:</p>
+<div class="arithmatex">\[
+\texttt{ActiveImplementation}
+\neq
+\texttt{AuthorizedImplementation}
+\]</div>
+<p>execution immediately reverts with:</p>
+<div class="arithmatex">\[
+\texttt{TargetCodeMismatch}
+\]</div>
+<pre class="mermaid"><code>flowchart LR
+
+    S[Shard]
+
+    --&gt; A[Active Implementation]
+
+    A --&gt; C{Matches Authorized Target?}
+
+    C --&gt;|Yes| E[Continue]
+
+    C --&gt;|No| R[TargetCodeMismatch]</code></pre>
+<p>This validation ensures that each shard's runtime code points to the expected GhostShard implementation.</p>
+<p>A malicious relayer cannot:</p>
+<ul>
+<li>Substitute implementations.</li>
+<li>Redirect delegation targets.</li>
+<li>Submit unauthorized shard executions.</li>
+<li>Manipulate delegation state to extract gas refunds.</li>
+</ul>
+<p>Validation occurs before any state mutation or asset transfer.</p>
+<p>Transient storage is used to track shard participation within a single batch execution. This allows multiple operations involving the same shard during execution while ensuring that the shard is permanently retired once the transaction completes.</p>
+<hr />
+<h3 id="1083-state-consistency">10.8.3 State Consistency</h3>
+<p>GhostShard enforces a collection of protocol invariants designed to maintain execution correctness and prevent unauthorized state transitions.</p>
+<p>The following conditions are explicitly verified:</p>
+<ul>
+<li><code>ShardAlreadySpent</code> — prevents reuse of retired shards.</li>
+<li><code>InvalidSignature</code> — ensures transfer authorization originates from the shard owner.</li>
+<li><code>InvalidPaymasterSignature</code> — ensures sponsorship approval matches the executed bundle.</li>
+<li><code>PaymasterExpired</code> — ensures sponsorship remains within its validity period.</li>
+<li><code>InsufficientPaymasterDeposit</code> — ensures sufficient prefunding exists.</li>
+<li><code>GasPriceTooHigh</code> — ensures execution remains within approved gas limits.</li>
+<li><code>CannotAnnounceSpentShard</code> — prevents retired shards from appearing as new outputs.</li>
+<li><code>TargetCodeMismatch</code> — prevents execution under an unexpected delegation target.</li>
+</ul>
+<p>Collectively these invariants enforce:</p>
+<div class="arithmatex">\[
+\texttt{Execution}
+\Rightarrow
+\texttt{ValidAuthorization}
+\land
+\texttt{ValidSponsorship}
+\land
+\texttt{ValidDelegation}
+\land
+\texttt{ConsistentState}
+\]</div>
+<p>Execution therefore proceeds only under a fully validated authorization and accounting state.</p>
+<hr />
+<h3 id="1084-failure-atomicity">10.8.4 Failure Atomicity</h3>
+<p>Mesh execution is designed to be atomic.</p>
+<p>All user operations execute within the isolated execution sandbox.</p>
+<p>If any command fails due to:</p>
+<ul>
+<li>Invalid signatures.</li>
+<li>Authorization mismatches.</li>
+<li>Failed transfers.</li>
+<li>Invariant violations.</li>
+<li>Sponsorship failures.</li>
+</ul>
+<p>the entire execution reverts.</p>
+<p>Conceptually:</p>
+<div class="arithmatex">\[
+\exists i \in \texttt{Commands}
+:
+\texttt{Failure}(i)
+\Longrightarrow
+\texttt{Revert(All)}
+\]</div>
+<pre class="mermaid"><code>flowchart LR
+
+    B[Mesh Bundle]
+
+    --&gt; C1[Command 1]
+    --&gt; C2[Command 2]
+    --&gt; C3[Command 3]
+
+    C3 --&gt; F[Failure]
+
+    F --&gt; R[Revert Entire Bundle]</code></pre>
+<p>Consequently:</p>
+<ul>
+<li>No partial asset transfers occur.</li>
+<li>No partially processed shard states persist.</li>
+<li>No inconsistent ownership state can be created.</li>
+</ul>
+<p>Execution outcomes are recorded through the <code>MeshExecuted</code> event, which captures both successful and failed execution paths.</p>
+<p>Gas accounting remains deterministic even during failure scenarios.</p>
+<p>Relayers are compensated only for actual gas consumed up to the prefunded limit, while unused prefund is automatically returned to the paymaster deposit balance.</p>
+<hr />
+<h3 id="1085-upgrade-and-governance-assumptions">10.8.5 Upgrade and Governance Assumptions</h3>
+<p>GhostRouter and GhostShard are intentionally designed as immutable protocol components.</p>
+<p>There is no:</p>
+<ul>
+<li>Owner account.</li>
+<li>Admin key.</li>
+<li>Upgrade proxy.</li>
+<li>Governance-controlled parameter set.</li>
+<li>Self-destruct functionality.</li>
+<li>Arbitrary delegatecall execution path.</li>
+</ul>
+<p>Once deployed, protocol behavior cannot be modified.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    D[Deployment]
+
+    --&gt; I[Immutable Protocol]
+
+    I --&gt; N1[No Admin Keys]
+    I --&gt; N2[No Upgrades]
+    I --&gt; N3[No Governance Control]</code></pre>
+<p>This design eliminates several common attack surfaces:</p>
+<ul>
+<li>Governance capture.</li>
+<li>Upgrade vulnerabilities.</li>
+<li>Admin-key compromise.</li>
+<li>Privileged execution abuse.</li>
+</ul>
+<p>The tradeoff is that discovered bugs cannot be patched in place.</p>
+<p>Security therefore depends on:</p>
+<ul>
+<li>Rigorous design review.</li>
+<li>Comprehensive testing.</li>
+<li>Public scrutiny.</li>
+<li>Independent security audits.</li>
+</ul>
+<p>The contracts remain intentionally compact (approximately 378 lines for GhostRouter and 120 lines for GhostShard), making complete audit review and on-chain verification practical.</p>
+<p>GhostShard v0 assumes the correctness of:</p>
+<ul>
+<li>The Ethereum Virtual Machine.</li>
+<li>EIP-7702 delegation semantics.</li>
+<li>The ERC-5564 announcement registry.</li>
+<li>OpenZeppelin security primitives used throughout the implementation.</li>
+</ul>
+<p>Under these assumptions, the contract architecture provides strong resistance against common smart-contract attack classes while maintaining deterministic and auditable execution behavior.</p>
+<h2 id="109-cryptographic-assumptions">10.9 Cryptographic Assumptions</h2>
+<p>GhostShard v0 derives its security from established cryptographic primitives that are already relied upon by Ethereum and extensively studied within the cryptographic literature.</p>
+<p>The protocol introduces no novel cryptographic assumptions. Instead, its security reduces to the security of the underlying primitives used for key exchange, digital signatures, hashing, authenticated encryption, and key derivation.</p>
+<pre class="mermaid"><code>flowchart LR
+
+A[secp256k1 ECDH] --&gt; B[Shared Secret]
+B --&gt; C[HKDF-SHA256]
+C --&gt; D[AES-256-GCM Keys]
+B --&gt; E[Stealth Address Derivation]
+
+F[Keccak-256] --&gt; E
+G[ECDSA secp256k1] --&gt; H[Ownership Authorization]
+</code></pre>
+<p>A successful attack against GhostShard's privacy or ownership model would therefore require breaking one or more of these underlying cryptographic assumptions.</p>
+<hr />
+<h3 id="1091-ecdh-security">10.9.1 ECDH Security</h3>
+<p>Stealth address derivation and metadata key generation rely on Elliptic Curve Diffie-Hellman (ECDH) over secp256k1.</p>
+<p>Given:</p>
+<ul>
+<li>(E = eG) (ephemeral public key)</li>
+<li>(V = vG) (recipient viewing public key)</li>
+</ul>
+<p>the protocol derives the shared secret:</p>
+<p>[
+S = evG
+]</p>
+<p>Security relies on the Computational Diffie-Hellman (CDH) assumption: given only (E) and (V), it is computationally infeasible to compute (S) without knowledge of either private scalar (e) or (v).</p>
+<p>The resulting shared secret is subsequently processed through cryptographic hash functions and HKDF before being used by higher-level protocol components.</p>
+<p>A successful break of secp256k1 ECDH would allow an attacker to:</p>
+<ul>
+<li>Recover shared secrets,</li>
+<li>Link stealth addresses to recipients,</li>
+<li>Decrypt announcement metadata,</li>
+<li>Defeat recipient privacy.</li>
+</ul>
+<p>This is the same discrete-logarithm assumption that underlies Ethereum account security and ECDSA signatures.</p>
+<hr />
+<h3 id="1092-stealth-address-security">10.9.2 Stealth Address Security</h3>
+<p>GhostShard uses ERC-5564-style stealth addressing to decouple public recipient identities from on-chain receiving addresses.</p>
+<p>Each stealth shard is deterministically derived from:</p>
+<ul>
+<li>The recipient's spending public key,</li>
+<li>The ECDH-derived shared secret.</li>
+</ul>
+<p>Without access to the shared secret, an observer cannot:</p>
+<ul>
+<li>Determine whether a stealth shard belongs to a particular meta-address,</li>
+<li>Link multiple stealth shards to the same recipient,</li>
+<li>Recover the shard's private key,</li>
+<li>Predict future shard addresses.</li>
+</ul>
+<p>Stealth address privacy therefore reduces to the security of:</p>
+<ul>
+<li>secp256k1 ECDH,</li>
+<li>Keccak-256,</li>
+<li>Secure key derivation.</li>
+</ul>
+<p>Knowledge of a shard address alone provides no practical method for deriving the corresponding private key.</p>
+<hr />
+<h3 id="1093-aes-gcm-security">10.9.3 AES-GCM Security</h3>
+<p>GhostShard encrypts announcement metadata using AES-256-GCM.</p>
+<p>AES-GCM provides both confidentiality and integrity guarantees and is widely deployed across modern cryptographic protocols.</p>
+<h4 id="confidentiality">Confidentiality</h4>
+<p>AES-GCM satisfies indistinguishability under chosen-plaintext attack (IND-CPA), meaning ciphertexts are computationally indistinguishable from random data without knowledge of the encryption key.</p>
+<p>An observer who does not possess the correct encryption key cannot feasibly recover the plaintext metadata or distinguish encrypted metadata from random data.</p>
+<h4 id="integrity">Integrity</h4>
+<p>AES-GCM additionally provides ciphertext authenticity (INT-CTXT).</p>
+<p>Any modification to:</p>
+<ul>
+<li>Ciphertext contents,</li>
+<li>Initialization vectors (IVs),</li>
+<li>Authentication tags,</li>
+</ul>
+<p>will be detected during decryption with overwhelming probability.</p>
+<p>For a 128-bit authentication tag, the probability of successfully forging a valid ciphertext is approximately:</p>
+<div class="arithmatex">\[
+2^{-128}
+\]</div>
+<p>which is negligible for all practical attack scenarios.</p>
+<p>Consequently, an attacker cannot modify encrypted metadata without detection.</p>
+<h4 id="iv-collision-analysis">IV Collision Analysis</h4>
+<p>A fresh uniformly random 96-bit initialization vector (IV) is generated for every announcement encryption.</p>
+<p>Assuming secure random IV generation, the probability of at least one IV collision after (N) encryptions is approximately:</p>
+<div class="arithmatex">\[
+P_{\text{collision}}
+\approx
+\frac{N(N-1)}{2^{97}}
+\]</div>
+<p>by the birthday bound.</p>
+<p>For large values of (N), this is often approximated as:</p>
+<div class="arithmatex">\[
+P_{\text{collision}}
+\approx
+\frac{N^2}{2^{97}}
+\]</div>
+<p>Even for extremely large announcement volumes, the probability of an IV collision remains negligible.</p>
+<p>For example, after:</p>
+<div class="arithmatex">\[
+N = 10^9
+\]</div>
+<p>encrypted announcements,</p>
+<div class="arithmatex">\[
+P_{\text{collision}}
+\approx
+6.3 \times 10^{-12}
+\]</div>
+<p>which is effectively zero for practical deployment scenarios.</p>
+<p>The security analysis assumes IVs are generated using a cryptographically secure random number generator. Under this assumption, accidental IV reuse is not expected to occur during the operational lifetime of the protocol.</p>
+<hr />
+<h3 id="1094-hkdf-security">10.9.4 HKDF Security</h3>
+<p>GhostShard uses HKDF-SHA256 to derive cryptographic subkeys from ECDH-generated shared secrets.</p>
+<p>Domain-separated context strings are used to prevent key reuse across protocol functions:</p>
+<ul>
+<li><code>"ghost-shard-metadata"</code></li>
+<li><code>"ghost-shard-ephemeral"</code></li>
+</ul>
+<p>HKDF security reduces to the security of:</p>
+<ul>
+<li>HMAC-SHA256,</li>
+<li>SHA-256 preimage resistance,</li>
+<li>SHA-256 collision resistance.</li>
+</ul>
+<p>Compromise of one derived key does not reveal sibling keys generated under different HKDF contexts.</p>
+<p>This property provides cryptographic isolation between metadata encryption, ephemeral derivation, and future protocol extensions.</p>
+<hr />
+<h3 id="1095-signature-security">10.9.5 Signature Security</h3>
+<p>Ownership authorization relies on secp256k1 ECDSA signatures.</p>
+<p>Every transfer command must be signed by the corresponding shard owner.</p>
+<p>Security depends on the infeasibility of:</p>
+<ul>
+<li>Recovering private keys from public keys,</li>
+<li>Forging valid ECDSA signatures,</li>
+<li>Producing signature collisions.</li>
+</ul>
+<p>An attacker capable of forging valid secp256k1 signatures could authorize arbitrary asset transfers and defeat ownership controls.</p>
+<p>This is the same assumption relied upon by Ethereum accounts, transactions, and smart-contract wallets.</p>
+<hr />
+<h3 id="1096-security-reduction-summary">10.9.6 Security Reduction Summary</h3>
+<p>GhostShard introduces no trusted setup and no novel cryptographic primitives.</p>
+<p>The protocol's security reduces to the following established assumptions:</p>
+<table>
+<thead>
+<tr>
+<th>Primitive</th>
+<th>Security Assumption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>secp256k1 ECDH</td>
+<td>Computational Diffie-Hellman</td>
+</tr>
+<tr>
+<td>secp256k1 ECDSA</td>
+<td>Discrete Logarithm Problem</td>
+</tr>
+<tr>
+<td>Keccak-256</td>
+<td>Preimage Resistance</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td>Preimage &amp; Collision Resistance</td>
+</tr>
+<tr>
+<td>HKDF-SHA256</td>
+<td>HMAC Security</td>
+</tr>
+<tr>
+<td>AES-256-GCM</td>
+<td>IND-CPA + INT-CTXT</td>
+</tr>
+</tbody>
+</table>
+<p>Consequently, breaking GhostShard's privacy or ownership guarantees requires breaking cryptographic assumptions already relied upon by Ethereum itself.</p>
+<hr />
+<h3 id="1097-post-quantum-considerations">10.9.7 Post-Quantum Considerations</h3>
+<p>Like Ethereum, GhostShard v0 is not post-quantum secure.</p>
+<p>Large-scale quantum computers capable of executing Shor's algorithm would compromise:</p>
+<ul>
+<li>secp256k1 ECDH,</li>
+<li>secp256k1 ECDSA,</li>
+<li>Stealth address derivation,</li>
+<li>Shared-secret generation.</li>
+</ul>
+<p>Grover's algorithm reduces the effective security level of symmetric primitives:</p>
+<ul>
+<li>AES-256 provides approximately 128 bits of post-quantum security.</li>
+<li>SHA-256 and Keccak-256 retain reduced but still substantial preimage resistance.</li>
+</ul>
+<p>Although GhostShard v0 is not quantum resistant, the architecture was intentionally designed to support future migration paths.</p>
+<p>Potential upgrade paths include:</p>
+<ul>
+<li>Post-quantum key exchange schemes,</li>
+<li>Post-quantum signature algorithms,</li>
+<li>Alternative stealth address derivation mechanisms.</li>
+</ul>
+<p>The ERC-5564 <code>schemeId</code> field provides a protocol-level mechanism for introducing alternative cryptographic schemes without requiring changes to the surrounding transaction architecture.</p>
+<hr />
+<h3 id="1098-trusted-setup-assumptions">10.9.8 Trusted Setup Assumptions</h3>
+<p>GhostShard requires:</p>
+<ul>
+<li>No trusted setup,</li>
+<li>No ceremony,</li>
+<li>No structured reference string,</li>
+<li>No multi-party parameter generation process.</li>
+</ul>
+<p>All cryptographic operations rely exclusively on deterministic derivation or publicly generated randomness such as:</p>
+<ul>
+<li>Ephemeral key pairs,</li>
+<li>AES-GCM initialization vectors.</li>
+</ul>
+<p>As a result, GhostShard avoids the operational and trust assumptions commonly associated with zk-SNARK-based privacy systems.</p>
+<h2 id="1010-security-boundary-summary">10.10 Security Boundary Summary</h2>
+<p>GhostShard v0 employs a defense-in-depth security architecture in which fund safety, authorization integrity, privacy, and infrastructure resilience are protected by multiple independent security mechanisms.</p>
+<p>The protocol is intentionally designed so that no single participant—including users, relayers, paymasters, builders, or infrastructure providers—can unilaterally compromise all security properties simultaneously.</p>
+<p>Instead, successful compromise generally requires violating multiple independent assumptions across cryptographic, protocol, and operational layers.</p>
+<p>The following tables summarize the primary security boundaries established throughout this chapter.</p>
+<hr />
+<h3 id="10101-fund-safety">10.10.1 Fund Safety</h3>
+<p>Fund safety is enforced through ownership-bound authorization, one-time-use shard semantics, replay protection, and immutable execution rules.</p>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Primary Protection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unauthorized spending</td>
+<td>Shard-private-key ownership enforced through ECDSA signature verification</td>
+</tr>
+<tr>
+<td>Signature forgery</td>
+<td>Security of secp256k1 and ECDSA</td>
+</tr>
+<tr>
+<td>Replay attacks</td>
+<td>One-time-use shard model, permanent spent-shard tracking, transient-storage deduplication</td>
+</tr>
+<tr>
+<td>Cross-transaction reuse</td>
+<td>Authorization binding to chain identifier, router address, and transfer parameters</td>
+</tr>
+<tr>
+<td>Authorization theft</td>
+<td>EIP-7702 delegation separated from transfer authorization</td>
+</tr>
+<tr>
+<td>Front-running attempts</td>
+<td>Atomic bundle execution and bundle-bound sponsorship</td>
+</tr>
+<tr>
+<td>Relayer manipulation</td>
+<td>Signed commands and authorization validation prevent transaction modification</td>
+</tr>
+<tr>
+<td>Paymaster abuse</td>
+<td>Bounded gas sponsorship and deterministic settlement accounting</td>
+</tr>
+<tr>
+<td>Contract-level exploits</td>
+<td>Immutable contracts, authorization validation, replay protection, and atomic execution</td>
+</tr>
+</tbody>
+</table>
+<p>Under the assumptions defined in the threat model, asset theft requires compromise of the shard owner's private key or a failure of the underlying cryptographic assumptions.</p>
+<hr />
+<h3 id="10102-authorization-integrity">10.10.2 Authorization Integrity</h3>
+<p>Authorization integrity ensures that valid permissions cannot be forged, reused, broadened, or repurposed beyond the intent of the signer.</p>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Primary Protection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cross-contract replay</td>
+<td>Router-address binding</td>
+</tr>
+<tr>
+<td>Cross-chain replay</td>
+<td>Chain-identifier binding</td>
+</tr>
+<tr>
+<td>Recipient substitution</td>
+<td>Transfer-parameter commitment</td>
+</tr>
+<tr>
+<td>Amount modification</td>
+<td>Transfer-parameter commitment</td>
+</tr>
+<tr>
+<td>Bundle modification</td>
+<td>Paymaster sponsorship binding</td>
+</tr>
+<tr>
+<td>Authorization reuse</td>
+<td>One-time-use shards and delegation lifecycle</td>
+</tr>
+<tr>
+<td>Signature confusion</td>
+<td>Domain separation between EIP-7702 and EIP-191 signatures</td>
+</tr>
+<tr>
+<td>Signature phishing</td>
+<td>Independent authorization domains and key separation</td>
+</tr>
+</tbody>
+</table>
+<p>As a result, a valid authorization grants permission only for the specific action originally approved by the shard owner.</p>
+<hr />
+<h3 id="10103-privacy-protection">10.10.3 Privacy Protection</h3>
+<p>GhostShard's privacy model is based on unlinkable stealth addresses, encrypted metadata, one-time-use ownership structures, and recipient discovery through ECDH-derived secrets.</p>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Primary Protection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recipient identification</td>
+<td>Stealth-address construction</td>
+</tr>
+<tr>
+<td>Sender-recipient linkage</td>
+<td>Independent shard ownership and relayed execution</td>
+</tr>
+<tr>
+<td>Metadata disclosure</td>
+<td>AES-256-GCM encryption using ECDH-derived secrets</td>
+</tr>
+<tr>
+<td>Ownership reconstruction</td>
+<td>One-time-use shards and absence of persistent ownership identifiers</td>
+</tr>
+<tr>
+<td>Transaction graph analysis</td>
+<td>UTXO-style ownership transitions</td>
+</tr>
+<tr>
+<td>Meta-address discovery</td>
+<td>Viewing-key requirement</td>
+</tr>
+<tr>
+<td>Announcement scanning</td>
+<td>View-tag filtering</td>
+</tr>
+<tr>
+<td>Wallet reconstruction</td>
+<td>Independent shard derivation and ownership fragmentation</td>
+</tr>
+</tbody>
+</table>
+<p>Privacy guarantees rely on the security of secp256k1, ECDH, HKDF-SHA256, AES-256-GCM, and the assumptions described in Chapter 8.</p>
+<hr />
+<h3 id="10104-infrastructure-resilience">10.10.4 Infrastructure Resilience</h3>
+<p>GhostShard minimizes trust in infrastructure providers by ensuring that relayers and paymasters participate in execution without obtaining spending authority.</p>
+<table>
+<thead>
+<tr>
+<th>Infrastructure Component</th>
+<th>Maximum Adversarial Capability</th>
+<th>Protocol Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relayer</td>
+<td>Refuse or delay transaction broadcast</td>
+<td>Multiple relayers and self-relay support</td>
+</tr>
+<tr>
+<td>Paymaster</td>
+<td>Refuse sponsorship or collect transaction metadata</td>
+<td>Alternative paymasters and self-funded execution</td>
+</tr>
+<tr>
+<td>Builder / Block Producer</td>
+<td>Observe pending transactions and transaction ordering</td>
+<td>Private submission channels and atomic execution</td>
+</tr>
+<tr>
+<td>RPC Provider</td>
+<td>Observe user requests</td>
+<td>Infrastructure diversity and self-hosted alternatives</td>
+</tr>
+<tr>
+<td>Announcement Indexer</td>
+<td>Observe public announcements</td>
+<td>Metadata encryption and viewing-key requirements</td>
+</tr>
+</tbody>
+</table>
+<p>Compromise of any single infrastructure provider does not provide the ability to spend user assets.</p>
+<hr />
+<h3 id="10105-economic-security">10.10.5 Economic Security</h3>
+<p>GhostShard incorporates explicit protections against economic abuse targeting relayers, paymasters, and discovery infrastructure.</p>
+<table>
+<thead>
+<tr>
+<th>Attack Class</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paymaster draining</td>
+<td>Simulation, sponsorship policies, bounded gas exposure</td>
+</tr>
+<tr>
+<td>Relayer bleeding</td>
+<td>Authorization validation and simulation before broadcast</td>
+</tr>
+<tr>
+<td>Bundle griefing</td>
+<td>Bundle-bound sponsorship and replay protection</td>
+</tr>
+<tr>
+<td>Dust-shard attacks</td>
+<td>Economic cost of shard creation and wallet filtering policies</td>
+</tr>
+<tr>
+<td>Meta-address spam</td>
+<td>View tags and attacker-funded announcement publication</td>
+</tr>
+<tr>
+<td>Announcement flooding</td>
+<td>Transaction-cost requirements and event filtering</td>
+</tr>
+<tr>
+<td>State-growth attacks</td>
+<td>Cost proportional to transaction creation</td>
+</tr>
+</tbody>
+</table>
+<p>A recurring design principle throughout the protocol is that spam and abuse require the attacker to pay normal network execution costs, creating a direct economic disincentive for large-scale attacks.</p>
+<hr />
+<h3 id="10106-known-limitations">10.10.6 Known Limitations</h3>
+<p>GhostShard v0 intentionally accepts several limitations in exchange for simplicity, auditability, and protocol immutability.</p>
+<p>These limitations include:</p>
+<ul>
+<li>No viewing-key revocation mechanism.</li>
+<li>No root-wallet recovery mechanism.</li>
+<li>No key-rotation support for existing shards.</li>
+<li>Permanent spent-shard storage growth.</li>
+<li>Immutable contract deployments.</li>
+<li>Dependence on at least one available transaction-broadcast path.</li>
+<li>Reliance on established cryptographic assumptions.</li>
+<li>Lack of formal verification.</li>
+<li>Absence of a completed third-party security audit.</li>
+</ul>
+<p>These limitations do not invalidate the protocol's security model but define the boundaries within which the model is intended to operate.</p>
+<hr />
+<h3 id="10107-final-assessment">10.10.7 Final Assessment</h3>
+<p>Under the assumptions established in the threat model, GhostShard v0 provides strong protections for:</p>
+<ul>
+<li>Fund safety.</li>
+<li>Authorization integrity.</li>
+<li>Ownership privacy.</li>
+<li>Recipient privacy.</li>
+<li>Metadata confidentiality.</li>
+<li>Replay resistance.</li>
+<li>Infrastructure independence.</li>
+</ul>
+<p>Compromise of any single component—including a relayer, paymaster, announcement indexer, or individual shard key—does not automatically result in compromise of the entire system.</p>
+<p>The primary security boundary remains the root wallet from which shard keys and viewing keys are derived. Consequently, protection of the root wallet represents the most critical operational security requirement for GhostShard users.</p>
+<p>Within that boundary, the protocol's layered architecture ensures that security failures remain localized, bounded, and resistant to escalation.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

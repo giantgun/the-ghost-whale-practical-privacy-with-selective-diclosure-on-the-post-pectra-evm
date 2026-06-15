@@ -1,0 +1,5326 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.io/06-execution-model/">
+      
+      
+        <link rel="prev" href="../05-cryptographic-foundation/">
+      
+      
+        <link rel="next" href="../07-economic-model/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Execution Model - The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#6-execution-model" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-header__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Execution Model
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-nav__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-design-rationale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Rationale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-comparison-with-existing-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with Existing Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-system-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-cryptographic-foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cryptographic Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Model
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#61-eip-7702" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 EIP-7702
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.1 EIP-7702">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-per-transaction-code-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Per-Transaction Code Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-multi-authorization-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Multi-Authorization Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-independent-asset-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Independent Asset Custody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparison-with-alternative-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison with Alternative Models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Rationale
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-transaction-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Transaction Lifecycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 Transaction Lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#621-phase-1-bundle-construction-sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.1 Phase 1 — Bundle Construction (SDK)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2.1 Phase 1 — Bundle Construction (SDK)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coin-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coin Selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shard-key-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shard Key Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eip-7702-authorizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EIP-7702 Authorizations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stealth-output-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stealth Output Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata Encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transfer-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transfer Authorization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-fusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command Fusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-randomization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command Randomization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#622-phase-2-paymaster-quote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.2 Phase 2 — Paymaster Quote
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#623-phase-3-relayer-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.3 Phase 3 — Relayer Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#624-phase-4-on-chain-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.4 Phase 4 — On-Chain Execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2.4 Phase 4 — On-Chain Execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-0-authorization-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 0 — Authorization Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-1-pre-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Pre-Scan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-prefund-reservation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Prefund Reservation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-paymaster-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Paymaster Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-sandboxed-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Sandboxed Execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4 — Sandboxed Execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#announcement-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Announcement Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transfer-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transfer Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-gas-settlement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Gas Settlement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#625-phase-5-post-execution-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.5 Phase 5 — Post-Execution Synchronization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#626-failure-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.6 Failure Modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-execution-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Execution Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 Execution Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#631-ghostrouter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.1 GhostRouter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3.1 GhostRouter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#632-ghostshard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.2 GhostShard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3.2 GhostShard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Principles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asset-transfer-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asset Transfer Responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#receiving-assets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receiving Assets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#633-security-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.3 Security Boundaries
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3.3 Security Boundaries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#immutable-router-authority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Immutable Router Authority
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-independent-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No Independent Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atomic-failure-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atomic Failure Propagation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#634-core-invariants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.4 Core Invariants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-transaction-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Transaction Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#641-coin-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.1 Coin Selection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4.1 Coin Selection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#selection-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selection Strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dust-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dust Protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fingerprint-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fingerprint Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#642-compression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.2 Compression
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4.2 Compression">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fragmentation-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fragmentation Growth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compression-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compression Strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compression-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compression Scaling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-benefits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Benefits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atomicity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atomicity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#643-mesh-transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.3 Mesh Transactions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4.3 Mesh Transactions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#value-redistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Value Redistribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authorization-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization List
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transfer-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transfer Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#announcements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Announcements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution Semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why "Mesh"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-fusion_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command Fusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordering-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordering Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failure-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure Semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65-shard-authorization-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Shard Authorization Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.5 Shard Authorization Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#651-eip-7702-delegation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5.1 EIP-7702 Delegation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.5.1 EIP-7702 Delegation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authorization-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Creation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed-nonce-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed Nonce Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-chain-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On-Chain Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delegation-persistence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delegation Persistence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#652-multi-authorization-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5.2 Multi-Authorization Execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.5.2 Multi-Authorization Execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authorization-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transient-storage-deduplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transient Storage Deduplication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authorization-uniformity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Uniformity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#653-transfer-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5.3 Transfer Authorization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.5.3 Transfer Authorization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#command-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signature Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#announcement-binding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Announcement Binding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domain Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-chain-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On-Chain Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-fusion_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command Fusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-sponsored-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Sponsored Execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6 Sponsored Execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#661-paymaster-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6.1 Paymaster Authorization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6.1 Paymaster Authorization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sponsorship-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sponsorship Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sponsorship-commitment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sponsorship Commitment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signature Scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-chain-verification_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On-Chain Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#user-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User Authorization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#662-relayer-escrow-accounting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6.2 Relayer Escrow Accounting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6.2 Relayer Escrow Accounting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-flight-debt-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In-Flight Debt Tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceptance-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceptance Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#escrow-guarantees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escrow Guarantees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#escrow-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escrow Release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#withdrawal-race-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Withdrawal Race Conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#663-gas-settlement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6.3 Gas Settlement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6.3 Gas Settlement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prefunding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prefunding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cost-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost Measurement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settlement-bound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settlement Bound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#surplus-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Surplus Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relayer-compensation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relayer Compensation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution Records
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failed-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failed Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failed-execution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failed Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sponsored-execution-guarantees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sponsored Execution Guarantees
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-simulation-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 Simulation Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7 Simulation Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#671-double-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7.1 Double Simulation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7.1 Double Simulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#motivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gas-layer-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gas Layer Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#state-overrides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State Overrides
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#672-relayer-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7.2 Relayer Simulation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7.2 Relayer Simulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#execution-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fifo-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FIFO Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#private-transaction-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private Transaction Submission
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#censorship-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Censorship Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relayer-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relayer Protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68-chapter-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 Chapter Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-economic-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economic Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-privacy-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-compliance-and-selective-disclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance and Selective Disclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-security-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-performance-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-roadmap-and-future-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#61-eip-7702" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 EIP-7702
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.1 EIP-7702">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-per-transaction-code-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Per-Transaction Code Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-multi-authorization-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Multi-Authorization Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-independent-asset-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Independent Asset Custody
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparison-with-alternative-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison with Alternative Models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Rationale
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-transaction-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Transaction Lifecycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 Transaction Lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#621-phase-1-bundle-construction-sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.1 Phase 1 — Bundle Construction (SDK)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2.1 Phase 1 — Bundle Construction (SDK)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coin-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coin Selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shard-key-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shard Key Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eip-7702-authorizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EIP-7702 Authorizations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stealth-output-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stealth Output Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata Encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transfer-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transfer Authorization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-fusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command Fusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-randomization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command Randomization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#622-phase-2-paymaster-quote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.2 Phase 2 — Paymaster Quote
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#623-phase-3-relayer-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.3 Phase 3 — Relayer Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#624-phase-4-on-chain-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.4 Phase 4 — On-Chain Execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2.4 Phase 4 — On-Chain Execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-0-authorization-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 0 — Authorization Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-1-pre-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Pre-Scan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-prefund-reservation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Prefund Reservation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-paymaster-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Paymaster Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-sandboxed-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Sandboxed Execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4 — Sandboxed Execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#announcement-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Announcement Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transfer-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transfer Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-gas-settlement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Gas Settlement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#625-phase-5-post-execution-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.5 Phase 5 — Post-Execution Synchronization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#626-failure-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2.6 Failure Modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-execution-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Execution Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 Execution Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#631-ghostrouter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.1 GhostRouter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3.1 GhostRouter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#632-ghostshard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.2 GhostShard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3.2 GhostShard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design-principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Principles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asset-transfer-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asset Transfer Responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#receiving-assets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Receiving Assets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#633-security-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.3 Security Boundaries
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3.3 Security Boundaries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#immutable-router-authority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Immutable Router Authority
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no-independent-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        No Independent Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atomic-failure-propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atomic Failure Propagation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#634-core-invariants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3.4 Core Invariants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-transaction-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Transaction Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#641-coin-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.1 Coin Selection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4.1 Coin Selection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#selection-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selection Strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dust-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dust Protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fingerprint-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fingerprint Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#642-compression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.2 Compression
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4.2 Compression">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fragmentation-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fragmentation Growth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compression-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compression Strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compression-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compression Scaling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-benefits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy Benefits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atomicity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atomicity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#643-mesh-transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4.3 Mesh Transactions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4.3 Mesh Transactions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#value-redistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Value Redistribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authorization-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization List
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transfer-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transfer Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#announcements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Announcements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution Semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why "Mesh"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-fusion_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command Fusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordering-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordering Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failure-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure Semantics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65-shard-authorization-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Shard Authorization Model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.5 Shard Authorization Model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#651-eip-7702-delegation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5.1 EIP-7702 Delegation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.5.1 EIP-7702 Delegation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authorization-creation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Creation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixed-nonce-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed Nonce Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-chain-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On-Chain Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#delegation-persistence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delegation Persistence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#652-multi-authorization-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5.2 Multi-Authorization Execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.5.2 Multi-Authorization Execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authorization-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transient-storage-deduplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transient Storage Deduplication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authorization-uniformity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authorization Uniformity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#653-transfer-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5.3 Transfer Authorization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.5.3 Transfer Authorization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#command-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signature Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#announcement-binding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Announcement Binding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#domain-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domain Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-chain-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On-Chain Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#command-fusion_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command Fusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-sponsored-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Sponsored Execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6 Sponsored Execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#661-paymaster-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6.1 Paymaster Authorization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6.1 Paymaster Authorization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sponsorship-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sponsorship Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sponsorship-commitment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sponsorship Commitment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signature Scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#on-chain-verification_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On-Chain Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#user-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User Authorization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#662-relayer-escrow-accounting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6.2 Relayer Escrow Accounting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6.2 Relayer Escrow Accounting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-flight-debt-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In-Flight Debt Tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceptance-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceptance Rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#escrow-guarantees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escrow Guarantees
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#escrow-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escrow Release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#withdrawal-race-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Withdrawal Race Conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#663-gas-settlement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6.3 Gas Settlement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6.3 Gas Settlement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prefunding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prefunding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cost-measurement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost Measurement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settlement-bound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settlement Bound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#surplus-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Surplus Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relayer-compensation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relayer Compensation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution Records
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failed-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failed Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failed-execution_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failed Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sponsored-execution-guarantees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sponsored Execution Guarantees
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-simulation-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 Simulation Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7 Simulation Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#671-double-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7.1 Double Simulation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7.1 Double Simulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#motivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motivation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gas-layer-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gas Layer Separation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#state-overrides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State Overrides
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#672-relayer-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7.2 Relayer Simulation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7.2 Relayer Simulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#execution-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fifo-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FIFO Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#private-transaction-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private Transaction Submission
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#censorship-resistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Censorship Resistance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relayer-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relayer Protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68-chapter-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 Chapter Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="6-execution-model">6. Execution Model</h1>
+<p>The cryptographic mechanisms described in Chapter 5 establish ownership, discovery, privacy, and selective disclosure. This chapter describes how those ownership units become executable transactions on the EVM.</p>
+<p>GhostShard's execution model combines EIP-7702 delegation, multi-authorization execution, mesh transaction construction, paymaster-sponsored gas settlement, and relayer-assisted broadcasting. Together, these components enable multiple independent shards to participate in a single atomic transaction while preserving the ownership, privacy, and custody guarantees established by the protocol.</p>
+<p>The execution model is designed around four principles:</p>
+<ol>
+<li><strong>Atomicity</strong> — all shard operations succeed or fail together.</li>
+<li><strong>Independent custody</strong> — assets remain under the control of individual shards until execution.</li>
+<li><strong>Delegated programmability</strong> — shards temporarily acquire execution logic through EIP-7702 delegation.</li>
+<li><strong>Gas abstraction</strong> — users may execute transactions without directly managing native gas assets.</li>
+</ol>
+<h2 id="status">Status</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EIP-7702 delegation</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Multi-authorization execution</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Atomic mesh execution</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Pre-scan code integrity verification</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Transient storage deduplication</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Double simulation engine</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Paymaster deposit and withdrawal system</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Relayer FIFO queue</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Batched authorization compression</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Self-protection simulation</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>Alternative execution engines</td>
+<td>Research</td>
+</tr>
+</tbody>
+</table>
+<p>Measured transaction costs are evaluated in Chapter 11.</p>
+<hr />
+<h2 id="61-eip-7702">6.1 EIP-7702</h2>
+<p>GhostShard requires execution capabilities that are not available to traditional EOAs and are difficult to achieve within existing account-abstraction architectures.</p>
+<p>Specifically, the protocol requires:</p>
+<h3 id="1-per-transaction-code-execution">1. Per-Transaction Code Execution</h3>
+<p>Shards must execute transfer operations such as:</p>
+<ul>
+<li><code>transferNative</code></li>
+<li><code>transferERC20</code></li>
+<li><code>transferERC721</code></li>
+</ul>
+<p>without permanently deploying code to every shard address.</p>
+<p>EIP-7702 enables temporary delegation of execution logic while preserving the shard as a standard EOA.</p>
+<h3 id="2-multi-authorization-execution">2. Multi-Authorization Execution</h3>
+<p>A single mesh transaction may consume multiple input shards.</p>
+<p>Each shard must independently authorize participation in the transaction while contributing assets toward a common atomic state transition.</p>
+<p>EIP-7702 allows a transaction to carry multiple authorizations, enabling atomic execution across multiple independently owned shards.</p>
+<h3 id="3-independent-asset-custody">3. Independent Asset Custody</h3>
+<p>Each shard maintains direct ownership of its assets.</p>
+<p>The protocol cannot rely on pooled balances or shared custody without undermining the shard ownership model.</p>
+<p>EIP-7702 preserves per-shard ownership semantics by delegating execution to individual shards rather than routing assets through a centralized execution account.</p>
+<hr />
+<h3 id="comparison-with-alternative-models">Comparison with Alternative Models</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Traditional EOA</th>
+<th>ERC-4337</th>
+<th>EIP-7702</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programmable execution</td>
+<td>No</td>
+<td>Via EntryPoint</td>
+<td>Via delegation</td>
+</tr>
+<tr>
+<td>Multi-authorization per transaction</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Alternative mempool required</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Asset custody model</td>
+<td>Independent</td>
+<td>Independent</td>
+<td>Independent</td>
+</tr>
+<tr>
+<td>Bundler dependency</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Native paymaster support</td>
+<td>No</td>
+<td>Yes</td>
+<td>Via Router</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="design-rationale">Design Rationale</h3>
+<p>GhostShard adopts EIP-7702 because its core operation—atomic execution across multiple independently owned shards—requires native support for multiple authorizations within a single transaction.</p>
+<p>While ERC-4337 provides a powerful account abstraction framework, its execution model centers around a single user operation processed through a shared EntryPoint contract. This architecture is not naturally suited to GhostShard's ownership model, where multiple EOAs must authorize a common transaction while retaining independent custody of their assets.</p>
+<p>GhostShard does not require:</p>
+<ul>
+<li>A mandatory EntryPoint contract.</li>
+<li>A specialized mempool.</li>
+<li>Bundler participation for correctness.</li>
+<li>Shared asset custody.</li>
+</ul>
+<p>Instead, it requires only a temporary execution primitive capable of coordinating multiple EOAs within a single atomic transaction.</p>
+<p>EIP-7702 provides precisely this capability.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Shard A]
+    B[Shard B]
+    C[Shard C]
+
+    A --&gt; D[7702 Authorization]
+    B --&gt; D
+    C --&gt; D
+
+    D --&gt; E[GhostRouter]
+
+    E --&gt; F[Atomic Mesh Execution]
+
+    F --&gt; G[Output Shards]</code></pre>
+<p>By delegating execution logic to individual shards only for the duration of a transaction, EIP-7702 enables atomic mesh execution while preserving the protocol's privacy, custody, and ownership guarantees.</p>
+<p>For these reasons, EIP-7702 forms the foundation of the GhostShard execution model.</p>
+<h2 id="62-transaction-lifecycle">6.2 Transaction Lifecycle</h2>
+<p>A GhostShard transaction progresses through five distinct phases before reaching final settlement on-chain.</p>
+<p>The lifecycle begins with local bundle construction inside the SDK, proceeds through sponsorship approval and relayer validation, executes atomically through the GhostRouter, and finally reconciles wallet state after confirmation.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Bundle Construction]
+    --&gt; B[Paymaster Quote]
+
+    B --&gt; C[Relayer Validation]
+
+    C --&gt; D[On-Chain Execution]
+
+    D --&gt; E[Post-Execution Synchronization]</code></pre>
+<p>Each phase has a clearly defined responsibility, security boundary, and failure domain.</p>
+<hr />
+<h3 id="621-phase-1-bundle-construction-sdk">6.2.1 Phase 1 — Bundle Construction (SDK)</h3>
+<p>The SDK constructs a complete mesh transaction bundle locally.</p>
+<pre class="mermaid"><code>flowchart TD
+
+    A[Coin Selection]
+
+    A --&gt; B[Shard Key Recovery]
+
+    B --&gt; C[EIP-7702 Authorizations]
+
+    C --&gt; D[Stealth Output Generation]
+
+    D --&gt; E[Metadata Encryption]
+
+    E --&gt; F[Transfer Signatures]
+
+    F --&gt; G[Command Fusion]
+
+    G --&gt; H[Command Randomization]
+
+    H --&gt; I[Final Bundle]</code></pre>
+<h4 id="coin-selection">Coin Selection</h4>
+<p>The coin-selection engine selects input shards and computes:</p>
+<ul>
+<li>Payment outputs</li>
+<li>Change outputs</li>
+<li>Optional compression outputs</li>
+</ul>
+<p>as described in Section 6.6.</p>
+<h4 id="shard-key-recovery">Shard Key Recovery</h4>
+<p>For each selected shard, the SDK reconstructs the shard private key:</p>
+<div class="arithmatex">\[
+[
+k_{\text{shard}}=(k_{\text{spend}} + SS)
+\bmod n
+]
+\]</div>
+<p>where</p>
+<div class="arithmatex">\[
+[
+SS=\operatorname{Keccak256}
+\left(
+x(v \cdot E)
+\right)
+]
+\]</div>
+<p>and:</p>
+<ul>
+<li>(v) is the viewing private key.</li>
+<li>(E) is the announcement ephemeral public key.</li>
+<li>(n) is the secp256k1 curve order.</li>
+</ul>
+<h4 id="eip-7702-authorizations">EIP-7702 Authorizations</h4>
+<p>Each input shard signs an EIP-7702 authorization delegating execution to the GhostShard implementation contract.</p>
+<p>Because shards follow a UTXO-style ownership model, authorization nonces remain fixed at zero.</p>
+<h4 id="stealth-output-generation">Stealth Output Generation</h4>
+<p>New payment and change shards are generated using the stealth-address construction described in Chapter 5.</p>
+<p>Each output receives a fresh ephemeral keypair and therefore a unique ownership address.</p>
+<h4 id="metadata-encryption">Metadata Encryption</h4>
+<p>Output metadata is encrypted using the ECDH-derived shared secret and AES-256-GCM as described in Section 5.6.</p>
+<h4 id="transfer-authorization">Transfer Authorization</h4>
+<p>Each transfer command is authorized using an EIP-191 signature over:</p>
+<div class="arithmatex">\[
+[
+(
+\text{chainId},
+\text{router},
+\text{shard},
+\text{assetType},
+\text{token},
+\text{recipient},
+\text{value},
+\text{announcements}
+)
+]
+\]</div>
+<h4 id="command-fusion">Command Fusion</h4>
+<p>Commands targeting the same recipient and asset may be merged into a single transfer operation.</p>
+<p>ERC-721 transfers are never fused.</p>
+<h4 id="command-randomization">Command Randomization</h4>
+<p>Commands are shuffled before submission to avoid leaking construction order and wallet behavior patterns.</p>
+<hr />
+<h3 id="622-phase-2-paymaster-quote">6.2.2 Phase 2 — Paymaster Quote</h3>
+<p>The completed bundle is submitted to a paymaster for sponsorship approval.</p>
+<pre class="mermaid"><code>sequenceDiagram
+
+    participant SDK
+    participant Paymaster
+
+    SDK-&gt;&gt;Paymaster: Bundle + User Signature
+
+    Paymaster-&gt;&gt;Paymaster: Verify User
+
+    Paymaster-&gt;&gt;Paymaster: Double Simulation
+
+    Paymaster--&gt;&gt;SDK: Signed Quote</code></pre>
+<p>The paymaster:</p>
+<ol>
+<li>Verifies user authorization.</li>
+<li>Executes Double Simulation.</li>
+<li>Computes precise gas limits.</li>
+<li>Signs the sponsorship quote.</li>
+</ol>
+<p>The resulting quote contains:</p>
+<ul>
+<li>Verification gas limit</li>
+<li>Execution gas limit</li>
+<li>Expiration timestamp</li>
+<li>Paymaster signature</li>
+</ul>
+<p>The quote serves as a cryptographic commitment to sponsor execution under the specified conditions.</p>
+<hr />
+<h3 id="623-phase-3-relayer-validation">6.2.3 Phase 3 — Relayer Validation</h3>
+<p>The SDK submits the fully assembled bundle to a relayer.</p>
+<pre class="mermaid"><code>sequenceDiagram
+
+    participant SDK
+    participant Relayer
+
+    SDK-&gt;&gt;Relayer: Signed Bundle
+
+    Relayer-&gt;&gt;Relayer: Escrow Check
+
+    Relayer-&gt;&gt;Relayer: Simulation
+
+    Relayer-&gt;&gt;Relayer: Queue Insertion
+
+    Relayer--&gt;&gt;SDK: Accepted</code></pre>
+<p>Before broadcast, the relayer performs several defensive checks:</p>
+<ol>
+<li>Verify paymaster escrow coverage.</li>
+<li>Simulate execution using EIP-7702 state overrides.</li>
+<li>Reject invalid bundles.</li>
+<li>Insert valid bundles into a FIFO execution queue.</li>
+</ol>
+<p>The relayer cannot modify transaction contents.</p>
+<p>It may delay execution or refuse service, but correctness remains fully enforced on-chain.</p>
+<hr />
+<h3 id="624-phase-4-on-chain-execution">6.2.4 Phase 4 — On-Chain Execution</h3>
+<p>The relayer broadcasts the bundle as an EIP-7702 transaction.</p>
+<p>Execution proceeds through six stages.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Authorization Processing]
+    --&gt; B[Pre-Scan]
+    --&gt; C[Prefund Reservation]
+    --&gt; D[Paymaster Validation]
+    --&gt; E[Sandboxed Execution]
+    --&gt; F[Gas Settlement]</code></pre>
+<h4 id="step-0-authorization-processing">Step 0 — Authorization Processing</h4>
+<p>The EVM processes all EIP-7702 authorizations.</p>
+<p>Each shard temporarily delegates execution to the GhostShard implementation contract.</p>
+<p>This delegation exists only for the duration of transaction execution.</p>
+<h4 id="step-1-pre-scan">Step 1 — Pre-Scan</h4>
+<p>GhostRouter verifies delegated code integrity.</p>
+<p>For every transfer command:</p>
+<ol>
+<li>Read shard bytecode using <code>EXTCODECOPY</code>.</li>
+<li>Extract the delegated implementation address.</li>
+<li>Verify the implementation matches the authorized target.</li>
+</ol>
+<p>This prevents execution against missing, modified, or unauthorized delegated code.</p>
+<h4 id="step-2-prefund-reservation">Step 2 — Prefund Reservation</h4>
+<p>The router computes the worst-case execution cost:
+$$
+[
+\text{requiredPrefund}=(
+G_{\text{verification}}
++
+G_{\text{execution}}
++
+G_{\text{preVerification}}
+)
+\times
+\text{gasPrice}
+]
+$$</p>
+<p>The amount is reserved from the sponsoring paymaster deposit.</p>
+<h4 id="step-3-paymaster-validation">Step 3 — Paymaster Validation</h4>
+<p>The router:</p>
+<ol>
+<li>Reconstructs the paymaster hash.</li>
+<li>Verifies the EIP-191 signature.</li>
+<li>Checks quote expiration.</li>
+<li>Confirms sponsorship validity.</li>
+</ol>
+<p>Execution proceeds only if all validation checks succeed.</p>
+<h4 id="step-4-sandboxed-execution">Step 4 — Sandboxed Execution</h4>
+<p>The router executes:</p>
+<div class="highlight"><pre><span></span><code>innerExecuteMesh<span class="p">(</span>commands<span class="p">,</span><span class="w"> </span>announcements<span class="p">)</span>
+</code></pre></div>
+<p>through an isolated internal execution boundary.</p>
+<p>This ensures:</p>
+<ul>
+<li>External callers cannot trigger shard transfers directly.</li>
+<li>Protocol invariants are preserved.</li>
+<li>Settlement logic always surrounds execution.</li>
+</ul>
+<h5 id="announcement-processing">Announcement Processing</h5>
+<p>Each announcement is validated and emitted through the ERC-5564 announcer contract.</p>
+<p>Announcements and transfers remain fully atomic.</p>
+<h5 id="transfer-processing">Transfer Processing</h5>
+<p>For every transfer command:</p>
+<ol>
+<li>Check transient deduplication state.</li>
+<li>Verify the shard has not already been spent.</li>
+<li>Mark the shard as spent.</li>
+<li>Recover the command signer.</li>
+<li>Verify signer ownership.</li>
+<li>Execute delegated transfer logic.</li>
+</ol>
+<p>All transfers execute atomically.</p>
+<p>If any transfer fails, the entire mesh transaction reverts.</p>
+<h4 id="step-5-gas-settlement">Step 5 — Gas Settlement</h4>
+<p>After execution:</p>
+<ol>
+<li>Actual gas consumption is measured.</li>
+<li>Settlement is bounded by the prefunded amount.</li>
+<li>Unused funds are refunded.</li>
+<li>Relayer reimbursement is paid.</li>
+<li>Settlement events are emitted.</li>
+</ol>
+<hr />
+<h3 id="625-phase-5-post-execution-synchronization">6.2.5 Phase 5 — Post-Execution Synchronization</h3>
+<p>After confirmation, the SDK reconciles local wallet state.</p>
+<pre class="mermaid"><code>flowchart TD
+
+    A[Transaction Receipt]
+
+    --&gt; B[Parse MeshExecuted]
+
+    --&gt; C[Delete Consumed Shards]
+
+    --&gt; D[Add Change Shards]
+
+    --&gt; E[Advance Sync Cursor]
+
+    --&gt; F[Future Announcement Discovery]</code></pre>
+<p>The wallet performs the following updates:</p>
+<ul>
+<li>Deletes consumed input shards from the local shard store.</li>
+<li>Adds newly created change shards.</li>
+<li>Advances the synchronization cursor.</li>
+<li>Discovers future incoming shards through announcement scanning.</li>
+</ul>
+<p>Spent shards are removed rather than retained.</p>
+<p>Because shards follow a UTXO-style ownership model and may only be spent once, retaining spent shards provides little operational value while increasing local storage requirements. Deleting spent shards keeps wallet state compact and ensures synchronization cost remains proportional to active ownership rather than historical activity.</p>
+<hr />
+<h3 id="626-failure-modes">6.2.6 Failure Modes</h3>
+<table>
+<thead>
+<tr>
+<th>Failure Point</th>
+<th>Outcome</th>
+<th>Cost Bearer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing delegated code</td>
+<td>Pre-scan fails and transaction reverts before execution</td>
+<td>Relayer</td>
+</tr>
+<tr>
+<td>Invalid delegated implementation</td>
+<td>Pre-scan fails and transaction reverts before execution</td>
+<td>Relayer</td>
+</tr>
+<tr>
+<td>Invalid paymaster/user signature</td>
+<td>Validation fails and transaction reverts before execution</td>
+<td>Relayer</td>
+</tr>
+<tr>
+<td>Sponsorship expired</td>
+<td>Validation fails and transaction reverts before execution</td>
+<td>Relayer</td>
+</tr>
+<tr>
+<td>Gas price exceeds signed quote</td>
+<td>Transaction rejected before execution</td>
+<td>Relayer</td>
+</tr>
+<tr>
+<td>Insufficient paymaster deposit</td>
+<td>Transaction rejected before execution</td>
+<td>Relayer</td>
+</tr>
+<tr>
+<td>Relayer simulation failure</td>
+<td>Bundle never broadcast</td>
+<td>User</td>
+</tr>
+<tr>
+<td>Paymaster quote denied</td>
+<td>Transaction never constructed</td>
+<td>User</td>
+</tr>
+<tr>
+<td>Relayer censorship</td>
+<td>Transaction never broadcast</td>
+<td>User (alternative relayer or self-relay)</td>
+</tr>
+<tr>
+<td>Shard already spent</td>
+<td>Atomic execution reverts</td>
+<td>Paymaster/User</td>
+</tr>
+<tr>
+<td>Invalid shard signature</td>
+<td>Atomic execution reverts</td>
+<td>Paymaster/User</td>
+</tr>
+<tr>
+<td>Transfer command validation failure</td>
+<td>Atomic execution reverts</td>
+<td>Paymaster/User</td>
+</tr>
+<tr>
+<td>Asset transfer failure</td>
+<td>Atomic execution reverts</td>
+<td>Paymaster/User</td>
+</tr>
+<tr>
+<td>Announcement validation failure</td>
+<td>Atomic execution reverts</td>
+<td>Paymaster/User</td>
+</tr>
+</tbody>
+</table>
+<p>The atomic execution model guarantees that no partial state transitions occur.</p>
+<p>If any validation step, announcement, or transfer operation fails, the entire mesh transaction reverts and all state changes are discarded.</p>
+<h2 id="63-execution-architecture">6.3 Execution Architecture</h2>
+<p>GhostShard's execution architecture consists of two on-chain components with strictly separated responsibilities:</p>
+<ul>
+<li><strong>GhostRouter:</strong> validates, coordinates, and settles execution.</li>
+<li><strong>GhostShard:</strong> performs asset transfers.</li>
+</ul>
+<p>This separation minimizes the trusted execution surface while preserving atomic transaction execution.</p>
+<hr />
+<h3 id="631-ghostrouter">6.3.1 GhostRouter</h3>
+<p>GhostRouter is the execution coordinator of the GhostShard protocol.</p>
+<p>Every mesh transaction passes through a single router instance. The router validates execution prerequisites, coordinates announcements and transfers, enforces ownership rules, and settles sponsored gas costs.</p>
+<p>GhostRouter never takes custody of user assets.</p>
+<p>Assets remain held by shards throughout execution. The router's role is limited to validating and orchestrating state transitions.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Input Shards]
+        --&gt; B[GhostRouter]
+
+    B --&gt; C[Announcement Processing]
+    B --&gt; D[Transfer Execution]
+    B --&gt; E[Gas Settlement]
+
+    D --&gt; F[Output Shards]</code></pre>
+<h4 id="responsibilities">Responsibilities</h4>
+<p><strong>1. Delegation Integrity Verification</strong></p>
+<p>Before execution begins, the router verifies that every input shard is delegated to the expected implementation.</p>
+<p>For each transfer command, the router:</p>
+<ol>
+<li>Reads the shard's delegated code.</li>
+<li>Extracts the delegated implementation address.</li>
+<li>Verifies that the implementation matches the authorized delegation target.</li>
+</ol>
+<p>This prevents execution against unexpected, modified, or substituted implementations.</p>
+<p><strong>2. Sponsorship Prefunding</strong></p>
+<p>Prior to execution, the router reserves the maximum potential gas cost from the sponsoring paymaster deposit.</p>
+<p>After execution, the router:</p>
+<ul>
+<li>Measures actual gas consumption.</li>
+<li>Refunds unused prefunded value.</li>
+<li>Pays relayer compensation.</li>
+<li>Records execution results.</li>
+</ul>
+<p><strong>3. Paymaster Authorization</strong></p>
+<p>The router validates sponsorship approval before execution by:</p>
+<ol>
+<li>Reconstructing the paymaster authorization payload.</li>
+<li>Applying the EIP-191 signing domain.</li>
+<li>Recovering the signing address.</li>
+<li>Verifying signer ownership.</li>
+<li>Verifying quote expiration.</li>
+</ol>
+<p>Only valid sponsorships may proceed to execution.</p>
+<p><strong>4. Sandboxed Mesh Execution</strong></p>
+<p>Mesh execution occurs inside an isolated internal execution context controlled exclusively by the router.</p>
+<p>This guarantees that:</p>
+<ul>
+<li>External callers cannot invoke shard transfer logic directly.</li>
+<li>Protocol validation always precedes execution.</li>
+<li>Settlement always follows execution.</li>
+</ul>
+<p><strong>5. Announcement Coordination</strong></p>
+<p>The router coordinates all ERC-5564 announcements associated with a mesh transaction.</p>
+<p>Announcements and transfers execute atomically. If execution reverts, all announcements revert alongside it.</p>
+<p>This guarantees that a shard can never exist without its corresponding announcement.</p>
+<p><strong>6. Gas Reconciliation</strong></p>
+<p>Following execution, the router:</p>
+<ol>
+<li>Measures actual gas consumed.</li>
+<li>Computes final settlement.</li>
+<li>Refunds unused sponsorship funds.</li>
+<li>Pays relayer compensation.</li>
+<li>Emits execution records.</li>
+</ol>
+<p>Settlement is always bounded by the amount prefunded before execution.</p>
+<h4 id="state">State</h4>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isShardSpent</code></td>
+<td>Permanent tracking of consumed shards</td>
+</tr>
+<tr>
+<td><code>paymasterDeposits</code></td>
+<td>Sponsored gas deposits</td>
+</tr>
+<tr>
+<td><code>POST_EXECUTION_OVERHEAD</code></td>
+<td>Fixed allowance used during settlement calculations</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="632-ghostshard">6.3.2 GhostShard</h3>
+<p>GhostShard is the execution implementation delegated to shards through EIP-7702.</p>
+<p>Where GhostRouter coordinates protocol execution, GhostShard performs a single responsibility: moving assets under router authorization.</p>
+<p>The design is intentionally minimal. Every additional capability increases attack surface, audit complexity, and execution cost. Consequently, GhostShard contains only the functionality required to transfer assets already owned by a shard.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Shard Address]
+
+    --&gt; B[EIP-7702 Delegation]
+
+    --&gt; C[GhostShard]
+
+    C --&gt; D[Native Transfer]
+
+    C --&gt; E[ERC20 Transfer]
+
+    C --&gt; F[ERC721 Transfer]</code></pre>
+<p>The shard itself remains the asset owner. GhostShard merely provides executable logic when temporarily delegated through EIP-7702.</p>
+<h4 id="design-principles">Design Principles</h4>
+<ol>
+<li><strong>Minimal execution surface</strong> — no announcement handling, sponsorship logic, ownership tracking, upgrade mechanisms, or administrative controls.</li>
+<li><strong>Router-only authority</strong> — only GhostRouter may invoke shard transfer functions.</li>
+<li><strong>Asset-specific execution</strong> — transfer paths are specialized for each supported asset type.</li>
+</ol>
+<h4 id="asset-transfer-responsibilities">Asset Transfer Responsibilities</h4>
+<table>
+<thead>
+<tr>
+<th>Asset Type</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Native ETH</td>
+<td>Transfer value</td>
+</tr>
+<tr>
+<td>ERC-20</td>
+<td>Transfer fungible tokens</td>
+</tr>
+<tr>
+<td>ERC-721</td>
+<td>Transfer non-fungible tokens</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Native assets</strong> are transferred directly from the shard balance using a low-level call that forwards all remaining gas, ensuring compatibility with contract recipients.</p>
+<p><strong>ERC-20 assets</strong> are transferred through direct token contract invocation, supporting both standard and non-standard token implementations.</p>
+<p><strong>ERC-721 assets</strong> are transferred from the shard address to the recipient through the NFT contract's transfer interface. The shard must already own the token being transferred.</p>
+<h4 id="receiving-assets">Receiving Assets</h4>
+<p>A shard may receive assets at any time, including:</p>
+<ul>
+<li>Direct ETH transfers.</li>
+<li>ERC-20 token transfers.</li>
+<li>ERC-721 token transfers.</li>
+<li>Stealth payments.</li>
+</ul>
+<p>Because shards are ordinary EVM addresses, no special deposit logic is required. Assets remain dormant within the shard until consumed by a future mesh transaction.</p>
+<hr />
+<h3 id="633-security-boundaries">6.3.3 Security Boundaries</h3>
+<p>GhostRouter and GhostShard deliberately separate coordination from asset movement.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GhostRouter</td>
+<td>Validation, authorization, announcements, settlement</td>
+</tr>
+<tr>
+<td>GhostShard</td>
+<td>Asset movement only</td>
+</tr>
+</tbody>
+</table>
+<p>The router determines <strong>whether</strong> a transfer may occur.</p>
+<p>GhostShard determines <strong>how</strong> that transfer is executed.</p>
+<p>This separation keeps shard implementations extremely small while centralizing protocol-critical validation inside a single audited execution coordinator.</p>
+<h4 id="immutable-router-authority">Immutable Router Authority</h4>
+<p>The router address is fixed during deployment and cannot be modified.</p>
+<p>This prevents execution from being redirected toward a malicious coordinator.</p>
+<h4 id="no-independent-execution">No Independent Execution</h4>
+<p>GhostShard cannot initiate transfers independently.</p>
+<p>All execution must originate from a validated router invocation, preventing shards from bypassing protocol-level safeguards.</p>
+<h4 id="atomic-failure-propagation">Atomic Failure Propagation</h4>
+<p>GhostShard never handles failures locally.</p>
+<p>Any failed transfer propagates back to the router, causing the entire mesh transaction to revert.</p>
+<p>As a result, execution remains atomic: either all transfers succeed or no state changes occur.</p>
+<hr />
+<h3 id="634-core-invariants">6.3.4 Core Invariants</h3>
+<p>GhostRouter enforces the following protocol invariants:</p>
+<ol>
+<li><strong>Single-Spend Protection</strong> — a shard may be consumed at most once.</li>
+<li><strong>Atomic Discovery</strong> — announcements and transfers succeed or fail together.</li>
+<li><strong>Authorization Correctness</strong> — only authorized shard owners may initiate transfers.</li>
+<li><strong>Delegation Integrity</strong> — delegated implementations must match authorized implementations.</li>
+<li><strong>Bounded Settlement</strong> — gas reimbursement cannot exceed prefunded limits.</li>
+</ol>
+<p>These invariants hold regardless of relayer behavior, transaction ordering, or sponsorship configuration.</p>
+<h3 id="64-transaction-construction">6.4 Transaction Construction</h3>
+<p>Before a mesh transaction can be executed, the SDK must determine which shards to consume, how their balances should be redistributed, and how the resulting transaction should be encoded for execution.</p>
+<p>Transaction construction consists of three stages:</p>
+<ol>
+<li><strong>Coin Selection</strong> — selecting input shards and determining output allocations.</li>
+<li><strong>Compression</strong> — reducing long-term shard fragmentation during normal transaction activity.</li>
+<li><strong>Mesh Assembly</strong> — encoding the selected inputs and outputs into an atomic EIP-7702 transaction.</li>
+</ol>
+<p>Together, these stages transform a set of independent shards into a single executable transaction while preserving privacy, efficiency, and atomicity.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Wallet Shards]
+
+    --&gt; B[Coin Selection]
+
+    --&gt; C[Compression Selection]
+
+    --&gt; D[Allocation Engine]
+
+    --&gt; E[Output Splitting]
+
+    --&gt; F[Announcement Generation]
+
+    --&gt; G[Authorization Generation]
+
+    --&gt; H[Mesh Transaction]
+
+    --&gt; I[EIP-7702 Execution]</code></pre>
+<p>The transaction construction pipeline converts a fragmented shard set into a single executable mesh transaction. Each stage contributes either privacy, efficiency, or fragmentation control before execution occurs on-chain.</p>
+<hr />
+<h3 id="641-coin-selection">6.4.1 Coin Selection</h3>
+<p>Coin selection determines which shards participate in a transaction and how their balances are distributed across payment and change outputs.</p>
+<p>Unlike traditional UTXO systems, GhostShard coin selection is designed not only to satisfy a payment amount, but also to preserve privacy and improve long-term wallet health.</p>
+<h4 id="objectives">Objectives</h4>
+<p>Coin selection simultaneously pursues three goals:</p>
+<table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Privacy</td>
+<td>Prevent observers from inferring payment relationships from transaction structure</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>Minimize unnecessary inputs and execution costs</td>
+</tr>
+<tr>
+<td>Compression</td>
+<td>Reduce shard fragmentation during normal transaction activity</td>
+</tr>
+</tbody>
+</table>
+<h4 id="selection-strategy">Selection Strategy</h4>
+<p>The coin-selection engine follows a randomized, fingerprint-resistant strategy.</p>
+<p><strong>Step 1 — Candidate Selection</strong></p>
+<p>The wallet filters its shard pool to shards holding the required asset type and removes empty shards.</p>
+<p>The resulting candidate set is shuffled using a cryptographically secure random number generator.</p>
+<p><strong>Step 2 — Payment Coverage</strong></p>
+<p>Shards are accumulated until the selected balance is sufficient to satisfy the payment amount and dust constraints.</p>
+<p><strong>Step 3 — Compression Inclusion</strong></p>
+<p>Additional shards may be selected for compression purposes, allowing wallet fragmentation to be reduced opportunistically during normal transactions.</p>
+<p>The compression strategy is described in Section 6.4.2.</p>
+<p><strong>Step 4 — Capacity Allocation</strong></p>
+<p>The engine computes a safe allocation for each selected shard, ensuring that no shard contributes more value than it controls.</p>
+<p><strong>Step 5 — Randomized Distribution</strong></p>
+<p>Payment value is distributed across multiple shards using randomized allocations.</p>
+<p>The final allocation phase deliberately avoids a deterministic "cleanup shard" pattern that could reveal the exact payment amount.</p>
+<p><strong>Step 6 — Output Splitting</strong></p>
+<p>Payment outputs and change outputs are further divided into multiple randomized allocations.</p>
+<p>This creates the many-to-many transaction structure that forms the basis of GhostShard's execution model.</p>
+<h4 id="dust-protection">Dust Protection</h4>
+<p>Every participating shard must produce both:</p>
+<ul>
+<li>A payment contribution.</li>
+<li>A change contribution.</li>
+</ul>
+<p>The protocol therefore enforces a minimum dust threshold to prevent the creation of economically unusable outputs.</p>
+<h4 id="fingerprint-resistance">Fingerprint Resistance</h4>
+<p>The construction process avoids deterministic transaction patterns by:</p>
+<ul>
+<li>Randomizing shard selection order.</li>
+<li>Randomizing payment allocations.</li>
+<li>Randomizing output counts.</li>
+<li>Avoiding final-shard cleanup behavior.</li>
+<li>Shuffling command execution order.</li>
+</ul>
+<p>As a result, observers cannot reliably distinguish payment inputs from non-payment inputs.</p>
+<hr />
+<h3 id="642-compression">6.4.2 Compression</h3>
+<p>Compression is the mechanism used to bound long-term wallet fragmentation.</p>
+<p>Because every received payment creates a new shard, wallet shard counts naturally increase over time. Without intervention, transaction costs and local wallet state would grow indefinitely.</p>
+<p>Compression reduces this growth by consuming additional shards during ordinary transactions and consolidating their balances into fewer outputs.</p>
+<h4 id="fragmentation-growth">Fragmentation Growth</h4>
+<p>Consider a user who receives 100 independent payments.</p>
+<p>Without compression:</p>
+<ul>
+<li>100 deposits create 100 shards.</li>
+<li>Future transactions require increasingly large input sets.</li>
+<li>Execution costs increase with wallet fragmentation.</li>
+</ul>
+<p>Compression counteracts this process by gradually reducing shard count whenever transactions are constructed.</p>
+<h4 id="compression-strategy">Compression Strategy</h4>
+<p>During coin selection, the SDK may include additional shards beyond those strictly required for payment.</p>
+<p>These shards are consumed alongside payment inputs and their balances are redistributed into the transaction's output set.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Payment Inputs]
+    B[Compression Inputs]
+
+    A --&gt; C[Mesh Transaction]
+    B --&gt; C
+
+    C --&gt; D[Consolidated Outputs]</code></pre>
+<p>Compression therefore occurs naturally during normal wallet activity and requires no dedicated maintenance transaction.</p>
+<h4 id="compression-scaling">Compression Scaling</h4>
+<p>The number of compression shards grows sublinearly with wallet size.</p>
+<table>
+<thead>
+<tr>
+<th>Wallet Size</th>
+<th>Compression Shards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\leq 3\)</span></td>
+<td>0</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\leq 100\)</span></td>
+<td><span class="arithmatex">\(\sim \sqrt{n}/2\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\leq 500\)</span></td>
+<td>5--10</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(&gt; 500\)</span></td>
+<td>8--15</td>
+</tr>
+</tbody>
+</table>
+<p>A hard cap prevents compression from dominating transaction costs.</p>
+<h4 id="privacy-benefits">Privacy Benefits</h4>
+<p>Compression provides several secondary privacy benefits.</p>
+<p><strong>Wallet Size Obfuscation</strong></p>
+<p>Observers cannot infer total wallet size from the number of inputs participating in a transaction.</p>
+<p><strong>Amount Obfuscation</strong></p>
+<p>Additional compression inputs increase total transaction value, making it difficult to distinguish payment value from consolidation value.</p>
+<p><strong>Output Ambiguity</strong></p>
+<p>Compression outputs are indistinguishable from payment outputs once the transaction is constructed.</p>
+<p>As a result, observers cannot reliably identify which shards are payment and which are for consolidation.</p>
+<h4 id="atomicity">Atomicity</h4>
+<p>Compression occurs within the same atomic transaction as payment execution.</p>
+<p>If execution fails:</p>
+<ul>
+<li>No shards are consumed.</li>
+<li>No compression occurs.</li>
+<li>No state changes are applied.</li>
+</ul>
+<p>Compression therefore inherits the same atomicity guarantees as ordinary transfers.</p>
+<hr />
+<h3 id="643-mesh-transactions">6.4.3 Mesh Transactions</h3>
+<p>A mesh transaction is the fundamental execution unit of the GhostShard protocol.</p>
+<p>It is a single EIP-7702 transaction that atomically:</p>
+<ul>
+<li>Consumes multiple input shards.</li>
+<li>Creates multiple output stealth addresses.</li>
+<li>Publishes ERC-5564 announcements.</li>
+<li>Transfers assets between participants.</li>
+</ul>
+<p>The result is a many-to-many transaction structure with no deterministic relationship between inputs and outputs.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    subgraph Inputs
+        S1[Shard A]
+        S2[Shard B]
+        S3[Shard C]
+        S4[Shard D]
+    end
+
+    subgraph Mesh
+        M[GhostShard Mesh Transaction]
+    end
+
+    subgraph Outputs
+        O1[Recipient 1]
+        O2[Recipient 2]
+        O3[Change 1]
+        O4[Change 2]
+        O5[Change 3]
+    end
+
+    S1 --&gt; M
+    S2 --&gt; M
+    S3 --&gt; M
+    S4 --&gt; M
+
+    M --&gt; O1
+    M --&gt; O2
+    M --&gt; O3
+    M --&gt; O4
+    M --&gt; O5</code></pre>
+<p>Unlike a traditional transfer, no output is funded by a single identifiable input. Every output may contain value originating from multiple shards, while every shard may contribute value to multiple outputs. The observable transaction therefore forms a many-to-many value graph rather than a one-to-one transfer.</p>
+<h4 id="value-redistribution">Value Redistribution</h4>
+<p>Coin selection and allocation redistribute value across both payment and change outputs.</p>
+<pre class="mermaid"><code>flowchart TD
+
+    A[Shard A]
+    B[Shard B]
+    C[Shard C]
+
+    A --&gt; M
+    B --&gt; M
+    C --&gt; M
+
+    M[Allocation Engine]
+
+    M --&gt; P1[Recipient Output 1]
+    M --&gt; P2[Recipient Output 2]
+
+    M --&gt; C1[Change Output 1]
+    M --&gt; C2[Change Output 2]
+    M --&gt; C3[Change Output 3]
+
+    M --&gt; AN[ERC-5564 Announcements]</code></pre>
+<p>Because both payment and change outputs emerge from the same redistribution process, observers cannot reliably determine which outputs represent payments and which represent wallet-controlled change.</p>
+<h4 id="structure">Structure</h4>
+<p>A mesh transaction consists of three payloads.</p>
+<h5 id="authorization-list">Authorization List</h5>
+<p>Each input shard contributes an EIP-7702 authorization.</p>
+<p>Every authorization delegates execution to the GhostShard implementation contract.</p>
+<div class="highlight"><pre><span></span><code>authorizationList = [
+    auth_1,
+    auth_2,
+    ...
+    auth_n
+]
+</code></pre></div>
+<h5 id="transfer-commands">Transfer Commands</h5>
+<p>Transfer commands describe the asset movements to be executed.</p>
+<p>Each command specifies:</p>
+<ul>
+<li>Source shard.</li>
+<li>Asset type.</li>
+<li>Token address.</li>
+<li>Destination stealth address.</li>
+<li>Transfer amount or token identifier.</li>
+<li>Shard authorization signature.</li>
+</ul>
+<h5 id="announcements">Announcements</h5>
+<p>Each output stealth address receives a corresponding ERC-5564 announcement containing:</p>
+<ul>
+<li>The stealth address.</li>
+<li>The ephemeral public key.</li>
+<li>Encrypted metadata.</li>
+</ul>
+<p>Announcements enable recipients to discover outputs during future scans.</p>
+<h4 id="execution-semantics">Execution Semantics</h4>
+<p>Mesh transactions execute atomically.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[EIP-7702 Delegations]
+
+    --&gt; B[Pre-scan Validation]
+
+    --&gt; C[Announcement Preparation]
+
+    --&gt; D[Asset Transfers]
+
+    --&gt; E[Settlement]</code></pre>
+<p>Execution proceeds as follows:</p>
+<ol>
+<li>The EVM applies EIP-7702 delegations.</li>
+<li>GhostRouter performs pre-scan validation and shard-spend checks.</li>
+<li>Announcements are prepared and queued.</li>
+<li>Asset transfers execute.</li>
+<li>Settlement finalizes the transaction state.</li>
+</ol>
+<p>If any step fails, the entire transaction reverts (apart from the EIP-7702 delegation itself).</p>
+<p>No shards are consumed, no announcements are emitted, and no assets move.</p>
+<h4 id="why-mesh">Why "Mesh"</h4>
+<p>The term <em>mesh</em> refers to the transaction's many-to-many structure.</p>
+<p>Unlike traditional transfers:</p>
+<ul>
+<li>Multiple inputs may fund multiple outputs.</li>
+<li>Multiple inputs may contribute to a single recipient.</li>
+<li>A single input may contribute to multiple outputs.</li>
+</ul>
+<p>There is no observable one-to-one mapping between inputs and outputs.</p>
+<p>This combinatorial ambiguity is a core source of privacy within the protocol.</p>
+<h4 id="command-fusion_1">Command Fusion</h4>
+<p>Before final assembly, compatible transfer commands may be merged.</p>
+<p>Commands sharing the same:</p>
+<ul>
+<li>Source shard</li>
+<li>Asset type</li>
+<li>Token</li>
+<li>Recipient</li>
+</ul>
+<p>can be fused into a single command.</p>
+<p>This reduces:</p>
+<ul>
+<li>Signature verification overhead.</li>
+<li>Transfer execution overhead.</li>
+<li>Total transaction gas cost.</li>
+</ul>
+<p>ERC-721 transfers are excluded because token identifiers cannot be aggregated.</p>
+<h4 id="ordering-resistance">Ordering Resistance</h4>
+<p>The SDK randomizes command ordering before submission.</p>
+<p>Announcements inherit this randomized ordering.</p>
+<p>Consequently, observers cannot distinguish payment outputs from change outputs based solely on transaction position.</p>
+<h4 id="failure-semantics">Failure Semantics</h4>
+<p>Mesh transactions are atomic.</p>
+<p>If execution fails:</p>
+<ul>
+<li>Shard consumption reverts.</li>
+<li>Asset transfers revert.</li>
+<li>Announcement publication reverts.</li>
+<li>Output creation reverts.</li>
+</ul>
+<p>Only gas consumed before the revert remains spent.</p>
+<p>No partial state transitions can occur.</p>
+<h2 id="65-shard-authorization-model">6.5 Shard Authorization Model</h2>
+<p>GhostShard requires three independent authorization layers before a mesh transaction can execute:</p>
+<ol>
+<li><strong>EIP-7702 delegation</strong>, which authorizes executable code on each shard.</li>
+<li><strong>Multi-authorization execution</strong>, which enables multiple shards to participate in a single atomic transaction.</li>
+<li><strong>Transfer authorization</strong>, which authorizes specific asset movements from each shard.</li>
+</ol>
+<p>Together, these layers ensure that execution authority, transaction participation, and asset transfers are independently validated.</p>
+<hr />
+<h3 id="651-eip-7702-delegation">6.5.1 EIP-7702 Delegation</h3>
+<p>Before a shard can participate in a mesh transaction, it must temporarily delegate execution to the GhostShard implementation contract.</p>
+<h4 id="authorization-creation">Authorization Creation</h4>
+<p>For each input shard, the SDK constructs an authorization tuple:</p>
+<div class="arithmatex">\[
+(\text{chainId}, \text{implementation}, \text{nonce})
+\]</div>
+<p>and signs it using the shard's private key.</p>
+<p>The authorization digest is computed as:</p>
+<div class="arithmatex">\[
+H_{\text{7702}}=\operatorname{Keccak256}
+\left(
+0x05
+;|;
+\operatorname{RLP}
+(
+\text{chainId},
+\text{implementation},
+\text{nonce}
+)
+\right)
+\]</div>
+<p>where (0x05) is the EIP-7702 transaction type prefix.</p>
+<p>The resulting signature ((yParity, r, s)) is included in the transaction's authorization list.</p>
+<h4 id="fixed-nonce-model">Fixed Nonce Model</h4>
+<p>GhostShard adopts a UTXO-style ownership model in which every shard may be consumed at most once.</p>
+<p>As a result,  for v0 authorization nonces remain permanently fixed at:</p>
+<div class="arithmatex">\[
+\text{nonce} = 0
+\]</div>
+<p>Replay protection is provided by the router's permanent spent-state tracking rather than by sequential account nonces.</p>
+<h4 id="on-chain-processing">On-Chain Processing</h4>
+<p>When the EIP-7702 transaction is received, the EVM processes the authorization list before executing the transaction body.</p>
+<p>For each authorization:</p>
+<ol>
+<li>Verify the authorization signature.</li>
+<li>Recover the shard address.</li>
+<li>Install delegated code</li>
+<li>Continue to the next authorization.</li>
+</ol>
+<p>After authorization processing completes, every participating shard executes using the delegated GhostShard implementation.</p>
+<h4 id="delegation-persistence">Delegation Persistence</h4>
+<p>Delegations remain installed until explicitly replaced or cleared.</p>
+<p>GhostShard does not require delegation cleanup because spent shards are permanently invalidated through router-enforced spent-state tracking.</p>
+<p>This eliminates the need for an additional cleanup transaction and reduces overall execution costs.</p>
+<hr />
+<h3 id="652-multi-authorization-execution">6.5.2 Multi-Authorization Execution</h3>
+<p>A mesh transaction may consume multiple shards simultaneously.</p>
+<p>To support this, a single EIP-7702 transaction carries one authorization per input shard.</p>
+<p>All authorizations are processed before execution begins, enabling atomic multi-shard execution without requiring specialized bundler infrastructure or account-abstraction entry points.</p>
+<h4 id="authorization-structure">Authorization Structure</h4>
+<div class="highlight"><pre><span></span><code><span class="kt">struct</span><span class="w"> </span><span class="nv">Authorization</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">address</span><span class="w"> </span><span class="nv">targetAddress</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint32</span><span class="w"> </span><span class="nv">chainId</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint32</span><span class="w"> </span><span class="nv">nonce</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8</span><span class="w"> </span><span class="nv">yParity</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bytes32</span><span class="w"> </span><span class="nv">r</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bytes32</span><span class="w"> </span><span class="nv">s</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Every authorization delegates to the same GhostShard implementation contract, while each authorization is signed by a different shard private key.</p>
+<h4 id="transient-storage-deduplication">Transient Storage Deduplication</h4>
+<p>A single shard may appear in multiple transfer commands within the same mesh transaction.</p>
+<p>For example, one shard may fund several payment outputs and several change outputs simultaneously.</p>
+<p>To prevent false double-spend detection, GhostRouter uses EIP-1153 transient storage to distinguish:</p>
+<ul>
+<li>shards already consumed in a previous transaction; and</li>
+<li>shards already processed within the current transaction.</li>
+</ul>
+<p>The first occurrence of a shard performs permanent spent-state validation.</p>
+<p>Subsequent occurrences within the same transaction are permitted through transient tracking.</p>
+<p>This allows a shard to participate in multiple transfer commands while preserving global single-spend guarantees.</p>
+<h4 id="authorization-uniformity">Authorization Uniformity</h4>
+<p>During execution, the router verifies that each shard's delegated implementation matches the implementation authorized by the corresponding EIP-7702 authorization.</p>
+<p>This prevents delegated code substitution and guarantees execution consistency across all participating shards.</p>
+<hr />
+<h3 id="653-transfer-authorization">6.5.3 Transfer Authorization</h3>
+<p>Delegation authorizes code execution.</p>
+<p>Transfer authorization authorizes the specific movement of assets.</p>
+<p>Every transfer command is signed independently using the shard's private key under EIP-191.</p>
+<h4 id="command-structure">Command Structure</h4>
+<div class="highlight"><pre><span></span><code><span class="kt">struct</span><span class="w"> </span><span class="nv">TransferCommand</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">address</span><span class="w"> </span><span class="nv">shard</span><span class="p">;</span>
+<span class="w">    </span>AssetType<span class="w"> </span>assetType<span class="p">;</span>
+<span class="w">    </span><span class="kt">address</span><span class="w"> </span><span class="nv">token</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">address</span><span class="w"> </span><span class="nv">to</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint256</span><span class="w"> </span><span class="nv">value</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bytes</span><span class="w"> </span><span class="nv">signature</span><span class="p">;</span>
+<span class="w">    </span>Authorization<span class="w"> </span>authorization<span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Each command represents a single asset transfer originating from a specific shard.</p>
+<h4 id="signature-construction">Signature Construction</h4>
+<p>The SDK constructs a transaction-specific authorization digest:</p>
+<div class="arithmatex">\[
+H_{\text{cmd}}=\operatorname{Keccak256}
+\Big(
+\text{chainId},
+\text{router},
+\text{shard},
+\text{assetType},
+\text{token},
+\text{recipient},
+\text{value},
+\text{announcements}
+\Big)
+\]</div>
+<p>The shard private key signs this digest using EIP-191.</p>
+<h4 id="announcement-binding">Announcement Binding</h4>
+<p>The complete announcement set is included in the signed payload.</p>
+<p>As a result, a valid transfer authorization is inseparable from the stealth addresses and encrypted metadata created during transaction construction.</p>
+<p>An attacker cannot modify announcement data, substitute recipients, or redirect outputs without invalidating the signature.</p>
+<h4 id="domain-separation">Domain Separation</h4>
+<p>The inclusion of:</p>
+<ul>
+<li><code>chainId</code>, and</li>
+<li><code>router</code></li>
+</ul>
+<p>provides domain separation.</p>
+<p>This prevents:</p>
+<ul>
+<li>cross-chain replay attacks;</li>
+<li>cross-router replay attacks; and</li>
+<li>accidental interpretation as a valid Ethereum transaction.</li>
+</ul>
+<h4 id="on-chain-verification">On-Chain Verification</h4>
+<p>During execution, GhostRouter performs the following validation steps:</p>
+<ol>
+<li>Reconstruct the command digest.</li>
+<li>Apply the EIP-191 message prefix.</li>
+<li>Recover the signing address.</li>
+<li>Verify that the recovered address equals the command's shard address.</li>
+</ol>
+<p>If verification fails, execution reverts immediately.</p>
+<h4 id="command-fusion_2">Command Fusion</h4>
+<p>After transaction construction, commands sharing the same:</p>
+<div class="arithmatex">\[
+(\text{shard},\ \text{assetType},\ \text{token},\ \text{recipient})
+\]</div>
+<p>may be merged into a single command by summing transfer amounts.</p>
+<p>Fusion reduces signature verification costs and transfer overhead while preserving execution semantics.</p>
+<p>ERC-721 commands are excluded from fusion because token identifiers are non-additive.</p>
+<p>All signatures are produced after fusion, ensuring that the final aggregated transfer amount is cryptographically authorized.</p>
+<h2 id="66-sponsored-execution">6.6 Sponsored Execution</h2>
+<p>GhostShard supports sponsored execution, allowing users to submit transactions without maintaining a native gas balance.</p>
+<p>Execution sponsorship is provided through two cooperating entities:</p>
+<ul>
+<li><strong>Paymasters</strong>, which authorize and fund transaction execution.</li>
+<li><strong>Relayers</strong>, which broadcast transactions and assume execution risk.</li>
+</ul>
+<p>Together, these components enable gas abstraction while preserving the protocol's trust-minimized execution model.</p>
+<hr />
+<h3 id="661-paymaster-authorization">6.6.1 Paymaster Authorization</h3>
+<p>Before a transaction can be relayed, a paymaster must explicitly approve sponsorship.</p>
+<p>This approval takes the form of a signed commitment that binds the sponsorship to a specific execution context.</p>
+<h4 id="sponsorship-flow">Sponsorship Flow</h4>
+<pre class="mermaid"><code>sequenceDiagram
+
+    participant SDK
+    participant Paymaster
+
+    SDK-&gt;&gt;Paymaster: Bundle + User Authorization
+
+    Paymaster-&gt;&gt;Paymaster: Verify User
+
+    Paymaster-&gt;&gt;Paymaster: Double Simulation
+
+    Paymaster-&gt;&gt;Paymaster: Construct Sponsorship Hash
+
+    Paymaster--&gt;&gt;SDK: Signed Sponsorship Quote</code></pre>
+<p>The process proceeds as follows:</p>
+<ol>
+<li>The SDK submits the completed bundle to a paymaster.</li>
+<li>The paymaster verifies user eligibility.</li>
+<li>The paymaster executes Double Simulation to estimate execution costs.</li>
+<li>The paymaster computes a sponsorship commitment.</li>
+<li>The paymaster signs the commitment and returns a sponsorship quote.</li>
+</ol>
+<h4 id="sponsorship-commitment">Sponsorship Commitment</h4>
+<p>The sponsorship hash commits to the complete execution context:</p>
+<div class="arithmatex">\[
+H_{\text{paymaster}}=\operatorname{Keccak256}
+\Big(
+\text{chainId},
+\text{router},
+\text{commandsHash},
+\text{announcementsHash},
+\text{validUntil},
+\text{limitsHash}
+\Big)
+\]</div>
+<p>The paymaster signs this hash using EIP-191.</p>
+<p>Any modification to the execution context invalidates the sponsorship.</p>
+<h4 id="signature-scope">Signature Scope</h4>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chainId</code></td>
+<td>Prevents cross-chain replay</td>
+</tr>
+<tr>
+<td><code>router</code></td>
+<td>Prevents cross-contract replay</td>
+</tr>
+<tr>
+<td><code>commandsHash</code></td>
+<td>Prevents command modification</td>
+</tr>
+<tr>
+<td><code>announcementsHash</code></td>
+<td>Prevents announcement modification</td>
+</tr>
+<tr>
+<td><code>validUntil</code></td>
+<td>Limits sponsorship lifetime</td>
+</tr>
+<tr>
+<td><code>limitsHash</code></td>
+<td>Prevents gas-limit modification</td>
+</tr>
+</tbody>
+</table>
+<h4 id="on-chain-verification_1">On-Chain Verification</h4>
+<p>Before execution begins, GhostRouter validates the sponsorship by:</p>
+<ol>
+<li>Verifying the sponsorship has not expired.</li>
+<li>Reconstructing the sponsorship hash.</li>
+<li>Recovering the signer.</li>
+<li>Verifying signer ownership.</li>
+</ol>
+<p>Execution proceeds only if all checks succeed.</p>
+<h4 id="user-authorization">User Authorization</h4>
+<p>Paymasters may impose arbitrary sponsorship policies.</p>
+<p>The reference implementation uses an allowlist-based model in which users must first obtain sponsorship approval from the paymaster service.</p>
+<p>Importantly, paymaster approval does not grant spending authority.</p>
+<p>Even a compromised paymaster cannot move user assets because valid shard signatures remain mandatory for every transfer.</p>
+<hr />
+<h3 id="662-relayer-escrow-accounting">6.6.2 Relayer Escrow Accounting</h3>
+<p>Once a relayer accepts a sponsored transaction, the associated paymaster deposit becomes economically committed before on-chain settlement occurs.</p>
+<p>To prevent over-allocation of sponsorship funds, relayers maintain an internal escrow accounting system.</p>
+<h4 id="in-flight-debt-tracking">In-Flight Debt Tracking</h4>
+<p>For each paymaster, the relayer tracks the worst-case cost of all pending transactions:</p>
+<div class="arithmatex">\[
+\text{InFlightDebt}=\sum
+\text{WorstCaseCost}_i
+\]</div>
+<p>This value represents sponsorship capacity that has been reserved but not yet settled on-chain.</p>
+<h4 id="acceptance-rule">Acceptance Rule</h4>
+<p>Before accepting a transaction, the relayer verifies:</p>
+<div class="arithmatex">\[
+\text{AvailableCapacity}=\text{Deposit}-\text{InFlightDebt}
+\]</div>
+<p>and requires:</p>
+<div class="arithmatex">\[
+\text{AvailableCapacity}
+\ge
+\text{WorstCaseCost}
+\]</div>
+<p>where:</p>
+<div class="arithmatex">\[
+\text{WorstCaseCost}=(
+G_{\text{verification}}
++
+G_{\text{execution}}
++
+G_{\text{preVerification}}
+)
+\times
+\text{gasPrice}
+\]</div>
+<p>Transactions that exceed available capacity are rejected.</p>
+<h4 id="escrow-guarantees">Escrow Guarantees</h4>
+<p>This mechanism provides two important guarantees:</p>
+<ol>
+<li><strong>No sponsorship over-commitment.</strong></li>
+<li><strong>No concurrent double-allocation of paymaster deposits.</strong></li>
+</ol>
+<p>A relayer can never reserve more sponsorship capacity than is currently available.</p>
+<h4 id="escrow-release">Escrow Release</h4>
+<p>Reserved capacity is released once execution completes.</p>
+<p>The relayer observes the transaction receipt, determines the final settlement outcome, and removes the corresponding reservation from the in-flight debt tracker.</p>
+<p>If confirmation is not observed within a predefined timeout window, the reservation is released automatically.</p>
+<h4 id="withdrawal-race-conditions">Withdrawal Race Conditions</h4>
+<p>A paymaster may withdraw funds after sponsorship approval but before execution.</p>
+<p>In such cases, the router's on-chain deposit checks remain authoritative.</p>
+<p>If insufficient funds remain available, execution reverts before settlement occurs.</p>
+<hr />
+<h3 id="663-gas-settlement">6.6.3 Gas Settlement</h3>
+<p>Gas settlement is the final stage of sponsored execution.</p>
+<p>After mesh execution completes, GhostRouter reconciles actual gas consumption against the prefunded sponsorship amount.</p>
+<h4 id="prefunding">Prefunding</h4>
+<p>Before execution begins, the router reserves the maximum potential execution cost:</p>
+<div class="arithmatex">\[
+\text{Prefund}=(
+G_{\text{verification}}
++
+G_{\text{execution}}
++
+G_{\text{preVerification}}
+)
+\times
+\text{gasPrice}
+\]</div>
+<p>This amount is temporarily deducted from the sponsoring paymaster's deposit.</p>
+<h4 id="cost-measurement">Cost Measurement</h4>
+<p>After execution completes, the router computes actual gas consumption:</p>
+<div class="arithmatex">\[
+\text{TotalGasUsed}=(
+G_{\text{start}}-G_{\text{end}}
+)
++
+G_{\text{overhead}}
++
+G_{\text{preVerification}}
+\]</div>
+<p>The corresponding settlement cost is:</p>
+<div class="arithmatex">\[
+\text{TotalGasCost}=\text{TotalGasUsed}
+\times
+\text{gasPrice}
+\]</div>
+<h4 id="settlement-bound">Settlement Bound</h4>
+<p>Settlement is capped by the prefunded amount:</p>
+<div class="arithmatex">\[
+\text{TotalGasCost}
+\le
+\text{Prefund}
+\]</div>
+<p>A paymaster can never lose more than the amount reserved prior to execution.</p>
+<h4 id="surplus-recovery">Surplus Recovery</h4>
+<p>Unused sponsorship capacity is returned to the paymaster:</p>
+<p>$$
+\text{Refund}=\text{Prefund}</p>
+<p>\text{TotalGasCost}
+$$</p>
+<p>This mechanism prevents overcharging while allowing conservative gas estimation.</p>
+<h4 id="relayer-compensation">Relayer Compensation</h4>
+<p>After settlement is finalized, the relayer receives reimbursement equal to the measured execution cost.</p>
+<p>Settlement follows a strict checks-effects-interactions ordering:</p>
+<ol>
+<li>Validate execution.</li>
+<li>Update accounting state.</li>
+<li>Compute refunds.</li>
+<li>Compensate the relayer.</li>
+</ol>
+<p>This prevents re-entrancy during settlement.</p>
+<h4 id="execution-records">Execution Records</h4>
+<p>Every execution produces a settlement record containing:</p>
+<ul>
+<li>Relayer identity</li>
+<li>Paymaster identity</li>
+<li>Total gas consumed</li>
+<li>Total gas cost</li>
+<li>Inner execution metrics</li>
+<li>Execution status</li>
+<li>Revert information (if applicable)</li>
+</ul>
+<p>These records provide an auditable history of sponsored execution.</p>
+<h4 id="failed-execution">Failed Execution</h4>
+<h4 id="failed-execution_1">Failed Execution</h4>
+<p>Inner mesh execution may fail for several reasons:</p>
+<ul>
+<li>A shard has already been spent.</li>
+<li>A shard signature is invalid.</li>
+<li>Transfer validation fails.</li>
+<li>Asset transfer execution fails.</li>
+<li>Announcement validation fails.</li>
+</ul>
+<p>When this occurs:</p>
+<ul>
+<li>All transfer operations revert.</li>
+<li>All announcement operations revert.</li>
+<li>All spent-state updates revert.</li>
+<li>No user assets move.</li>
+<li>No new shards are created.</li>
+</ul>
+<p>However, the outer router execution continues.</p>
+<p>The router still measures gas consumption, performs settlement, refunds any unused prefund, and reimburses the relayer.</p>
+<p>As a result, failed execution remains economically chargeable.</p>
+<hr />
+<h3 id="sponsored-execution-guarantees">Sponsored Execution Guarantees</h3>
+<p>The sponsored execution system enforces four core properties:</p>
+<ol>
+<li><strong>Users may execute without maintaining a native gas balance.</strong></li>
+<li><strong>Paymasters retain explicit control over sponsorship approval.</strong></li>
+<li><strong>Relayers cannot over-allocate sponsorship deposits.</strong></li>
+<li><strong>Settlement is bounded by prefunded limits and fully auditable.</strong></li>
+</ol>
+<p>Together, these properties provide practical gas abstraction without requiring users to surrender custody or execution authority.</p>
+<h2 id="67-simulation-pipeline">6.7 Simulation Pipeline</h2>
+<p>GhostShard replaces heuristic gas estimation with a simulation-driven execution model.</p>
+<p>Before a transaction is approved or broadcast, both the paymaster and relayer independently simulate execution. This approach allows gas limits to be derived from actual protocol behavior rather than static estimates, improving accuracy while reducing the risk of underfunded execution.</p>
+<p>This section describes the Double Simulation engine used for gas estimation and the relayer-side simulation process used for execution validation.</p>
+<hr />
+<h3 id="671-double-simulation">6.7.1 Double Simulation</h3>
+<p>GhostShard v0 derives gas limits through native node simulation rather than heuristic gas formulas.</p>
+<h4 id="motivation">Motivation</h4>
+<p>Traditional gas estimators often rely on hardcoded models of the form:</p>
+<div class="highlight"><pre><span></span><code>gas =
+baseCost
++ perShardCost × shardCount
++ perCommandCost × commandCount
++ ...
+</code></pre></div>
+<p>Such approaches require protocol-specific gas accounting logic that must be maintained as contracts evolve, gas schedules change, and execution environments differ across networks.</p>
+<p>GhostShard aims to remain compatible with existing EVM infrastructure while avoiding unnecessary protocol complexity. Rather than maintaining custom estimation formulas, the protocol derives gas limits directly from node execution through simulation.</p>
+<p>This approach provides a simpler operational model, automatically adapts to future protocol upgrades, and captures chain-specific costs such as rollup data fees without requiring continual recalibration of estimation heuristics.</p>
+<h4 id="architecture">Architecture</h4>
+<p>The Double Simulation engine performs two independent simulations, one with state overrides.</p>
+<p><strong>Simulation 1 — Execution Simulation</strong></p>
+<p><div class="highlight"><pre><span></span><code>eth_call
+</code></pre></div>
+The Router returns the following:</p>
+<ul>
+<li>Inner mesh gas used $<span class="arithmatex">\((G_{\text{inner}})\)</span>$</li>
+<li>Contract level gas used $<span class="arithmatex">\((G_{\text{execution}})\)</span>$</li>
+</ul>
+<p>Measures pure EVM execution costs, including:</p>
+<ul>
+<li>Signature verification</li>
+<li>Delegation integrity checks</li>
+<li>Transient storage operations</li>
+<li>Asset transfer execution</li>
+<li>ERC-5564 announcement processing</li>
+</ul>
+<p><strong>Simulation 2 — Total Cost Simulation</strong></p>
+<p><div class="highlight"><pre><span></span><code>eth_estimateGas
+</code></pre></div>
+derives:</p>
+<p>The total node level gas $<span class="arithmatex">\((G_{\text{totalEstimate}})\)</span>$</p>
+<p>Measures the complete node-level transaction cost, including:</p>
+<ul>
+<li>EVM execution</li>
+<li>EIP-7702 authorization overhead</li>
+<li>Calldata costs</li>
+<li>L1 data fees on rollups(If applicable)</li>
+<li>Client-specific transaction overhead</li>
+</ul>
+<h4 id="gas-layer-separation">Gas Layer Separation</h4>
+<p>Combining the two simulations isolates the major gas components.</p>
+<p>Pre-verification overhead is derived as:</p>
+<div class="arithmatex">\[
+G_{\text{preVerification}}=G_{\text{totalEstimate}}-G_{\text{execution}}
+\]</div>
+<p>Verification overhead is derived as:</p>
+<div class="arithmatex">\[
+G_{\text{verification}}=G_{\text{execution}}-G_{\text{inner}}
+\]</div>
+<p>The execution gas limit is then computed as:</p>
+<div class="arithmatex">\[
+G_{\text{call}}=1.3
+\times
+G_{\text{inner}}
++
+40{,}000
+\]</div>
+<p>The 30% multiplier provides tolerance for minor execution variance, while the fixed buffer accounts for storage initialization and settlement overhead.</p>
+<h4 id="state-overrides">State Overrides</h4>
+<p>Both simulations execute against identical temporary state overrides.</p>
+<p><strong>Synthetic Relayer Balance</strong></p>
+<p>A temporary balance is assigned to the simulated relayer address, ensuring sponsorship checks cannot fail due to insufficient funds.</p>
+<p><strong>Delegation Overrides</strong></p>
+<p>Input shard accounts are temporarily assigned delegated runtime code:</p>
+<div class="highlight"><pre><span></span><code>0xef0100 || SHARD_IMPLEMENTATION
+</code></pre></div>
+<p>This reproduces the post-authorization execution environment without modifying chain state.</p>
+<h4 id="properties">Properties</h4>
+<p>The Double Simulation architecture provides several advantages.</p>
+<p><strong>Execution Accuracy</strong></p>
+<p>Gas limits are derived from actual execution behavior rather than heuristic assumptions.</p>
+<p><strong>Protocol Adaptability</strong></p>
+<p>Gas schedule changes automatically propagate into estimates without requiring protocol updates.</p>
+<p><strong>Rollup Compatibility</strong></p>
+<p>Network-specific costs such as calldata pricing and L1 settlement fees are captured automatically.</p>
+<p><strong>Deterministic Estimation</strong></p>
+<p>Paymasters and relayers execute the same simulation pipeline and therefore derive identical gas parameters.</p>
+<h4 id="limitations">Limitations</h4>
+<p>Simulation remains an approximation of future execution.</p>
+<p>Minor differences may arise from storage warming effects, state changes between simulation and inclusion, or client-specific execution details.</p>
+<p>The execution cushion is intended to absorb these variations.</p>
+<hr />
+<h3 id="672-relayer-simulation">6.7.2 Relayer Simulation</h3>
+<p>Before broadcasting a transaction, the relayer independently validates that execution is expected to succeed.</p>
+<p>This simulation serves as a relayer-side safety mechanism and is separate from paymaster gas estimation.</p>
+<h4 id="execution-validation">Execution Validation</h4>
+<p>The relayer performs an execution simulation using the same state-override environment employed by the Double Simulation engine.</p>
+<p>The simulation verifies that:</p>
+<ul>
+<li>Delegation integrity checks succeed.</li>
+<li>Sponsorship validation succeeds.</li>
+<li>Transfer signatures are valid.</li>
+<li>Mesh execution completes without reverting.</li>
+</ul>
+<p>Transactions that fail simulation are rejected before broadcast.</p>
+<p>This prevents relayers from submitting transactions that are known to fail.</p>
+<h4 id="fifo-scheduling">FIFO Scheduling</h4>
+<p>Accepted transactions are inserted into a first-in-first-out execution queue.</p>
+<p>Transactions are broadcast sequentially rather than concurrently.</p>
+<p>This design:</p>
+<ul>
+<li>Prevents relayer nonce conflicts.</li>
+<li>Simplifies sponsorship accounting.</li>
+<li>Eliminates relayer-side transaction reordering.</li>
+</ul>
+<p>Receipt tracking occurs asynchronously after broadcast.</p>
+<p>A background process monitors transaction confirmation and updates sponsorship accounting independently of queue execution.</p>
+<h4 id="private-transaction-submission">Private Transaction Submission</h4>
+<p>Transactions are broadcast through private RPC infrastructure whenever available.</p>
+<p>Private submission reduces exposure to public mempool observers and mitigates front-running and transaction-copying attacks.</p>
+<p>Examples include builder-connected RPC endpoints and private order-flow networks.</p>
+<h4 id="censorship-resistance">Censorship Resistance</h4>
+<p>Relayers are not trusted for liveness.</p>
+<p>A relayer may refuse to broadcast a transaction, delay execution, or selectively censor users.</p>
+<p>GhostShard mitigates these risks through multiple submission paths:</p>
+<ul>
+<li>Users may submit to multiple relayers simultaneously.</li>
+<li>Users may self-relay transactions directly.</li>
+<li>Users may resubmit transactions if expected inclusion does not occur.</li>
+</ul>
+<p>As a result, relayers can delay execution but cannot prevent users from eventually reaching the network.</p>
+<h4 id="relayer-protection">Relayer Protection</h4>
+<p>Relayer simulation serves a defensive purpose.</p>
+<p>By validating execution before broadcast, relayers avoid submitting transactions that would immediately fail validation.</p>
+<p>This reduces unnecessary network load, protects sponsorship capacity, and prevents avoidable execution failures from entering the relay queue.</p>
+<h2 id="68-chapter-summary">6.8 Chapter Summary</h2>
+<p>GhostShard executes transactions through atomic mesh execution built on EIP-7702 delegation.</p>
+<p>Transaction construction begins with coin selection, compression, and mesh assembly inside the SDK. Input shards authorize execution through EIP-7702 delegations and transfer signatures, while paymasters and relayers coordinate sponsored execution.</p>
+<p>On-chain, GhostRouter validates authorizations, verifies delegation integrity, coordinates announcements, executes transfers through delegated GhostShard implementations, and settles gas sponsorships. All execution occurs atomically: if any validation, announcement, or transfer fails, the entire transaction reverts.</p>
+<p>To support reliable sponsored execution, GhostShard employs simulation-driven gas estimation rather than heuristic gas models. Paymasters and relayers independently simulate transactions before approval and broadcast, ensuring that execution limits closely reflect actual network costs.</p>
+<p>Together, these components transform GhostShard's ownership model into an executable privacy-preserving transaction system while maintaining self-custody, atomicity, and compatibility with existing EVM infrastructure.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

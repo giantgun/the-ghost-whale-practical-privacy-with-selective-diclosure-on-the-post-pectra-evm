@@ -1,0 +1,4073 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.io/14-appendices/">
+      
+      
+        <link rel="prev" href="../13-conclusion/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Appendices - The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#14-appendices" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-header__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Appendices
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-nav__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-design-rationale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Rationale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-comparison-with-existing-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with Existing Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-system-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-cryptographic-foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cryptographic Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-execution-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-economic-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economic Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-privacy-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-compliance-and-selective-disclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance and Selective Disclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-security-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-performance-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-roadmap-and-future-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a1-deployment-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.1 Deployment Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a2-create2-salts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.2 CREATE2 Salts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a3-dust-thresholds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3 Dust Thresholds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a4-compression-caps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.4 Compression Caps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a5-transaction-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.5 Transaction Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a6-viewing-key-derivation-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6 Viewing Key Derivation Paths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a7-scheme-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.7 Scheme IDs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a8-asset-type-encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.8 Asset Type Encoding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a9-gas-settlement-constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.9 Gas Settlement Constants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b1-complete-transaction-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.1 Complete Transaction Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b2-measurement-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.2 Measurement Methodology
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b3-summary-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.3 Summary Statistics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="B.3 Summary Statistics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        By Asset Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#overall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b4-regression-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.4 Regression Models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b5-amortization-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.5 Amortization Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c1-cryptographic-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.1 Cryptographic Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c2-protocol-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.2 Protocol Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c3-out-of-scope-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3 Out-of-Scope Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c4-adversary-capability-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.4 Adversary Capability Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d1-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.1 Scenario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d2-transaction-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.2 Transaction Lifecycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="D.2 Transaction Lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-coin-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Coin Selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-allocation-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Allocation Engine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-stealth-address-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Stealth Address Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-announcement-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Announcement Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-authorization-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Authorization Generation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5 — Authorization Generation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eip-7702-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EIP-7702 Authorization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transfer-command-signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transfer Command Signature
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-command-fusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6 — Command Fusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-7-command-randomization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7 — Command Randomization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-8-paymaster-quote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8 — Paymaster Quote
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-9-relayer-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 9 — Relayer Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-10-on-chain-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 10 — On-Chain Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-11-post-execution-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 11 — Post-Execution Synchronization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 11 — Post-Execution Synchronization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bob
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d3-on-chain-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.3 On-Chain Visibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-e-erc-5564-announcement-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix E — ERC-5564 Announcement Format
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix E — ERC-5564 Announcement Format">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e1-meta-address-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.1 Meta-Address Format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e2-announcement-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.2 Announcement Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="E.2 Announcement Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plaintext-header-54-bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plaintext Header (54 bytes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encrypted-section-variable-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encrypted Section (Variable Length)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata Encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e3-view-tag-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.3 View Tag Filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e4-example-announcement-hex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.4 Example Announcement (Hex)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e5-announcement-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.5 Announcement Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e6-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.6 Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-f-glossary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix F — Glossary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix F — Glossary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cryptographic-primitives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cryptographic Primitives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protocol-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transaction-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transaction Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coin-selection-and-compression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coin Selection and Compression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gas-decomposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gas Decomposition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-and-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy and Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#economic-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Economic Terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standards-and-eips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standards and EIPs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a1-deployment-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.1 Deployment Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a2-create2-salts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.2 CREATE2 Salts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a3-dust-thresholds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.3 Dust Thresholds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a4-compression-caps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.4 Compression Caps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a5-transaction-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.5 Transaction Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a6-viewing-key-derivation-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.6 Viewing Key Derivation Paths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a7-scheme-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.7 Scheme IDs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a8-asset-type-encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.8 Asset Type Encoding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a9-gas-settlement-constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A.9 Gas Settlement Constants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b1-complete-transaction-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.1 Complete Transaction Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b2-measurement-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.2 Measurement Methodology
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b3-summary-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.3 Summary Statistics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="B.3 Summary Statistics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#by-asset-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        By Asset Type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#overall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b4-regression-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.4 Regression Models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b5-amortization-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.5 Amortization Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c1-cryptographic-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.1 Cryptographic Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c2-protocol-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.2 Protocol Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c3-out-of-scope-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3 Out-of-Scope Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c4-adversary-capability-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.4 Adversary Capability Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d1-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.1 Scenario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d2-transaction-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.2 Transaction Lifecycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="D.2 Transaction Lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-coin-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Coin Selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-allocation-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Allocation Engine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-stealth-address-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Stealth Address Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-announcement-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Announcement Generation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-authorization-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Authorization Generation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5 — Authorization Generation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#eip-7702-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EIP-7702 Authorization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transfer-command-signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transfer Command Signature
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-command-fusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6 — Command Fusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-7-command-randomization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7 — Command Randomization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-8-paymaster-quote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8 — Paymaster Quote
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-9-relayer-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 9 — Relayer Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-10-on-chain-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 10 — On-Chain Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-11-post-execution-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 11 — Post-Execution Synchronization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 11 — Post-Execution Synchronization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bob
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d3-on-chain-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D.3 On-Chain Visibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-e-erc-5564-announcement-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix E — ERC-5564 Announcement Format
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix E — ERC-5564 Announcement Format">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e1-meta-address-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.1 Meta-Address Format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e2-announcement-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.2 Announcement Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="E.2 Announcement Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#plaintext-header-54-bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plaintext Header (54 bytes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encrypted-section-variable-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encrypted Section (Variable Length)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata Encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e3-view-tag-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.3 View Tag Filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e4-example-announcement-hex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.4 Example Announcement (Hex)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e5-announcement-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.5 Announcement Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e6-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.6 Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-f-glossary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix F — Glossary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix F — Glossary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cryptographic-primitives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cryptographic Primitives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protocol-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol Components
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transaction-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transaction Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coin-selection-and-compression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coin Selection and Compression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gas-decomposition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gas Decomposition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-and-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privacy and Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#economic-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Economic Terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standards-and-eips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standards and EIPs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="14-appendices">14. Appendices</h1>
+<p>Reference material that would interrupt the flow of the main paper but is essential for reproducibility, verification, and deep understanding of the protocol.</p>
+<hr />
+<h3 id="appendix-structure">Appendix Structure</h3>
+<table>
+<thead>
+<tr>
+<th>Appendix</th>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — Protocol Parameters</td>
+<td><code>01-protocol-parameters.md</code></td>
+<td>Constants, thresholds, caps, derivation paths, scheme IDs</td>
+</tr>
+<tr>
+<td>B — Gas Measurement Dataset</td>
+<td><code>02-gas-measurement-dataset.md</code></td>
+<td>Raw benchmark data for all 22 measured transactions</td>
+</tr>
+<tr>
+<td>C — Threat Model Assumptions</td>
+<td><code>03-threat-model-assumptions.md</code></td>
+<td>Explicit security assumptions</td>
+</tr>
+<tr>
+<td>D — Example Mesh Transaction</td>
+<td><code>04-example-mesh-transaction.md</code></td>
+<td>Step-by-step walkthrough with diagram description</td>
+</tr>
+<tr>
+<td>E — ERC-5564 Announcement Format</td>
+<td><code>05-erc5564-announcement-format.md</code></td>
+<td>Binary layout and example announcement</td>
+</tr>
+<tr>
+<td>F — Glossary</td>
+<td><code>06-glossary.md</code></td>
+<td>Terms used throughout the paper</td>
+</tr>
+<tr>
+<td>## Appendix A — Protocol Parameters</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Constants, thresholds, caps, and derivation paths that define GhostShard v0 behavior. A reviewer should be able to reproduce protocol behavior from this appendix.</p>
+<hr />
+<h3 id="a1-deployment-parameters">A.1 Deployment Parameters</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chain</td>
+<td>Arbitrum Sepolia (421614)</td>
+<td>Testnet deployment</td>
+</tr>
+<tr>
+<td>GhostRouter</td>
+<td><code>0x6f67E047D1Fe5de0b62b187c28dB1cf1F4f560fb</code></td>
+<td>Singleton execution coordinator</td>
+</tr>
+<tr>
+<td>GhostShard</td>
+<td><code>0x295549A545E41af6cbCe09AbF012de172AC321AE</code></td>
+<td>EIP-7702 delegation target</td>
+</tr>
+<tr>
+<td>ERC-5564 Announcer</td>
+<td><code>0x55649E01B5Df198D18D95b5cc5051630cfD45564</code></td>
+<td>Announcement publisher</td>
+</tr>
+<tr>
+<td>Solidity Version</td>
+<td>0.8.24^</td>
+<td>Compiler version (GhostRouter, GhostShard)</td>
+</tr>
+<tr>
+<td>Solidity Version</td>
+<td>0.8.23</td>
+<td>Compiler version (ERC-5564 Announcer)</td>
+</tr>
+<tr>
+<td>Optimizer Runs</td>
+<td>200</td>
+<td>Solidity optimizer setting</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="a2-create2-salts">A.2 CREATE2 Salts</h3>
+<table>
+<thead>
+<tr>
+<th>Contract</th>
+<th>Salt</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GhostRouter</td>
+<td><code>0x...</code></td>
+<td>Deterministic deployment address</td>
+</tr>
+<tr>
+<td>GhostShard</td>
+<td><code>0x...</code></td>
+<td>Deterministic deployment address</td>
+</tr>
+</tbody>
+</table>
+<p><em>Full salt values to be published upon mainnet deployment.</em></p>
+<hr />
+<h3 id="a3-dust-thresholds">A.3 Dust Thresholds</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>minDustThreshold</code></td>
+<td>10,000 wei</td>
+<td>Fixed minimum output value (v0)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Planned: Per-token dust thresholds derived from paymaster quotes (see Section 2.8).</em></p>
+<hr />
+<h3 id="a4-compression-caps">A.4 Compression Caps</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extraShards</code> formula</td>
+<td><code>random(floor(sqrt(walletSize) * 0.8))</code></td>
+<td>Compression shard count</td>
+</tr>
+<tr>
+<td>Hard cap</td>
+<td>15</td>
+<td>Maximum compression shards per transaction</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="a5-transaction-limits">A.5 Transaction Limits</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Max transfer commands (<code>N_t</code>)</td>
+<td>29</td>
+<td>Largest measured transaction</td>
+</tr>
+<tr>
+<td>Max input shards (<code>N_i</code>)</td>
+<td>9</td>
+<td>Largest measured transaction</td>
+</tr>
+<tr>
+<td>Max output announcements (<code>N_o</code>)</td>
+<td>8</td>
+<td>Largest measured transaction</td>
+</tr>
+<tr>
+<td>Max fee per gas</td>
+<td><code>baseFee * 2 + 1.5 gwei</code></td>
+<td>Fixed gas price strategy (v0)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="a6-viewing-key-derivation-paths">A.6 Viewing Key Derivation Paths</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>HKDF Info String</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spending Key</td>
+<td><code>"ghost-shard-spending-key"</code></td>
+<td>Shard ownership, transfer authorization</td>
+</tr>
+<tr>
+<td>Viewing Key</td>
+<td><code>"ghost-shard-viewing-key"</code></td>
+<td>Announcement discovery, metadata decryption</td>
+</tr>
+<tr>
+<td>DB Encryption Key</td>
+<td><code>"ghost-shard-db-encryption-key"</code></td>
+<td>Local storage encryption</td>
+</tr>
+<tr>
+<td>Metadata Key</td>
+<td><code>"ghost-shard-metadata"</code></td>
+<td>Announcement metadata encryption</td>
+</tr>
+<tr>
+<td>Ephemeral Key</td>
+<td><code>"ghost-shard-ephemeral"</code></td>
+<td>Deterministic ephemeral key derivation (planned)</td>
+</tr>
+<tr>
+<td>Audit Key</td>
+<td><code>"ghost-shard-audit-key"</code></td>
+<td>Time-bounded viewing key derivation (planned)</td>
+</tr>
+</tbody>
+</table>
+<p>All derived via <code>HKDF-SHA256(rootSeed, info)</code>.</p>
+<hr />
+<h3 id="a7-scheme-ids">A.7 Scheme IDs</h3>
+<table>
+<thead>
+<tr>
+<th>Scheme ID</th>
+<th>Scheme</th>
+<th>Curve</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ERC-5564 Stealth Address</td>
+<td>secp256k1</td>
+<td>v0</td>
+</tr>
+</tbody>
+</table>
+<p><em>Additional scheme IDs may be registered for post-quantum alternatives (see Section 10.9.7).</em></p>
+<hr />
+<h3 id="a8-asset-type-encoding">A.8 Asset Type Encoding</h3>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Asset Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Native ETH</td>
+</tr>
+<tr>
+<td>1</td>
+<td>ERC-20</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ERC-721</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="a9-gas-settlement-constants">A.9 Gas Settlement Constants</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST_EXECUTION_OVERHEAD</code></td>
+<td>Protocol-defined</td>
+<td>Fixed allowance for settlement gas</td>
+</tr>
+<tr>
+<td>Execution cushion</td>
+<td><code>1.3 × G_inner + 40,000</code></td>
+<td>Gas limit multiplier from Double Simulation</td>
+</tr>
+<tr>
+<td>Escrow timeout</td>
+<td>120 seconds</td>
+<td>In-flight debt release timeout</td>
+</tr>
+<tr>
+<td>## Appendix B — Gas Measurement Dataset</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Raw benchmark data for all 22 measured mesh transactions on Arbitrum Sepolia. This dataset underlies the analysis presented in Chapter 11. All transactions can be independently verified using the provided transaction hashes.</p>
+<hr />
+<h3 id="b1-complete-transaction-data">B.1 Complete Transaction Data</h3>
+<table>
+<thead>
+<tr>
+<th>Tx ID</th>
+<th>Tx Hash</th>
+<th>Asset</th>
+<th>N_t</th>
+<th>N_o</th>
+<th>G_pre</th>
+<th>G_ver</th>
+<th>G_exe</th>
+<th>G_total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TX-01</td>
+<td><code>0x87b43dbce90687e6ad96d013925dee478d8e15678bce7ca78ec2b8c874a89a43</code></td>
+<td>ERC-20</td>
+<td>11</td>
+<td>4</td>
+<td>198,057</td>
+<td>160,502</td>
+<td>532,227</td>
+<td>890,786</td>
+</tr>
+<tr>
+<td>TX-02</td>
+<td><code>0x25f476cb1b63ac14c0f983edfe0af9bfba8cb5ae6f8afd206dce395475da2f98</code></td>
+<td>ERC-20</td>
+<td>11</td>
+<td>5</td>
+<td>212,100</td>
+<td>163,929</td>
+<td>584,556</td>
+<td>960,585</td>
+</tr>
+<tr>
+<td>TX-03</td>
+<td><code>0xc67865e17fce55b2c286e6569b4034eee6129dcfb763b5e7277fd4aedb2fa8d4</code></td>
+<td>ERC-20</td>
+<td>18</td>
+<td>5</td>
+<td>309,746</td>
+<td>232,601</td>
+<td>830,770</td>
+<td>1,373,117</td>
+</tr>
+<tr>
+<td>TX-04</td>
+<td><code>0x69894eac8c0d6be406f505b527332d9e94330b0e1c4783922267fc0423af2019</code></td>
+<td>ERC-20</td>
+<td>10</td>
+<td>5</td>
+<td>208,378</td>
+<td>154,139</td>
+<td>557,482</td>
+<td>919,999</td>
+</tr>
+<tr>
+<td>TX-05</td>
+<td><code>0x77cbeb852876df808d88c6354259f2655b1f058cd1d1846d07ea8b8454daecf0</code></td>
+<td>ERC-20</td>
+<td>14</td>
+<td>5</td>
+<td>285,254</td>
+<td>193,330</td>
+<td>722,067</td>
+<td>1,200,651</td>
+</tr>
+<tr>
+<td>TX-06</td>
+<td><code>0x44d4ee559ba734895cf72289f08a5fff130f317a1fa855faad6e8e359a069f93</code></td>
+<td>ERC-20</td>
+<td>17</td>
+<td>5</td>
+<td>326,604</td>
+<td>222,776</td>
+<td>831,657</td>
+<td>1,381,037</td>
+</tr>
+<tr>
+<td>TX-07</td>
+<td><code>0xc166ba4a86bc37492e0fc378c48ae695c21094d978e76434ffaa6a497cd6ad30</code></td>
+<td>ERC-20</td>
+<td>19</td>
+<td>3</td>
+<td>379,519</td>
+<td>235,530</td>
+<td>808,876</td>
+<td>1,423,925</td>
+</tr>
+<tr>
+<td>TX-08</td>
+<td><code>0x29c67796e35b584e3acc1d4546831f7f5504e5a8f9d1ba8690b86e802350c0c8</code></td>
+<td>ERC-20</td>
+<td>29</td>
+<td>6</td>
+<td>455,238</td>
+<td>344,502</td>
+<td>1,301,237</td>
+<td>2,100,977</td>
+</tr>
+<tr>
+<td>TX-09</td>
+<td><code>0x543ee862c58e4772b6af4ec53b93c07c18df09dab367dc729f710808f96c9f58</code></td>
+<td>ERC-20</td>
+<td>12</td>
+<td>5</td>
+<td>227,236</td>
+<td>173,724</td>
+<td>611,648</td>
+<td>1,012,608</td>
+</tr>
+<tr>
+<td>TX-10</td>
+<td><code>0xca2b3a9e48c7272699c8218b90a1c59df3e696c80f358956ddc6a4dd7ab6e069</code></td>
+<td>ERC-20</td>
+<td>21</td>
+<td>6</td>
+<td>327,216</td>
+<td>265,569</td>
+<td>983,147</td>
+<td>1,575,932</td>
+</tr>
+<tr>
+<td>TX-11</td>
+<td><code>0xbd8aeda8dc43e66ee6363d63d5b91008a6e00f91a3f797f1e3545d424462e212</code></td>
+<td>NATIVE</td>
+<td>17</td>
+<td>5</td>
+<td>247,675</td>
+<td>222,776</td>
+<td>824,118</td>
+<td>1,294,569</td>
+</tr>
+<tr>
+<td>TX-12</td>
+<td><code>0xf246a76632252221301d9cdf391c4363e2fe4376a4bb053e30e144d0dc310855</code></td>
+<td>NATIVE</td>
+<td>11</td>
+<td>5</td>
+<td>206,516</td>
+<td>163,929</td>
+<td>629,579</td>
+<td>1,000,024</td>
+</tr>
+<tr>
+<td>TX-13</td>
+<td><code>0xfe3255a6ce5ca785a70232a0834004bc8ae654f0da2c009f72dba095af229b9f</code></td>
+<td>NATIVE</td>
+<td>12</td>
+<td>6</td>
+<td>202,134</td>
+<td>177,156</td>
+<td>694,568</td>
+<td>1,073,858</td>
+</tr>
+<tr>
+<td>TX-14</td>
+<td><code>0x3feb3ae84570d659007bbe2a727764e68f4f75d40996258f6b199a9eb2c35bc5</code></td>
+<td>NATIVE</td>
+<td>9</td>
+<td>5</td>
+<td>171,313</td>
+<td>144,354</td>
+<td>549,354</td>
+<td>865,021</td>
+</tr>
+<tr>
+<td>TX-15</td>
+<td><code>0xf9162951f6d807e19cb4b841fb697fe9390c202c177358b6e7a40995b6730d5b</code></td>
+<td>NATIVE</td>
+<td>12</td>
+<td>3</td>
+<td>200,331</td>
+<td>166,865</td>
+<td>538,710</td>
+<td>905,906</td>
+</tr>
+<tr>
+<td>TX-16</td>
+<td><code>0x8c422f4e50288030f6638f98a62d63588a437c0204a2f71ac37bc34d3138d82a</code></td>
+<td>NATIVE</td>
+<td>23</td>
+<td>8</td>
+<td>319,599</td>
+<td>292,210</td>
+<td>1,260,029</td>
+<td>1,871,838</td>
+</tr>
+<tr>
+<td>TX-17</td>
+<td><code>0xec9871e10fcb1e0d4520aa1249d9f3c48938bb3b730b6f0a3be277c82dbe8dda</code></td>
+<td>NATIVE</td>
+<td>12</td>
+<td>4</td>
+<td>201,816</td>
+<td>170,294</td>
+<td>598,358</td>
+<td>970,468</td>
+</tr>
+<tr>
+<td>TX-18</td>
+<td><code>0x911e33f82b7d759fca8809834c4733d52d0a29a127b5870c2ee45a3d0316df0d</code></td>
+<td>NATIVE</td>
+<td>9</td>
+<td>4</td>
+<td>183,053</td>
+<td>140,933</td>
+<td>518,273</td>
+<td>842,259</td>
+</tr>
+<tr>
+<td>TX-19</td>
+<td><code>0xfcb413a7a95e81bd6aa01b70dcc1d016244c025d74e1a40e63b1f14a9efbb3cd</code></td>
+<td>NATIVE</td>
+<td>22</td>
+<td>7</td>
+<td>304,924</td>
+<td>278,883</td>
+<td>1,147,087</td>
+<td>1,730,894</td>
+</tr>
+<tr>
+<td>TX-20</td>
+<td><code>0x472fd8f5ca7c78a7babd541c9aa67bdb6f427ca3d1b5986940a7a78409487055</code></td>
+<td>NATIVE</td>
+<td>13</td>
+<td>4</td>
+<td>208,173</td>
+<td>180,091</td>
+<td>625,079</td>
+<td>1,013,343</td>
+</tr>
+<tr>
+<td>TX-21</td>
+<td><code>0x408b036b08a3bbcfdf047149bf925c237e6ddbcfbe82b520f8c50390819b24b4</code></td>
+<td>ERC-721</td>
+<td>1</td>
+<td>1</td>
+<td>79,520</td>
+<td>52,681</td>
+<td>98,909</td>
+<td>231,110</td>
+</tr>
+<tr>
+<td>TX-22</td>
+<td><code>0x30dc24e76cd4329aa7ee9032251ef50f7f77cc063c16300314a8e9ca7d4d4eaf</code></td>
+<td>ERC-721</td>
+<td>1</td>
+<td>1</td>
+<td>81,120</td>
+<td>52,681</td>
+<td>98,909</td>
+<td>232,710</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="b2-measurement-methodology">B.2 Measurement Methodology</h3>
+<p>All measurements were obtained from the <code>MeshExecuted</code> event emitted during execution.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Symbol</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Gas</td>
+<td>G_total</td>
+<td>Total transaction gas consumed</td>
+</tr>
+<tr>
+<td>Contract Gas</td>
+<td>G_contract</td>
+<td>Gas consumed inside GhostRouter</td>
+</tr>
+<tr>
+<td>Execution Gas</td>
+<td>G_execution</td>
+<td>Gas consumed inside innerExecuteMesh()</td>
+</tr>
+<tr>
+<td>Transfer Commands</td>
+<td>N_t</td>
+<td>Number of transfer commands executed</td>
+</tr>
+<tr>
+<td>Output Announcements</td>
+<td>N_o</td>
+<td>Number of ERC-5564 announcements published</td>
+</tr>
+<tr>
+<td>Preverification Gas</td>
+<td>G_pre</td>
+<td>Transaction-level overhead</td>
+</tr>
+<tr>
+<td>Verification Gas</td>
+<td>G_ver</td>
+<td>Protocol validation overhead</td>
+</tr>
+</tbody>
+</table>
+<p>Derived quantities:</p>
+<div class="highlight"><pre><span></span><code>G_pre = G_total - G_contract
+
+G_ver = G_contract - G_execution
+
+G_execution = directly measured
+</code></pre></div>
+<hr />
+<h3 id="b3-summary-statistics">B.3 Summary Statistics</h3>
+<h4 id="by-asset-type">By Asset Type</h4>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Count</th>
+<th>G_total Range</th>
+<th>G_execution Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERC-20</td>
+<td>10</td>
+<td>890,786 to 2,100,977</td>
+<td>532,227 to 1,301,237</td>
+</tr>
+<tr>
+<td>NATIVE</td>
+<td>10</td>
+<td>842,259 to 1,871,838</td>
+<td>518,273 to 1,260,029</td>
+</tr>
+<tr>
+<td>ERC-721</td>
+<td>2</td>
+<td>231,110 to 232,710</td>
+<td>98,909</td>
+</tr>
+</tbody>
+</table>
+<h4 id="overall">Overall</h4>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Min</th>
+<th>Max</th>
+<th>Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transfer Commands (N_t)</td>
+<td>1</td>
+<td>29</td>
+<td>12.5</td>
+</tr>
+<tr>
+<td>Output Announcements (N_o)</td>
+<td>1</td>
+<td>8</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>Total Gas</td>
+<td>231,110</td>
+<td>2,100,977</td>
+<td>1,137,847</td>
+</tr>
+<tr>
+<td>Preverification Gas</td>
+<td>79,520</td>
+<td>455,238</td>
+<td>245,674</td>
+</tr>
+<tr>
+<td>Verification Gas</td>
+<td>52,681</td>
+<td>344,502</td>
+<td>190,084</td>
+</tr>
+<tr>
+<td>Execution Gas</td>
+<td>98,909</td>
+<td>1,301,237</td>
+<td>738,512</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="b4-regression-models">B.4 Regression Models</h3>
+<table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Model</th>
+<th>R-squared</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Gas vs Transfer Commands</td>
+<td>G = 194,728 + 67,722 * N_t</td>
+<td>0.984</td>
+</tr>
+<tr>
+<td>Total Gas vs Output Announcements</td>
+<td>G = 103,991 + 221,410 * N_o</td>
+<td>0.649</td>
+</tr>
+<tr>
+<td>Verification Gas vs Transfer Commands</td>
+<td>G_ver = 42,000 + 10,200 * N_t</td>
+<td>0.97</td>
+</tr>
+<tr>
+<td>Execution Gas vs Transfer Commands</td>
+<td>G_exe = 48,000 + 43,500 * N_t</td>
+<td>0.99</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="b5-amortization-summary">B.5 Amortization Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>1 Transfer</th>
+<th>29 Transfers</th>
+<th>Improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Gas per Transfer</td>
+<td>approx. 232,000</td>
+<td>approx. 72,447</td>
+<td>approx. 3.2x</td>
+</tr>
+<tr>
+<td>Execution Gas per Transfer</td>
+<td>approx. 98,909</td>
+<td>approx. 44,870</td>
+<td>approx. 2.2x</td>
+</tr>
+<tr>
+<td>Verification Gas per Transfer</td>
+<td>approx. 52,681</td>
+<td>approx. 11,879</td>
+<td>approx. 4.4x</td>
+</tr>
+<tr>
+<td>Preverification Gas per Transfer</td>
+<td>approx. 79,520</td>
+<td>approx. 15,698</td>
+<td>approx. 5.1x</td>
+</tr>
+<tr>
+<td>## Appendix C — Threat Model Assumptions</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Explicit security assumptions underlying the GhostShard v0 security analysis (Chapter 10). All security claims in the paper are contingent on these assumptions holding.</p>
+<hr />
+<h3 id="c1-cryptographic-assumptions">C.1 Cryptographic Assumptions</h3>
+<table>
+<thead>
+<tr>
+<th>##</th>
+<th>Assumption</th>
+<th>Primitive</th>
+<th>Consequence if Broken</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C.1.1</td>
+<td>secp256k1 discrete logarithm problem remains hard</td>
+<td>ECDSA, ECDH</td>
+<td>Shard private keys recoverable; all ownership and authorization broken</td>
+</tr>
+<tr>
+<td>C.1.2</td>
+<td>Computational Diffie-Hellman (CDH) holds on secp256k1</td>
+<td>ECDH</td>
+<td>Shared secrets recoverable; stealth addresses linkable to recipients</td>
+</tr>
+<tr>
+<td>C.1.3</td>
+<td>Keccak-256 preimage resistance</td>
+<td>Hashing</td>
+<td>Address derivation reversible</td>
+</tr>
+<tr>
+<td>C.1.4</td>
+<td>SHA-256 preimage and collision resistance</td>
+<td>HKDF</td>
+<td>Derived keys recoverable from sibling keys</td>
+</tr>
+<tr>
+<td>C.1.5</td>
+<td>HMAC-SHA256 security</td>
+<td>HKDF</td>
+<td>Domain separation between derived keys fails</td>
+</tr>
+<tr>
+<td>C.1.6</td>
+<td>AES-256-GCM satisfies IND-CPA + INT-CTXT</td>
+<td>Symmetric encryption</td>
+<td>Metadata confidentiality broken; ciphertext forgeable</td>
+</tr>
+<tr>
+<td>C.1.7</td>
+<td>AES-256 retains ~128-bit security against Grover's algorithm</td>
+<td>Symmetric encryption</td>
+<td>Post-quantum metadata security maintained</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="c2-protocol-assumptions">C.2 Protocol Assumptions</h3>
+<table>
+<thead>
+<tr>
+<th>##</th>
+<th>Assumption</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C.2.1</td>
+<td>EIP-7702 behaves as specified</td>
+<td>Delegation semantics, nonce handling, and authorization processing follow the EIP-7702 specification</td>
+</tr>
+<tr>
+<td>C.2.2</td>
+<td>Paymaster signatures cannot be forged</td>
+<td>Only the legitimate paymaster can produce valid sponsorship quotes</td>
+</tr>
+<tr>
+<td>C.2.3</td>
+<td>Users protect viewing keys</td>
+<td>Viewing key material remains confidential on user devices</td>
+</tr>
+<tr>
+<td>C.2.4</td>
+<td>Users protect root seeds</td>
+<td>Root seed is not extracted by malware, keyloggers, or physical attacks</td>
+</tr>
+<tr>
+<td>C.2.5</td>
+<td>Relayers may be malicious</td>
+<td>Relayers can censor, delay, or observe bundles but cannot forge authorizations</td>
+</tr>
+<tr>
+<td>C.2.6</td>
+<td>At least one broadcast path is available</td>
+<td>Users can always reach the network through some relayer or self-relay</td>
+</tr>
+<tr>
+<td>C.2.7</td>
+<td>ERC-5564 announcer contract is correct</td>
+<td>Announcements are emitted atomically with transfers</td>
+</tr>
+<tr>
+<td>C.2.8</td>
+<td>CREATE2 deployment is deterministic</td>
+<td>GhostRouter and GhostShard deploy at expected addresses on all target chains</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="c3-out-of-scope-assumptions">C.3 Out-of-Scope Assumptions</h3>
+<p>The following are explicitly <strong>not</strong> covered by the v0 security model:</p>
+<table>
+<thead>
+<tr>
+<th>##</th>
+<th>Threat</th>
+<th>Mitigation Layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C.3.1</td>
+<td>Endpoint compromise (malware, keyloggers)</td>
+<td>Operational security</td>
+</tr>
+<tr>
+<td>C.3.2</td>
+<td>Social engineering and phishing</td>
+<td>User education, wallet UI</td>
+</tr>
+<tr>
+<td>C.3.3</td>
+<td>Physical device theft or coercion</td>
+<td>Hardware wallets, duress protocols</td>
+</tr>
+<tr>
+<td>C.3.4</td>
+<td>Global network surveillance (nation-state)</td>
+<td>VPN, Tor, private relay infrastructure</td>
+</tr>
+<tr>
+<td>C.3.5</td>
+<td>Large-scale fault-tolerant quantum computers</td>
+<td>Post-quantum migration (future work)</td>
+</tr>
+<tr>
+<td>C.3.6</td>
+<td>Malicious wallet interfaces</td>
+<td>Wallet audit, user verification</td>
+</tr>
+<tr>
+<td>C.3.7</td>
+<td>ERC-7702 specification changes</td>
+<td>Protocol upgrade (no admin keys in v0)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="c4-adversary-capability-summary">C.4 Adversary Capability Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Adversary Class</th>
+<th>Can Observe</th>
+<th>Can Modify</th>
+<th>Cannot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passive Observer</td>
+<td>All on-chain data</td>
+<td>Nothing</td>
+<td>Forge signatures, access keys</td>
+</tr>
+<tr>
+<td>Active Protocol Participant</td>
+<td>Bundles, timing, metadata</td>
+<td>Censor, delay</td>
+<td>Forge authorizations</td>
+</tr>
+<tr>
+<td>Counterparty</td>
+<td>Own transaction history</td>
+<td>Nothing</td>
+<td>View unrelated transactions</td>
+</tr>
+<tr>
+<td>Infrastructure</td>
+<td>Network metadata, mempool</td>
+<td>Reorder, censor</td>
+<td>Break cryptography</td>
+</tr>
+<tr>
+<td>Economic</td>
+<td>Protocol economics</td>
+<td>Submit valid txs</td>
+<td>Spend without keys</td>
+</tr>
+<tr>
+<td>Cryptographic</td>
+<td>All public data</td>
+<td>Nothing</td>
+<td>Break secp256k1, AES-GCM, SHA-256</td>
+</tr>
+<tr>
+<td>## Appendix D — Example Mesh Transaction</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>A complete step-by-step walkthrough of a single mesh transaction, from user intent to on-chain execution. This appendix expands on the abbreviated examples in Chapters 2, 5, and 6.</p>
+<hr />
+<h3 id="d1-scenario">D.1 Scenario</h3>
+<p>Alice wants to pay Bob 2.5 ETH privately. Alice's wallet holds 7 shards across 3 ETH denominations. Bob has published his ERC-5564 meta-address.</p>
+<hr />
+<h3 id="d2-transaction-lifecycle">D.2 Transaction Lifecycle</h3>
+<h4 id="step-1-coin-selection">Step 1 — Coin Selection</h4>
+<p>Alice's SDK filters her shard pool for Native ETH shards and shuffles them:</p>
+<table>
+<thead>
+<tr>
+<th>Shard</th>
+<th>Balance</th>
+<th>Selected?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shard A</td>
+<td>0.8 ETH</td>
+<td>Yes (payment)</td>
+</tr>
+<tr>
+<td>Shard B</td>
+<td>1.0 ETH</td>
+<td>Yes (payment)</td>
+</tr>
+<tr>
+<td>Shard C</td>
+<td>0.3 ETH</td>
+<td>Yes (compression)</td>
+</tr>
+<tr>
+<td>Shard D</td>
+<td>0.7 ETH</td>
+<td>Yes (payment)</td>
+</tr>
+<tr>
+<td>Shard E</td>
+<td>0.4 ETH</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Shard F</td>
+<td>1.2 ETH</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Shard G</td>
+<td>0.6 ETH</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Selected: Shards A, B, C, D (total: 2.8 ETH).</p>
+<p>Shard C is included for compression and is not strictly required to satisfy the payment amount.</p>
+<h4 id="step-2-allocation-engine">Step 2 — Allocation Engine</h4>
+<p>The 2.8 ETH is distributed across payment and change outputs:</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Recipient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output 1</td>
+<td>Payment</td>
+<td>1.2 ETH</td>
+<td>Bob (stealth shard)</td>
+</tr>
+<tr>
+<td>Output 2</td>
+<td>Payment</td>
+<td>1.3 ETH</td>
+<td>Bob (stealth shard)</td>
+</tr>
+<tr>
+<td>Output 3</td>
+<td>Change</td>
+<td>0.15 ETH</td>
+<td>Alice (stealth shard)</td>
+</tr>
+<tr>
+<td>Output 4</td>
+<td>Change</td>
+<td>0.15 ETH</td>
+<td>Alice (stealth shard)</td>
+</tr>
+</tbody>
+</table>
+<p>Payment is split across two outputs to obscure the 2.5 ETH total.</p>
+<p>Change is split across two outputs to match the output count.</p>
+<h4 id="step-3-stealth-address-generation">Step 3 — Stealth Address Generation</h4>
+<p>For each output, the sender generates a fresh ephemeral keypair and derives a stealth address:</p>
+<div class="highlight"><pre><span></span><code>For Output 1 (Bob):
+
+ephemeralPrivate e1 &lt;- random
+ephemeralPublic  E1 = e1 * G
+
+sharedSecret
+s1 = Keccak256(x(e1 * pk_view_Bob))
+
+shardPublic
+pk1 = pk_spend_Bob + s1 * G
+
+shardAddress
+A1 = last20(Keccak256(pk1_uncompressed))
+</code></pre></div>
+<p>The same process is repeated for Outputs 2, 3, and 4.</p>
+<p>Each output produces a unique unlinkable stealth address.</p>
+<h4 id="step-4-announcement-generation">Step 4 — Announcement Generation</h4>
+<p>Each output receives an ERC-5564 announcement:</p>
+<div class="highlight"><pre><span></span><code>Announcement 1
+
+schemeId         = 1
+stealthAddress   = A1
+ephemeralPubKey  = E1
+viewTag          = firstByte(s1)
+metadata         = AES-256-GCM(K_meta, IV, senderInfo)
+</code></pre></div>
+<p><code>senderInfo</code> contains encrypted payment references such as invoice identifiers and memos.</p>
+<p>Only Bob can decrypt this information using his viewing key.</p>
+<h4 id="step-5-authorization-generation">Step 5 — Authorization Generation</h4>
+<p>Each input shard signs two authorizations.</p>
+<h5 id="eip-7702-authorization">EIP-7702 Authorization</h5>
+<p>Delegates execution to the GhostShard implementation.</p>
+<div class="highlight"><pre><span></span><code>authDigest =
+Keccak256(
+  0x05 ||
+  RLP(chainId, implementation, nonce)
+)
+
+authSig =
+ECDSA(shardPrivateKey, authDigest)
+</code></pre></div>
+<h5 id="transfer-command-signature">Transfer Command Signature</h5>
+<p>Authorizes the specific transfer operation.</p>
+<div class="highlight"><pre><span></span><code>cmdDigest =
+Keccak256(
+  chainId,
+  router,
+  shard,
+  assetType,
+  token,
+  to,
+  value,
+  announcements
+)
+
+cmdSig =
+ECDSA(
+  shardPrivateKey,
+  EIP-191(cmdDigest)
+)
+</code></pre></div>
+<h4 id="step-6-command-fusion">Step 6 — Command Fusion</h4>
+<p>Commands targeting the same shard and asset type may be merged.</p>
+<p>If Shard A funds multiple outputs, the commands can be fused into a single aggregated transfer.</p>
+<h4 id="step-7-command-randomization">Step 7 — Command Randomization</h4>
+<p>Transfer commands are shuffled before submission.</p>
+<p>Output ordering therefore carries no semantic meaning.</p>
+<h4 id="step-8-paymaster-quote">Step 8 — Paymaster Quote</h4>
+<p>The SDK submits the bundle to a paymaster.</p>
+<p>The paymaster:</p>
+<ol>
+<li>Verifies Alice's identity.</li>
+<li>Runs Double Simulation.</li>
+<li>Computes gas limits with an execution cushion.</li>
+<li>Signs a sponsorship quote.</li>
+</ol>
+<h4 id="step-9-relayer-validation">Step 9 — Relayer Validation</h4>
+<p>The relayer:</p>
+<ol>
+<li>Checks paymaster escrow sufficiency.</li>
+<li>Simulates execution.</li>
+<li>Inserts the bundle into the relay queue.</li>
+<li>Broadcasts an EIP-7702 transaction.</li>
+</ol>
+<h4 id="step-10-on-chain-execution">Step 10 — On-Chain Execution</h4>
+<div class="highlight"><pre><span></span><code>EVM processes EIP-7702 authorizations
+
+Shard A delegates to GhostShard
+Shard B delegates to GhostShard
+Shard C delegates to GhostShard
+Shard D delegates to GhostShard
+
+GhostRouter.executeMesh()
+
+1. Pre-scan
+   - Verify delegated code
+
+2. Prefund
+   - Reserve maximum gas cost
+
+3. Validate
+   - Verify paymaster quote
+
+4. innerExecuteMesh()
+
+   For each command:
+
+   - Check transient deduplication
+   - Verify shard not already spent
+   - Mark shard as spent
+   - Recover signer
+   - Execute transfer
+
+   For each announcement:
+
+   - Validate format
+   - Emit ERC-5564 announcement
+
+5. Settlement
+
+   - Measure actual gas
+   - Refund surplus
+   - Pay relayer
+</code></pre></div>
+<h4 id="step-11-post-execution-synchronization">Step 11 — Post-Execution Synchronization</h4>
+<h5 id="alice">Alice</h5>
+<p>Alice's SDK:</p>
+<ul>
+<li>Removes consumed shards A, B, C, and D.</li>
+<li>Adds change shards (Outputs 3 and 4).</li>
+<li>Advances the sync cursor.</li>
+</ul>
+<h5 id="bob">Bob</h5>
+<p>Bob's SDK:</p>
+<ul>
+<li>Scans new ERC-5564 announcements.</li>
+<li>Uses view-tag filtering.</li>
+<li>Trial decrypts surviving announcements.</li>
+<li>Recovers Outputs 1 and 2.</li>
+<li>Adds two new shards (1.2 ETH and 1.3 ETH).</li>
+</ul>
+<hr />
+<h3 id="d3-on-chain-visibility">D.3 On-Chain Visibility</h3>
+<table>
+<thead>
+<tr>
+<th>Visible</th>
+<th>Hidden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Four input shards consumed</td>
+<td>Controller of input shards</td>
+</tr>
+<tr>
+<td>Four output shards created</td>
+<td>Controller of output shards</td>
+</tr>
+<tr>
+<td>Four ERC-5564 announcements</td>
+<td>Decrypted sender metadata</td>
+</tr>
+<tr>
+<td>Relayer as transaction sender</td>
+<td>Alice's identity</td>
+</tr>
+<tr>
+<td>Total gas consumed</td>
+<td>Individual transfer amounts</td>
+</tr>
+<tr>
+<td>MeshExecuted event</td>
+<td>Which outputs are payment versus change</td>
+</tr>
+</tbody>
+</table>
+<p>The observer sees four inputs and four outputs.</p>
+<p>There are:</p>
+<div class="highlight"><pre><span></span><code>2^4 - 2 = 14
+</code></pre></div>
+<p>possible partitions of payment outputs and change outputs.</p>
+<p>The actual payment of 2.5 ETH spread across two outputs is therefore obscured among many valid interpretations.</p>
+<h2 id="appendix-e-erc-5564-announcement-format">Appendix E — ERC-5564 Announcement Format</h2>
+<p>Binary layout and structure of ERC-5564 stealth address announcements as used by GhostShard v0.</p>
+<hr />
+<h3 id="e1-meta-address-format">E.1 Meta-Address Format</h3>
+<p>A meta-address is the public receiving identifier that allows anyone to derive stealth shards for a recipient.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Size</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scheme ID</td>
+<td>1 byte</td>
+<td>Cryptographic scheme identifier (1 = secp256k1)</td>
+</tr>
+<tr>
+<td>Spending Public Key</td>
+<td>33 bytes</td>
+<td>Compressed secp256k1 point (<code>pk_spend</code>)</td>
+</tr>
+<tr>
+<td>Viewing Public Key</td>
+<td>33 bytes</td>
+<td>Compressed secp256k1 point (<code>pk_view</code>)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>67 bytes</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Human-readable encoding (ERC-5564):</p>
+<div class="highlight"><pre><span></span><code>st:&lt;chainIdentifier&gt;:0x&lt;schemeId&gt;&lt;spendingPubKey&gt;&lt;viewingPubKey&gt;
+</code></pre></div>
+<hr />
+<h3 id="e2-announcement-structure">E.2 Announcement Structure</h3>
+<p>Each mesh transaction output publishes one ERC-5564 announcement.</p>
+<h4 id="plaintext-header-54-bytes">Plaintext Header (54 bytes)</h4>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1 byte</td>
+<td>View Tag</td>
+<td>First byte of shared secret (scan filter)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1 byte</td>
+<td>Asset Type</td>
+<td>0 = Native, 1 = ERC-20, 2 = ERC-721</td>
+</tr>
+<tr>
+<td>2</td>
+<td>20 bytes</td>
+<td>Token Address</td>
+<td>Zero address for native assets</td>
+</tr>
+<tr>
+<td>22</td>
+<td>32 bytes</td>
+<td>Amount / Token ID</td>
+<td>Transfer amount (fungible) or token ID (NFT)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="encrypted-section-variable-length">Encrypted Section (Variable Length)</h4>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IV</td>
+<td>12 bytes</td>
+<td>AES-256-GCM initialization vector</td>
+</tr>
+<tr>
+<td>Ciphertext</td>
+<td>Variable</td>
+<td>Encrypted <code>senderInfo</code> payload</td>
+</tr>
+<tr>
+<td>Auth Tag</td>
+<td>16 bytes</td>
+<td>GCM authentication tag</td>
+</tr>
+</tbody>
+</table>
+<h4 id="metadata-encryption">Metadata Encryption</h4>
+<div class="highlight"><pre><span></span><code>sharedSecret =
+Keccak256(
+  x(ephemeralPrivate * pk_view_recipient)
+)
+
+K_meta =
+HKDF-SHA256(
+  sharedSecret,
+  &quot;ghost-shard-metadata&quot;
+)
+
+(IV, ciphertext, authTag) =
+AES-256-GCM(
+  K_meta,
+  random(96),
+  senderInfo
+)
+</code></pre></div>
+<p>Only the intended recipient, possessing <code>sk_view</code>, can derive <code>sharedSecret</code> and decrypt the metadata.</p>
+<hr />
+<h3 id="e3-view-tag-filtering">E.3 View Tag Filtering</h3>
+<p>The view tag enables efficient announcement scanning without performing full ownership verification for every announcement.</p>
+<div class="highlight"><pre><span></span><code>Scanning Wallet
+
+1. Read viewTag from announcement
+2. Compute candidateSharedSecret
+   = sk_view * ephemeralPubKey
+
+3. Compute candidateTag
+   = firstByte(
+       Keccak256(
+         x(candidateSharedSecret)
+       )
+     )
+
+4. If candidateTag != viewTag
+      Skip announcement
+
+5. If candidateTag == viewTag
+      Perform full ownership verification
+</code></pre></div>
+<p>Expected reduction factor:</p>
+<div class="highlight"><pre><span></span><code>Approximately 256-to-1 fewer
+full ownership checks
+</code></pre></div>
+<hr />
+<h3 id="e4-example-announcement-hex">E.4 Example Announcement (Hex)</h3>
+<div class="highlight"><pre><span></span><code>Plaintext Header
+
+View Tag:
+0xA7
+
+Asset Type:
+0x01 (ERC-20)
+
+Token Address:
+0x6B175474E89094C44Da98b954EedeAC495271d0F
+
+Amount:
+0x0000000000000000000000000000000000000000000000010A7C...
+
+Encrypted Section
+
+IV:
+0x3F2A...
+
+Ciphertext:
+0x8B71...
+
+Authentication Tag:
+0xE4C9...
+</code></pre></div>
+<hr />
+<h3 id="e5-announcement-lifecycle">E.5 Announcement Lifecycle</h3>
+<div class="highlight"><pre><span></span><code>1. Sender derives stealth address
+   from recipient meta-address
+
+2. Sender generates ephemeral keypair
+   (e, E)
+
+3. Sender computes shared secret
+   using ECDH
+
+4. Sender encrypts metadata
+   using an HKDF-derived key
+
+5. Sender publishes announcement
+   together with the transfer
+
+6. Recipient scans announcements
+
+7. Recipient reconstructs
+   the shared secret
+
+8. Recipient decrypts metadata
+
+9. Recipient adds the discovered
+   shard to local wallet state
+</code></pre></div>
+<hr />
+<h3 id="e6-compatibility">E.6 Compatibility</h3>
+<p>GhostShard uses ERC-5564 Scheme ID 1 (secp256k1).</p>
+<p>The scheme ID field allows future migration to alternative cryptographic schemes without modifying the announcement infrastructure.</p>
+<p>Examples include:</p>
+<ul>
+<li>Post-quantum key exchange schemes</li>
+<li>Hybrid secp256k1 plus post-quantum deployments</li>
+<li>Future ERC-5564-compatible cryptographic systems</li>
+</ul>
+<p>Dual-scheme announcements, where both secp256k1 and post-quantum announcements are published for the same recipient, remain compatible with the ERC-5564 announcement model.</p>
+<h2 id="appendix-f-glossary">Appendix F — Glossary</h2>
+<p>Terms used throughout the paper, organized by category.</p>
+<hr />
+<h3 id="core-concepts">Core Concepts</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shard</strong></td>
+<td>A one-time-use stealth address (standard EOA) that holds assets. Created when value is received, consumed when spent, permanently retired after use. Has no contract code and no identifiable bytecode.</td>
+</tr>
+<tr>
+<td><strong>Mesh Transaction</strong></td>
+<td>A single atomic EIP-7702 transaction that consumes N_i input shards, creates N_o output shards, and publishes N_o encrypted announcements. Inputs and outputs have no observable one-to-one mapping.</td>
+</tr>
+<tr>
+<td><strong>Disposable Ownership</strong></td>
+<td>The property that ownership units (shards) exist for a single ownership cycle and are permanently retired. No persistent address accumulates history.</td>
+</tr>
+<tr>
+<td><strong>Ownership Topology</strong></td>
+<td>The structure of who owns what on a ledger. GhostShard operates at this layer by making ownership relationships ambiguous rather than concealing individual transactions.</td>
+</tr>
+<tr>
+<td><strong>Privacy Set</strong></td>
+<td>The set of participants among which an individual is indistinguishable. In GhostShard, the privacy set is all protocol participants by default.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="cryptographic-primitives">Cryptographic Primitives</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Meta-Address</strong></td>
+<td>A reusable public receiving identifier (ERC-5564 format) consisting of a spending public key and a viewing public key. Does not hold assets; used only to derive stealth shards.</td>
+</tr>
+<tr>
+<td><strong>Stealth Address</strong></td>
+<td>A one-time address derived from a meta-address via ECDH. Each transfer produces a unique, unlinkable address.</td>
+</tr>
+<tr>
+<td><strong>Ephemeral Key</strong></td>
+<td>A fresh keypair generated by the sender for each transfer. The ephemeral public key is published in the announcement; the private key is discarded after use.</td>
+</tr>
+<tr>
+<td><strong>View Tag</strong></td>
+<td>The first byte of the ECDH shared secret, stored in plaintext in announcements. Enables an approximately 256-to-1 reduction in ownership checks during scanning.</td>
+</tr>
+<tr>
+<td><strong>ECDH</strong></td>
+<td>Elliptic Curve Diffie-Hellman key exchange. Used to derive shared secrets between sender and recipient without communication.</td>
+</tr>
+<tr>
+<td><strong>Root Seed</strong></td>
+<td>The 256-bit master secret derived from an EIP-712 identity signature. All protocol keys are deterministically derived from the root seed via HKDF-SHA256.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="keys">Keys</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spending Key (sk_spend)</strong></td>
+<td>Private key that controls shard ownership and authorizes transfers. Derived from the root seed via <code>HKDF(rootSeed, "ghost-shard-spending-key")</code>.</td>
+</tr>
+<tr>
+<td><strong>Viewing Key (sk_view)</strong></td>
+<td>Private key that enables announcement discovery and metadata decryption. Does not grant spending authority. Derived from the root seed via <code>HKDF(rootSeed, "ghost-shard-viewing-key")</code>.</td>
+</tr>
+<tr>
+<td><strong>DB Encryption Key (K_db)</strong></td>
+<td>Symmetric key for encrypting local wallet storage. Derived from the root seed via <code>HKDF(rootSeed, "ghost-shard-db-encryption-key")</code>.</td>
+</tr>
+<tr>
+<td><strong>Metadata Key (K_meta)</strong></td>
+<td>Per-transaction symmetric key for encrypting announcement metadata. Derived from the ECDH shared secret via <code>HKDF(sharedSecret, "ghost-shard-metadata")</code>.</td>
+</tr>
+<tr>
+<td><strong>Shard Private Key (sk_shard)</strong></td>
+<td>The private key controlling a specific stealth shard. Computed as <code>(sk_spend + s) mod n</code>, where <code>s</code> is the shared-secret scalar. Only the recipient can derive this key.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="protocol-components">Protocol Components</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GhostRouter</strong></td>
+<td>The singleton on-chain execution coordinator. Validates authorizations, verifies delegation integrity, coordinates announcements, executes transfers, and settles gas. Immutable and adminless.</td>
+</tr>
+<tr>
+<td><strong>GhostShard</strong></td>
+<td>The EIP-7702 delegation target. Contains only asset-transfer logic (native assets, ERC-20, ERC-721). Callable only through GhostRouter.</td>
+</tr>
+<tr>
+<td><strong>ERC-5564 Announcer</strong></td>
+<td>On-chain contract responsible for publishing stealth-address announcements.</td>
+</tr>
+<tr>
+<td><strong>GhostShard SDK</strong></td>
+<td>Off-chain client library handling key management, shard discovery, coin selection, transaction construction, and synchronization.</td>
+</tr>
+<tr>
+<td><strong>Paymaster</strong></td>
+<td>Off-chain service that sponsors transaction execution. Maintains ETH deposits in GhostRouter, verifies users, simulates execution, and signs gas quotes.</td>
+</tr>
+<tr>
+<td><strong>Relayer</strong></td>
+<td>Off-chain service that broadcasts signed mesh transactions to the network. Can censor transactions but cannot steal or modify funds.</td>
+</tr>
+<tr>
+<td><strong>Double Simulation</strong></td>
+<td>Gas-estimation pipeline consisting of <code>eth_call</code> and <code>eth_estimateGas</code>. Used to isolate preverification, verification, and execution gas components.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="transaction-structure">Transaction Structure</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transfer Command</strong></td>
+<td>A signed instruction specifying source shard, asset type, token, destination address, transfer amount, and authorization.</td>
+</tr>
+<tr>
+<td><strong>Authorization (EIP-7702)</strong></td>
+<td>A shard's delegation of execution authority to the GhostShard implementation contract. Processed by the EVM before transaction execution.</td>
+</tr>
+<tr>
+<td><strong>Announcement</strong></td>
+<td>An ERC-5564 event containing a stealth address, ephemeral public key, view tag, and encrypted metadata.</td>
+</tr>
+<tr>
+<td><strong>Command Fusion</strong></td>
+<td>Merging multiple transfer commands targeting the same shard, asset, and recipient into a single command. ERC-721 commands are never fused.</td>
+</tr>
+<tr>
+<td><strong>N_t</strong></td>
+<td>Number of transfer commands executed in a mesh transaction.</td>
+</tr>
+<tr>
+<td><strong>N_i</strong></td>
+<td>Number of input shards consumed.</td>
+</tr>
+<tr>
+<td><strong>N_o</strong></td>
+<td>Number of output shards created and announcements published.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="coin-selection-and-compression">Coin Selection and Compression</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Coin Selection</strong></td>
+<td>The algorithm that determines which shards participate in a transaction. Optimizes for privacy, efficiency, and compression simultaneously.</td>
+</tr>
+<tr>
+<td><strong>Compression</strong></td>
+<td>Consuming additional shards beyond those strictly needed for payment in order to reduce long-term wallet fragmentation.</td>
+</tr>
+<tr>
+<td><strong>Compression Shards</strong></td>
+<td>Shards included for consolidation rather than payment. Scales sublinearly with wallet size and is capped.</td>
+</tr>
+<tr>
+<td><strong>Dust Threshold</strong></td>
+<td>The minimum output value below which a shard becomes economically unrecoverable.</td>
+</tr>
+<tr>
+<td><strong>Wallet-Size Obfuscation</strong></td>
+<td>The property that observers cannot infer total wallet size from a single transaction because compression selection is randomized and non-linear.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="gas-decomposition">Gas Decomposition</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>G_total</strong></td>
+<td>Total transaction gas consumed.</td>
+</tr>
+<tr>
+<td><strong>G_preverification</strong></td>
+<td>Transaction-level overhead including EIP-7702 authorization processing, calldata, and node overhead.</td>
+</tr>
+<tr>
+<td><strong>G_verification</strong></td>
+<td>Gas spent on protocol validation, including signatures, delegation checks, paymaster validation, and replay protection.</td>
+</tr>
+<tr>
+<td><strong>G_execution</strong></td>
+<td>Gas spent on productive work such as transfers, announcements, and settlement.</td>
+</tr>
+<tr>
+<td><strong>Amortization</strong></td>
+<td>Reduction in effective gas per transfer as bundle size increases and fixed costs are spread across more work.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="privacy-and-security">Privacy and Security</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Recipient-Change Ambiguity</strong></td>
+<td>Observers cannot determine which outputs represent payments and which represent change. For N_o outputs, there are <code>(2^N_o) - 2</code> possible partitions.</td>
+</tr>
+<tr>
+<td><strong>Ownership Unlinkability</strong></td>
+<td>Observers cannot reliably determine which shards belong to the same owner.</td>
+</tr>
+<tr>
+<td><strong>Selective Disclosure</strong></td>
+<td>Ability to prove specific transactions without exposing unrelated financial activity.</td>
+</tr>
+<tr>
+<td><strong>Disclosure Tier</strong></td>
+<td>Level of visibility granted to an auditor. Tier 1: single transaction. Tier 2: bounded historical disclosure. Tier 3: full viewing-key access.</td>
+</tr>
+<tr>
+<td><strong>Viewing Key Rotation</strong></td>
+<td>Time-bounded derivation of sub-keys from the root viewing key. Planned but not implemented.</td>
+</tr>
+<tr>
+<td><strong>Replay Resistance</strong></td>
+<td>Prevents reuse of valid authorizations through spent-shard tracking, chain-scoped authorizations, and paymaster binding.</td>
+</tr>
+<tr>
+<td><strong>Censorship Resistance</strong></td>
+<td>Users retain the ability to transact even if individual relayers refuse service.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="economic-terms">Economic Terms</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gas Sponsorship</strong></td>
+<td>A paymaster covers transaction gas costs so users do not need ETH inside their shards.</td>
+</tr>
+<tr>
+<td><strong>Paymaster Deposit</strong></td>
+<td>ETH held in GhostRouter backing sponsored transactions.</td>
+</tr>
+<tr>
+<td><strong>Escrow Accounting</strong></td>
+<td>Relayer-side tracking of in-flight transaction liability.</td>
+</tr>
+<tr>
+<td><strong>Relayer Margin</strong></td>
+<td>Difference between conservative paymaster gas estimates and relayer execution estimates.</td>
+</tr>
+<tr>
+<td><strong>Paymaster Staking</strong></td>
+<td>Separate economic bond backing slashing and long-term commitment. Planned.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="standards-and-eips">Standards and EIPs</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EIP-712</strong></td>
+<td>Signed Typed Data standard used to derive the root seed.</td>
+</tr>
+<tr>
+<td><strong>EIP-191</strong></td>
+<td>Signed Message standard used for transfer-command and paymaster-quote signatures.</td>
+</tr>
+<tr>
+<td><strong>EIP-7702</strong></td>
+<td>Temporary Account Abstraction via authorization lists. Enables atomic multi-shard execution.</td>
+</tr>
+<tr>
+<td><strong>EIP-1153</strong></td>
+<td>Transient Storage Opcodes (<code>TLOAD</code>, <code>TSTORE</code>). Used to prevent false double-spend detection within a transaction.</td>
+</tr>
+<tr>
+<td><strong>EIP-1559</strong></td>
+<td>Fee-market mechanism based on base fee and priority fee.</td>
+</tr>
+<tr>
+<td><strong>ERC-20</strong></td>
+<td>Fungible Token Standard supported natively by GhostShard.</td>
+</tr>
+<tr>
+<td><strong>ERC-721</strong></td>
+<td>Non-Fungible Token Standard supported natively by GhostShard.</td>
+</tr>
+<tr>
+<td><strong>ERC-5564</strong></td>
+<td>Stealth Address Standard defining meta-addresses and announcements. GhostShard uses Scheme ID 1.</td>
+</tr>
+<tr>
+<td><strong>ERC-6538</strong></td>
+<td>Optional registry mapping EOAs to stealth meta-addresses.</td>
+</tr>
+<tr>
+<td><strong>ERC-4337</strong></td>
+<td>Account Abstraction architecture. GhostShard does not use ERC-4337 due to its single-sender execution model.</td>
+</tr>
+<tr>
+<td><strong>ERC-1155</strong></td>
+<td>Multi-token standard not currently supported by GhostShard v0.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

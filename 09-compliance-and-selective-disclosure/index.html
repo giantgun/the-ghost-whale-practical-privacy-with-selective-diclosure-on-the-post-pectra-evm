@@ -1,0 +1,1488 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.io/09-compliance-and-selective-disclosure/">
+      
+      
+        <link rel="prev" href="../08-privacy-analysis/">
+      
+      
+        <link rel="next" href="../10-security-analysis/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Compliance and Selective Disclosure - The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#9-selective-disclosure" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-header__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Compliance and Selective Disclosure
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="slate" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" class="md-nav__button md-logo" aria-label="The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-design-rationale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Rationale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-comparison-with-existing-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparison with Existing Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-system-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-cryptographic-foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cryptographic Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-execution-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execution Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-economic-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Economic Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-privacy-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance and Selective Disclosure
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance and Selective Disclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#91-viewing-keys-are-not-disclosure-mechanisms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Viewing Keys Are Not Disclosure Mechanisms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-transaction-level-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Transaction-Level Disclosure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.2 Transaction-Level Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compliance-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance Applications
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compliance Applications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#payment-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Payment Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invoice-reconciliation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invoice Reconciliation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accounting-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accounting Evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regulatory-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regulatory Requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-disclosure-hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Disclosure Hierarchy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.3 Disclosure Hierarchy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-transaction-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1: Transaction Proof
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-delegated-historical-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2: Delegated Historical Disclosure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tier 2: Delegated Historical Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#future-enhancements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Future Enhancements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-full-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3: Full Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#94-regulatory-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Regulatory Considerations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.4 Regulatory Considerations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#minimal-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal Disclosure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#user-controlled-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User-Controlled Visibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#institutional-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Institutional Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proportionality-by-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proportionality by Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#95-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-security-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-performance-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-roadmap-and-future-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future Work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-appendices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#91-viewing-keys-are-not-disclosure-mechanisms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Viewing Keys Are Not Disclosure Mechanisms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-transaction-level-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Transaction-Level Disclosure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.2 Transaction-Level Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compliance-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compliance Applications
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Compliance Applications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#payment-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Payment Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invoice-reconciliation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invoice Reconciliation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#accounting-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accounting Evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regulatory-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regulatory Requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-disclosure-hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Disclosure Hierarchy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.3 Disclosure Hierarchy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-transaction-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1: Transaction Proof
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-delegated-historical-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2: Delegated Historical Disclosure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tier 2: Delegated Historical Disclosure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#future-enhancements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Future Enhancements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-full-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3: Full Audit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#94-regulatory-considerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Regulatory Considerations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.4 Regulatory Considerations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#minimal-disclosure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal Disclosure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#user-controlled-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User-Controlled Visibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#institutional-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Institutional Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proportionality-by-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proportionality by Construction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#95-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="9-selective-disclosure">9. Selective Disclosure</h1>
+<blockquote>
+<p><strong>Question:</strong> How can a user or institution prove specific transactions without exposing unrelated financial activity?</p>
+</blockquote>
+<p>Chapter 5 introduced the cryptographic foundations that make selective disclosure possible: metadata confidentiality (Section 5.6), transaction-scoped shared secrets (Section 5.7), and deterministic shared-key derivation (Section 5.8).</p>
+<p>This chapter examines how those mechanisms can be used in practice to satisfy auditing, accounting, regulatory, and compliance requirements while preserving ownership privacy.</p>
+<p>The core design principle is simple:</p>
+<blockquote>
+<p>Disclosure should be proportional to what is being verified.</p>
+</blockquote>
+<p>Proving a single payment should not require revealing an entire transaction history.</p>
+<hr />
+<h2 id="91-viewing-keys-are-not-disclosure-mechanisms">9.1 Viewing Keys Are Not Disclosure Mechanisms</h2>
+<p>GhostShard intentionally distinguishes between <strong>transaction proofs</strong> and <strong>viewing keys</strong>.</p>
+<p>A transaction proof reveals information about a specific transfer.</p>
+<p>A viewing key reveals the ability to discover ownership.</p>
+<p>Possession of a viewing key allows an observer to:</p>
+<ul>
+<li>Discover announcements intended for the owner.</li>
+<li>Reconstruct announcement shared secrets.</li>
+<li>Decrypt associated metadata.</li>
+<li>Correlate activity across time.</li>
+</ul>
+<p>As a result, a viewing key may reveal:</p>
+<ul>
+<li>Historical announcements.</li>
+<li>Future announcements.</li>
+<li>Ownership relationships.</li>
+<li>Transaction patterns.</li>
+<li>Counterparty activity.</li>
+</ul>
+<p>GhostShard v0 provides no mechanism for viewing-key rotation, revocation, or time-bounded access. Once disclosed, a viewing key effectively grants permanent visibility into future activity associated with that identity.</p>
+<p>For institutions, such disclosure is often unacceptable. A viewing key can expose operational spending, revenue streams, customer relationships, and strategic activity far beyond the scope of a typical audit.</p>
+<p>For this reason, GhostShard does not consider viewing-key sharing to be a selective disclosure mechanism.</p>
+<p>Viewing-key disclosure should be treated as an exceptional procedure reserved for situations where complete transparency is legally required.</p>
+<hr />
+<h2 id="92-transaction-level-disclosure">9.2 Transaction-Level Disclosure</h2>
+<p>GhostShard's primary disclosure mechanism is the <strong>transaction proof</strong>.</p>
+<p>Every announcement derives its own ECDH shared secret using a unique ephemeral key. Consequently, each transaction creates an independent cryptographic disclosure boundary.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    A[Transaction A]
+    --&gt; SA[Shared Secret A]
+
+    B[Transaction B]
+    --&gt; SB[Shared Secret B]
+
+    C[Transaction C]
+    --&gt; SC[Shared Secret C]
+
+    SA --&gt; V[Verifier]
+
+    SB -. Hidden .-&gt; X[Private]
+    SC -. Hidden .-&gt; X</code></pre>
+<p>Knowledge of one transaction's shared secret provides no computational advantage in deriving the shared secret of any other transaction.</p>
+<p>To prove a payment, the user discloses:</p>
+<ol>
+<li>The relevant announcement.</li>
+<li>The associated metadata.</li>
+<li>The information required to reconstruct and verify that announcement.</li>
+</ol>
+<p>The verifier can independently confirm:</p>
+<ul>
+<li>That the announcement exists on-chain.</li>
+<li>That the metadata is authentic.</li>
+<li>That the announcement corresponds to the claimed payment.</li>
+<li>That the disclosed information decrypts correctly.</li>
+</ul>
+<p>No additional announcements become visible.</p>
+<p>No ownership graph is revealed.</p>
+<p>No account-level access is granted.</p>
+<p>Disclosure remains limited to the transaction being verified.</p>
+<h3 id="compliance-applications">Compliance Applications</h3>
+<p>Transaction-level disclosure supports a variety of practical workflows.</p>
+<h4 id="payment-verification">Payment Verification</h4>
+<p>A recipient can prove receipt of a specific payment without revealing unrelated transfers.</p>
+<h4 id="invoice-reconciliation">Invoice Reconciliation</h4>
+<p>Businesses can associate individual payments with invoices while preserving privacy for other customers and transactions.</p>
+<h4 id="accounting-evidence">Accounting Evidence</h4>
+<p>Organizations may attach disclosure artifacts to accounting records, allowing auditors to verify specific transactions without obtaining visibility into broader financial activity.</p>
+<h4 id="regulatory-requests">Regulatory Requests</h4>
+<p>Where regulators require evidence for a particular transfer, users may disclose only the requested transaction rather than exposing an entire transaction history.</p>
+<hr />
+<h2 id="93-disclosure-hierarchy">9.3 Disclosure Hierarchy</h2>
+<p>GhostShard supports multiple levels of disclosure, each corresponding to a different scope of visibility.</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Scope</th>
+<th>Mechanism</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transaction Proof</td>
+<td>Single payment</td>
+<td>Transaction-scoped shared secret</td>
+<td>v0</td>
+</tr>
+<tr>
+<td>Delegated Historical Disclosure</td>
+<td>Bounded transaction history</td>
+<td>Trusted disclosure environment</td>
+<td>v0</td>
+</tr>
+<tr>
+<td>Full Audit</td>
+<td>Complete visibility</td>
+<td>Viewing-key disclosure</td>
+<td>v0 (last resort)</td>
+</tr>
+</tbody>
+</table>
+<p>The hierarchy is designed around the principle of minimum necessary disclosure.</p>
+<hr />
+<h3 id="tier-1-transaction-proof">Tier 1: Transaction Proof</h3>
+<p>Transaction proofs are the default disclosure mechanism in GhostShard v0.</p>
+<p>The verifier learns only the information associated with a single announcement.</p>
+<p>This level is sufficient for:</p>
+<ul>
+<li>Payment verification.</li>
+<li>Invoice reconciliation.</li>
+<li>Accounting workflows.</li>
+<li>Counterparty disputes.</li>
+<li>Most routine compliance obligations.</li>
+</ul>
+<hr />
+<h3 id="tier-2-delegated-historical-disclosure">Tier 2: Delegated Historical Disclosure</h3>
+<p>Some compliance workflows require visibility into a bounded set or full historical transactions rather than a single payment.</p>
+<p>Examples include:</p>
+<ul>
+<li>Quarterly audits.</li>
+<li>Tax reporting periods.</li>
+<li>Counterparty-specific transaction histories.</li>
+<li>Internal compliance reviews.</li>
+</ul>
+<p>A naive solution would be to share the viewing key directly.</p>
+<p>GhostShard discourages this approach because viewing keys grant unrestricted ownership-discovery capability and expose both historical and future activity.</p>
+<p>Instead, GhostShard v0 can support delegated historical disclosure through a trust-minimized disclosure environment.</p>
+<p>Examples include:</p>
+<ul>
+<li>Trusted Execution Environments (TEEs)</li>
+<li>Hardware Security Modules (HSMs)</li>
+<li>Multi-Party Computation (MPC) systems</li>
+<li>Dedicated disclosure services</li>
+</ul>
+<p>The viewing key remains inside the disclosure environment and is never revealed to the auditor.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    U[User]
+    --&gt; D[Disclosure Environment]
+
+    D --&gt; H[Historical Announcements]
+
+    H --&gt; P[Proof Package]
+
+    P --&gt; A[Auditor]</code></pre>
+<p>The disclosure environment reconstructs only the requested or full transaction set and produces a proof package for the auditor.</p>
+<p>The auditor receives:</p>
+<ul>
+<li>Verified transaction records.</li>
+<li>Decrypted metadata.</li>
+<li>Supporting cryptographic evidence.</li>
+</ul>
+<p>The auditor does not receive:</p>
+<ul>
+<li>The viewing key.</li>
+<li>Ownership discovery capabilities.</li>
+<li>Visibility into future announcements.</li>
+<li>Access to unrelated transaction history.</li>
+</ul>
+<p>This allows institutions to satisfy bounded disclosure requirements without permanently exposing ownership information.</p>
+<p>Importantly, this capability exists in v0 because the disclosure environment performs reconstruction on behalf of the auditor rather than granting the auditor direct ownership-discovery capability.</p>
+<h4 id="future-enhancements">Future Enhancements</h4>
+<p>Future versions of GhostShard may further reduce trust assumptions through:</p>
+<ul>
+<li>Zero-knowledge disclosure proofs.</li>
+<li>Time-bounded viewing permissions.</li>
+<li>Revocable auditor credentials.</li>
+<li>Epoch-based disclosure keys.</li>
+<li>MPC disclosure networks.</li>
+</ul>
+<p>These mechanisms can reduce reliance on trusted disclosure environments, but they are not required for bounded historical disclosure.</p>
+<hr />
+<h3 id="tier-3-full-audit">Tier 3: Full Audit</h3>
+<p>The final disclosure tier is direct viewing-key disclosure.</p>
+<pre class="mermaid"><code>flowchart LR
+
+    V[Viewing Key]
+
+    --&gt; H[Historical Activity]
+
+    --&gt; F[Future Activity]
+
+    --&gt; O[Ownership Relationships]</code></pre>
+<p>This grants visibility into:</p>
+<ul>
+<li>Historical announcements.</li>
+<li>Future announcements.</li>
+<li>Ownership relationships.</li>
+<li>Transaction activity patterns.</li>
+</ul>
+<p>Because viewing keys provide broad ownership-discovery capabilities, this tier should be reserved for situations in which complete transparency is legally mandated and no narrower disclosure mechanism satisfies the requirement.</p>
+<p>Viewing-key disclosure should therefore be treated as an exceptional operational procedure rather than a normal compliance workflow.</p>
+<hr />
+<h2 id="94-regulatory-considerations">9.4 Regulatory Considerations</h2>
+<p>Privacy and compliance are often portrayed as competing objectives.</p>
+<p>GhostShard adopts a different position:</p>
+<blockquote>
+<p>Compliance should require evidence of relevant activity, not unrestricted surveillance of unrelated activity.</p>
+</blockquote>
+<p>Most regulatory processes focus on verifying specific events rather than monitoring every transaction performed by a participant.</p>
+<p>Selective disclosure supports this model directly.</p>
+<h3 id="minimal-disclosure">Minimal Disclosure</h3>
+<p>The protocol allows users to reveal exactly the information required to verify a claim and nothing more.</p>
+<p>A single payment requires a single transaction proof.</p>
+<p>A bounded audit requires bounded disclosure.</p>
+<p>Complete visibility is reserved for exceptional cases.</p>
+<h3 id="user-controlled-visibility">User-Controlled Visibility</h3>
+<p>Disclosure remains under the control of the asset owner.</p>
+<p>No third party obtains visibility beyond what has been explicitly authorized.</p>
+<h3 id="institutional-compatibility">Institutional Compatibility</h3>
+<p>Transaction histories often contain commercially sensitive information, including:</p>
+<ul>
+<li>Revenue streams.</li>
+<li>Supplier relationships.</li>
+<li>Customer activity.</li>
+<li>Strategic business operations.</li>
+</ul>
+<p>GhostShard allows institutions to demonstrate the existence and validity of specific transactions without exposing unrelated financial activity.</p>
+<h3 id="proportionality-by-construction">Proportionality by Construction</h3>
+<p>The disclosure hierarchy is enforced through cryptographic boundaries rather than organizational trust.</p>
+<p>Each disclosure tier exposes only the scope of information associated with that tier.</p>
+<p>As a result, disclosure naturally scales with the compliance objective being satisfied.</p>
+<hr />
+<h2 id="95-summary">9.5 Summary</h2>
+<p>GhostShard separates ownership privacy from transaction verifiability.</p>
+<p>Rather than granting account-level visibility, the protocol enables transaction-scoped disclosure through independent cryptographic boundaries created during announcement generation.</p>
+<p>The result is a disclosure model in which users and institutions can prove specific payments, satisfy auditing requirements, and support regulatory workflows without exposing unrelated ownership information.</p>
+<p>Future versions may extend this model with bounded-history proofs, delegated disclosure systems, and zero-knowledge auditing mechanisms. However, the fundamental principle remains unchanged:</p>
+<blockquote>
+<p>Reveal only what must be proven, and nothing more.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.annotate", "navigation.sections", "navigation.expand", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
