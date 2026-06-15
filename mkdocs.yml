@@ -1,0 +1,61 @@
+site_name: "The Ghost Whale: Practical Privacy with Selective Disclosure on the Post-Pectra EVM"
+site_url: https://github.io
+
+theme:
+  name: material
+  features:
+    - content.code.annotate
+    - navigation.sections
+    - navigation.expand
+    - toc.follow
+  font:
+    text: Roboto
+    code: Roboto Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: slate
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+ - Home: index.md
+ - Introduction: 01-introduction.md
+ - Design Rationale: 02-design-rationale.md
+ - Comparison with Existing Systems: 03-comparison-with-existing-systems.md
+ - System Overview: 04-system-overview.md
+ - Cryptographic Foundation: 05-cryptographic-foundation.md
+ - Execution Model: 06-execution-model.md
+ - Economic Model: 07-economic-model.md
+ - Privacy Analysis: 08-privacy-analysis.md
+ - Compliance and Selective Disclosure: 09-compliance-and-selective-disclosure.md
+ - Security Analysis: 10-security-analysis.md
+ - Performance Evaluation: 11-performance-evaluation.md
+ - Future Work: 12-roadmap-and-future-work.md
+ - Conclusion: 13-conclusion.md
+ - Appendices: 14-appendices.md
